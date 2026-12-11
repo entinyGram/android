@@ -1074,6 +1074,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E512 | spring-animations | active | add an optional spring curve to shared interface transitions | |
 | E513 | ios-recording-transitions | active | coordinate recording controls and restore accent-colored recording waves in the iOS input bar | |
 | E514 | ignore-stale-dialog-diffs | active | discard superseded asynchronous chat-list updates in debug builds | |
+| E515 | save-photo-albums-from-cache | active | save available ordinary album media from the cache or prompt to load missing files first | |
 
 ### patches: inugram (549)
 

@@ -1201,6 +1201,36 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val FORCE_RELAY_CALLS = BoolItem("force_relay_calls", false)
 
     @JvmField
+    val CALL_REC_ENABLED = BoolItem("call_rec_enabled", false)
+
+    @JvmField
+    val CALL_REC_AUTO = BoolItem("call_rec_auto", false)
+
+    @JvmField
+    val CALL_REC_WARNED = BoolItem("call_rec_warned", false, exportable = false)
+
+    @JvmField
+    val CALL_REC_QUALITY = StringItem("call_rec_quality", "saver", allowed = setOf("audio", "saver", "high"))
+
+    @JvmField
+    val CALL_REC_KEEP_DAYS = IntItem("call_rec_keep_days", 0)
+
+    @JvmField
+    val CALL_REC_AUTO_SCOPE = StringItem("call_rec_auto_scope", "private", allowed = setOf("private", "group", "all", "chats"))
+
+    @JvmField
+    val CALL_REC_CHATS = StringSetItem("call_rec_chats", exportable = false)
+
+    @JvmField
+    val CALL_REC_NOTIFY = BoolItem("call_rec_notify", false)
+
+    @JvmField
+    val CALL_REC_OPUS = BoolItem("call_rec_opus", false)
+
+    @JvmField
+    val CALL_REC_COPY_FOLDER = StringItem("call_rec_copy_folder", "", exportable = false)
+
+    @JvmField
     val PRESENCE_LOGGER_NOTIFY = BoolItem("presence_logger_notify", false)
 
     class PresenceLogsTtlItem : IntItem("presence_logs_ttl", NEVER) {

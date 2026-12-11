@@ -1076,6 +1076,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E514 | ignore-stale-dialog-diffs | active | discard superseded asynchronous chat-list updates in debug builds | |
 | E515 | save-photo-albums-from-cache | active | save available ordinary album media from the cache or prompt to load missing files first | |
 | E516 | preserve-local-folder-order | active | keep local chat folder positions when the synced folder order refreshes | |
+| E517 | allocate-folder-id-in-editor-account | active | allocate a new folder from the account that owns the editor | |
 
 ### patches: inugram (549)
 

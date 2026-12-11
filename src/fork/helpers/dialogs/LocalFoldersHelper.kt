@@ -24,9 +24,10 @@ object LocalFoldersHelper {
     }
 
     @JvmStatic
-    fun nextLocalFilterId(): Int {
+    @JvmOverloads
+    fun nextLocalFilterId(account: Int = UserConfig.selectedAccount): Int {
         var maxId = LOCAL_FILTER_ID_BASE - 1
-        for (filter in MessagesController.getInstance(UserConfig.selectedAccount).dialogFilters) {
+        for (filter in MessagesController.getInstance(account).dialogFilters) {
             if (isLocal(filter.id) && filter.id > maxId) maxId = filter.id
         }
         return maxId + 1

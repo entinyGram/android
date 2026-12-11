@@ -633,7 +633,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E071 | main-tabs-customize | active | add customizable bottom tabs: independent Contacts/Settings/Calls/Profile reorder and show/hide |  |
 | E072 | show-spoilers-directly | active | add auto-reveal spoilers option (show text spoilers without tapping) |  |
 | E073 | remove-dump-canvas | active | remove the debug-only "Dump Canvas" menu entries |  |
-| E074 | auto-marquee | active | auto-scrolling titles and centered chat header |  |
+| E074 | auto-marquee | active | auto-scrolling titles, centered chat header, and smooth menu dismissal over the avatar |  |
 | E075 | keep-downloads-in-background | removed | keep chat downloads alive in the background, and never cancel a download the archive started… | caused download problems (2026-11-15, 21f4b60ab) |
 | E076 | dialogs-title-text | active | show custom title text on the dialogs list, with an option for the archive |  |
 | E077 | poll-show-results-before-vote | removed | show poll results before voting | server sends no results before voting (2026-10-03, 505fc1e20) |

@@ -3739,3 +3739,8 @@ message = "Add optional spring motion to shared interface transitions."
 author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-11T12:37:34+02:00"
 message = "Coordinate recording transitions in the iOS input bar."
+
+[patches."dialogs/ignore-stale-dialog-diffs.patch"]
+author = "Oleksii Kulinich entaytion@gmail.com"
+date = "2026-12-11T15:14:29+02:00"
+message = "Ignore stale asynchronous dialog list updates."

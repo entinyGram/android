@@ -1073,6 +1073,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E511 | stop-media-session | active | stop playback from system controls and remove the media notification when playback stops |  |
 | E512 | spring-animations | active | add an optional spring curve to shared interface transitions | |
 | E513 | ios-recording-transitions | active | coordinate recording controls and restore accent-colored recording waves in the iOS input bar | |
+| E514 | ignore-stale-dialog-diffs | active | discard superseded asynchronous chat-list updates in debug builds | |
 
 ### patches: inugram (549)
 

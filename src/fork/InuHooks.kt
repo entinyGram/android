@@ -225,6 +225,7 @@ object InuHooks {
     @JvmStatic
     fun preInit(context: Context) {
         CrashReporter.install()
+        desu.inugram.helpers.proxy.ProxySubscriptionConfig.register()
         InuConfig.load(context)
         AndroidUtilities.inu_applyTabletMode(InuConfig.TABLET_MODE.value)
         SafeModeHelper.init(context)
@@ -243,6 +244,7 @@ object InuHooks {
         if (InuConfig.ANIMATION_SPEED.value != 1f) syncAnimationSpeed()
         syncChatInputRowHeight()
         desu.inugram.helpers.archive.ArchiveScope.init()
+        desu.inugram.helpers.proxy.ProxySubscriptionHelper.init()
         (context.applicationContext as? android.app.Application)?.let { desu.inugram.helpers.MemoryTrimHelper.init(it) }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             MonetHelper.registerOverlayChangeReceiver(context)

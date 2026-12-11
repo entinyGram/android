@@ -500,23 +500,23 @@ object ArchiveStore {
     }
 
     private fun latestPreview(db: SQLiteDatabase, dialogId: Long, edited: Boolean): LatestPreview {
-        if (edited) {
-            val cursor = db.queryFinalized("SELECT text, media FROM inu_edit_history WHERE dialog_id = ? ORDER BY date DESC, id DESC LIMIT 1", dialogId)
-            try {
-                if (!cursor.next()) return LatestPreview("", 0L)
-                val text = cursor.stringValue(0) ?: ""
-                val media = readTl(cursor, 1) { data -> TLRPC.MessageMedia.TLdeserialize(data, data.readInt32(false), false) }
-                return LatestPreview(text.ifBlank { desu.inugram.helpers.archive.DeletedMessagesHelper.mediaLabel(media) }, 0L)
-            } finally {
-                cursor.dispose()
-            }
+        val sql = if (edited) {
+            "SELECT text, media FROM inu_edit_history WHERE dialog_id = ? ORDER BY date DESC, id DESC LIMIT 1"
+        } else {
+            "SELECT text, message, from_id FROM inu_deleted_messages WHERE dialog_id = ? ORDER BY date DESC, msg_id DESC LIMIT 1"
         }
-        val cursor = db.queryFinalized("SELECT text, message, from_id FROM inu_deleted_messages WHERE dialog_id = ? ORDER BY date DESC, msg_id DESC LIMIT 1", dialogId)
+        val cursor = db.queryFinalized(sql, dialogId)
         try {
             if (!cursor.next()) return LatestPreview("", 0L)
-            val text = cursor.stringValue(0) ?: ""
-            val message = readMessageBlob(cursor, 1)
-            return LatestPreview(desu.inugram.helpers.archive.DeletedMessagesHelper.archiveText(text, message), cursor.longValue(2))
+            val text = cursor.stringValue(0).orEmpty().ifBlank {
+                val media = if (edited) {
+                    readTl(cursor, 1) { data -> TLRPC.MessageMedia.TLdeserialize(data, data.readInt32(false), false) }
+                } else {
+                    readMessageBlob(cursor, 1)?.media
+                }
+                DeletedMessagesHelper.mediaLabel(media)
+            }
+            return LatestPreview(text, if (edited) 0L else cursor.longValue(2))
         } finally {
             cursor.dispose()
         }

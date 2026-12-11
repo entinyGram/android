@@ -118,6 +118,7 @@
     <string name="InuAlwaysShowDownloads">Кнопка завантажень</string>
     <string name="InuAlwaysShowDownloadsInfo">Завжди показувати кнопку завантажень у шапці чатів</string>
     <string name="InuAnimatedAvatars">Анімовані аватари</string>
+    <string name="InuSpringAnimations">Пружинні анімації</string>
     <string name="InuAnimationSpeed">Швидкість анімацій</string>
     <string name="InuAnimationSpeedInfo">Примітка: пружинні анімації не підпадають під цю настройку.</string>
     <string name="InuAnimationSpeedInstant">Миттєво</string>

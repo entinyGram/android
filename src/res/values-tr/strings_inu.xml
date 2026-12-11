@@ -118,6 +118,7 @@
     <string name="InuAlwaysShowDownloads">İndirmeler düğmesi</string>
     <string name="InuAlwaysShowDownloadsInfo">Sohbetler başlığında indirmeler düğmesini her zaman göster</string>
     <string name="InuAnimatedAvatars">Hareketli profil fotoğrafları</string>
+    <string name="InuSpringAnimations">Yay animasyonları</string>
     <string name="InuAnimationSpeed">Animasyon hızı</string>
     <string name="InuAnimationSpeedInfo">Not: esnek yay tabanlı animasyonlar (alt paneller, açılır pencereler, bazı geçişler) ve bazı diğer animasyonlar etkilenmez.</string>
     <string name="InuAnimationSpeedInstant">Anında</string>

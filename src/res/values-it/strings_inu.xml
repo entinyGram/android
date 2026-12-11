@@ -119,6 +119,7 @@
     <string name="InuAlwaysShowDownloads">Pulsante download</string>
     <string name="InuAlwaysShowDownloadsInfo">Mostra sempre il pulsante dei download nell\'intestazione delle chat</string>
     <string name="InuAnimatedAvatars">Avatar animati</string>
+    <string name="InuSpringAnimations">Animazioni a molla</string>
     <string name="InuAnimationSpeed">Velocità delle animazioni</string>
     <string name="InuAnimationSpeedInfo">Nota: le animazioni basate su molle (pannelli inferiori, popup, alcune transizioni) e altre animazioni non sono interessate.</string>
     <string name="InuAnimationSpeedInstant">Istantanea</string>

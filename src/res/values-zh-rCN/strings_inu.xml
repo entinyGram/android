@@ -118,6 +118,7 @@
     <string name="InuAlwaysShowDownloads">下载按钮</string>
     <string name="InuAlwaysShowDownloadsInfo">始终在聊天列表标题栏显示下载按钮</string>
     <string name="InuAnimatedAvatars">动态头像</string>
+    <string name="InuSpringAnimations">弹簧动画</string>
     <string name="InuAnimationSpeed">动画速度</string>
     <string name="InuAnimationSpeedInfo">注意：基于弹簧的动画（底部弹层、弹窗、部分过渡）和某些动画不受影响。</string>
     <string name="InuAnimationSpeedInstant">瞬间</string>

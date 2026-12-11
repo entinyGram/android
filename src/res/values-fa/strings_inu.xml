@@ -118,6 +118,7 @@
     <string name="InuAlwaysShowDownloads">دکمه دانلودها</string>
     <string name="InuAlwaysShowDownloadsInfo">همیشه دکمه دانلودها را در سربرگ چت‌ها نشان بده</string>
     <string name="InuAnimatedAvatars">آواتارهای متحرک</string>
+    <string name="InuSpringAnimations">پویانمایی‌های فنری</string>
     <string name="InuAnimationSpeed">سرعت انیمیشن</string>
     <string name="InuAnimationSpeedInfo">توجه: انیمیشن‌های فنری (برگه‌های پایین، پنجره‌های بازشو، برخی گذارها) و برخی انیمیشن‌های دیگر تأثیر نمی‌گیرند.</string>
     <string name="InuAnimationSpeedInstant">فوری</string>

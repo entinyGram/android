@@ -281,6 +281,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE177 | stream voice messages | active | play voice messages while downloading when media streaming is enabled |
 | FE190 | hide menu items | active | discover profile, context, and popup actions and manage built-in menu switches from one settings page |
 | FE191 | classic channel button | active | restore Join and the direct notification toggle in the channel bottom bar |
+| FE192 | spring animations | active | spring motion for screen transitions, the drawer, bottom tabs, sheets and popup menus |
 
 ## inugram base
 
@@ -555,7 +556,7 @@ from inugram's `FEATURES.md` at the last common commit 65b25bd0b. presence in ou
 
 every patch that ever existed on `main`, built from git history. `E` lived in the `entiny` group, `I` lived in an inugram group. patches with neither go by the first author.
 
-### patches: entinyGram (502)
+### patches: entinyGram (503)
 
 | id | patch | status | what | why / when |
 | --- | --- | --- | --- | --- |
@@ -1070,6 +1071,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E509 | classic-channel-button | active | restore the classic bottom button in channels |  |
 | E510 | channel-deletion-archive | active | archive deleted posts cached in News and match deletion events to the correct channel |  |
 | E511 | stop-media-session | active | stop playback from system controls and remove the media notification when playback stops |  |
+| E512 | spring-animations | active | add an optional spring curve to shared interface transitions | |
 
 ### patches: inugram (549)
 

@@ -119,6 +119,7 @@
     <string name="InuAlwaysShowDownloads">Downloads button</string>
     <string name="InuAlwaysShowDownloadsInfo">Always show the downloads button in the chats header</string>
     <string name="InuAnimatedAvatars">Animated avatars</string>
+    <string name="InuSpringAnimations">Spring animations</string>
     <string name="InuAnimationSpeed">Animation speed</string>
     <string name="InuAnimationSpeedInfo">Note: spring-based animations (bottom sheets, popups, some transitions) and some other animations are not affected.</string>
     <string name="InuAnimationSpeedInstant">Instant</string>

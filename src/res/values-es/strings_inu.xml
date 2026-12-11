@@ -119,6 +119,7 @@
     <string name="InuAlwaysShowDownloads">Botón de descargas</string>
     <string name="InuAlwaysShowDownloadsInfo">Mostrar siempre el botón de descargas en el encabezado de chats</string>
     <string name="InuAnimatedAvatars">Avatares animados</string>
+    <string name="InuSpringAnimations">Animaciones de resorte</string>
     <string name="InuAnimationSpeed">Velocidad de animación</string>
     <string name="InuAnimationSpeedInfo">Nota: las animaciones basadas en resortes y algunas otras no se ven afectadas.</string>
     <string name="InuAnimationSpeedInstant">Instantánea</string>

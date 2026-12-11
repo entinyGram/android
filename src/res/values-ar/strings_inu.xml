@@ -118,6 +118,7 @@
     <string name="InuAlwaysShowDownloads">زر التنزيلات</string>
     <string name="InuAlwaysShowDownloadsInfo">إظهار زر التنزيلات دائمًا في رأس المحادثات</string>
     <string name="InuAnimatedAvatars">الصور الرمزية المتحركة</string>
+    <string name="InuSpringAnimations">حركات نابضية</string>
     <string name="InuAnimationSpeed">سرعة الحركات</string>
     <string name="InuAnimationSpeedInfo">ملاحظة: الحركات النابضية (الأوراق السفلية والنوافذ المنبثقة وبعض الانتقالات) وبعض الحركات الأخرى لا تتأثر.</string>
     <string name="InuAnimationSpeedInstant">فورية</string>

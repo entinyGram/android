@@ -1596,6 +1596,9 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val ANIMATION_SPEED = FloatItem("animation_speed", 1.0f)
 
     @JvmField
+    val SPRING_ANIMATIONS = BoolItem("spring_animations", false)
+
+    @JvmField
     val ICON_PACKS = StringItem("icon_packs", "")
 
     @JvmField

@@ -33,6 +33,29 @@ object LocalFoldersHelper {
     }
 
     @JvmStatic
+    fun mergeRemoteOrder(
+        filters: MutableList<MessagesController.DialogFilter>,
+        remoteOrder: List<Int>,
+    ): Boolean? {
+        if (filters.none { isLocal(it.id) }) return null
+
+        val rank = HashMap<Int, Int>(remoteOrder.size)
+        for ((index, id) in remoteOrder.withIndex()) rank.getOrPut(id) { index }
+        val synced = filters.filterNot { isLocal(it.id) }.sortedBy { rank[it.id] ?: -1 }.iterator()
+        var changed = false
+        for (index in filters.indices) {
+            val current = filters[index]
+            val filter = if (isLocal(current.id)) current else synced.next()
+            if (filter !== current || filter.order != index) {
+                filters[index] = filter
+                filter.order = index
+                changed = true
+            }
+        }
+        return changed
+    }
+
+    @JvmStatic
     fun processAddLocalFilter(
         filter: MessagesController.DialogFilter,
         newFilterFlags: Int,

@@ -3749,3 +3749,8 @@ message = "Ignore stale asynchronous dialog list updates."
 author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-11T16:08:28+02:00"
 message = "Save ordinary albums from the media cache."
+
+[patches."dialogs/preserve-local-folder-order.patch"]
+author = "Oleksii Kulinich entaytion@gmail.com"
+date = "2026-12-11T16:17:08+02:00"
+message = "Preserve local folder positions when syncing folder order."

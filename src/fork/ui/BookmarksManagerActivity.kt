@@ -178,20 +178,16 @@ class BookmarksManagerActivity : SettingsPageActivity() {
         }
 
         val selected = if (tab == TAB_ALL) all else byTab.getValue(tab)
-        val shown = selected.filter { (dialogId, obj) ->
-            query.isEmpty() || (obj?.let(::titleOf) ?: dialogId.toString()).lowercase(Locale.getDefault()).contains(query)
-        }
-        if (shown.isEmpty()) {
-            items.add(UItem.asShadow(getString(R.string.InuBookmarksEmpty)))
-            return
-        }
-        for ((index, pair) in shown.withIndex()) {
-            val id = ROW_BASE + index
-            rows[id] = pair.first
-            val row = pair.second?.let { UItem.asProfileCell(it) } ?: UItem.asButton(id, pair.first.toString())
+        for ((dialogId, obj) in selected) {
+            if (query.isNotEmpty() && !(obj?.let(::titleOf) ?: dialogId.toString()).lowercase(Locale.getDefault()).contains(query)) continue
+
+            val id = ROW_BASE + rows.size
+            rows[id] = dialogId
+            val row = obj?.let { UItem.asProfileCell(it) } ?: UItem.asButton(id, dialogId.toString())
             row.id = id
             items.add(row)
         }
+        if (rows.isEmpty()) items.add(UItem.asShadow(getString(R.string.InuBookmarksEmpty)))
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {

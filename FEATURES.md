@@ -556,7 +556,7 @@ from inugram's `FEATURES.md` at the last common commit 65b25bd0b. presence in ou
 
 every patch that ever existed on `main`, built from git history. `E` lived in the `entiny` group, `I` lived in an inugram group. patches with neither go by the first author.
 
-### patches: entinyGram (503)
+### patches: entinyGram (504)
 
 | id | patch | status | what | why / when |
 | --- | --- | --- | --- | --- |
@@ -1072,6 +1072,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E510 | channel-deletion-archive | active | archive deleted posts cached in News and match deletion events to the correct channel |  |
 | E511 | stop-media-session | active | stop playback from system controls and remove the media notification when playback stops |  |
 | E512 | spring-animations | active | add an optional spring curve to shared interface transitions | |
+| E513 | ios-recording-transitions | active | coordinate recording controls and restore accent-colored recording waves in the iOS input bar | |
 
 ### patches: inugram (549)
 

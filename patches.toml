@@ -3734,3 +3734,8 @@ message = "Stop playback from system media controls and clear its notification."
 author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-11T11:44:35+02:00"
 message = "Add optional spring motion to shared interface transitions."
+
+[patches."chat/ios-recording-transitions.patch"]
+author = "Oleksii Kulinich entaytion@gmail.com"
+date = "2026-12-11T12:37:34+02:00"
+message = "Coordinate recording transitions in the iOS input bar."

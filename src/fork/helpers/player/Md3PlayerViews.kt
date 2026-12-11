@@ -628,24 +628,21 @@ class Md3WavySeekBar(context: Context) : View(context) {
         val x = left + p * (right - left)
         val gap = dp(6f).toFloat()
         val waveEnd = x - gap - thumbW / 2f
-        val lambda = dp(34f).toFloat()
-        val step = dp(2f).toFloat()
         if (waveEnd > left) {
             path.rewind()
-            var px = left
-            var first = true
-            while (true) {
-                val last = px >= waveEnd
-                val cx = if (last) waveEnd else px
-                val y = cy + amplitude * sin(TAU * cx / lambda - phase)
-                if (first) {
-                    path.moveTo(cx, y)
-                    first = false
-                } else {
-                    path.lineTo(cx, y)
-                }
-                if (last) break
-                px += step
+            if (amplitude == 0f) {
+                path.moveTo(left, cy)
+                path.lineTo(waveEnd, cy)
+            } else {
+                val lambda = dp(34f).toFloat()
+                val step = dp(2f).toFloat()
+                fun yAt(px: Float) = cy + amplitude * sin(TAU * px / lambda - phase)
+                var px = left
+                path.moveTo(px, yAt(px))
+                do {
+                    px = min(px + step, waveEnd)
+                    path.lineTo(px, yAt(px))
+                } while (px < waveEnd)
             }
             canvas.drawPath(path, wavePaint)
         }

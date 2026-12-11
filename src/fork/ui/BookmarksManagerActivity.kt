@@ -2,7 +2,6 @@ package desu.inugram.ui
 
 import android.content.Context
 import android.view.View
-import desu.inugram.InuHooks
 import desu.inugram.InuConfig
 import desu.inugram.SearchRegistry
 import desu.inugram.helpers.InuUtils
@@ -216,8 +215,7 @@ class BookmarksManagerActivity : SettingsPageActivity() {
         val dialogId = rows[item.id] ?: return false
         ItemOptions.makeOptions(this, view)
             .add(R.drawable.msg_delete, getString(R.string.Remove), true) {
-                if (!InuHooks.requireSlotReady(currentAccount)) return@add
-                for (id in BookmarksHelper.ids(currentAccount, dialogId)) BookmarksHelper.remove(currentAccount, dialogId, id)
+                if (!BookmarksHelper.removeForChat(currentAccount, dialogId)) return@add
                 listView?.adapter?.update(true)
             }
             .show()

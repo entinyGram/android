@@ -473,56 +473,66 @@ object ArchiveStore {
         return count
     }
 
-    private class LatestPreview(val text: String, val fromId: Long)
+    fun getBothArchiveStats(db: SQLiteDatabase): Pair<List<InuDatabaseHelper.DialogCacheStat>, List<InuDatabaseHelper.DialogCacheStat>> {
+        val mediaSizes = HashMap<String, Long>()
+        return getDeletedMessagesStats(db, false, mediaSizes) to getDeletedMessagesStats(db, true, mediaSizes)
+    }
 
-    fun getDeletedMessagesStats(db: SQLiteDatabase, edited: Boolean = false): List<InuDatabaseHelper.DialogCacheStat> {
+    fun getDeletedMessagesStats(db: SQLiteDatabase, edited: Boolean = false): List<InuDatabaseHelper.DialogCacheStat> =
+        getDeletedMessagesStats(db, edited, null)
+
+    private fun getDeletedMessagesStats(
+        db: SQLiteDatabase,
+        edited: Boolean,
+        mediaSizes: MutableMap<String, Long>?,
+    ): List<InuDatabaseHelper.DialogCacheStat> {
         val table = if (edited) "inu_edit_history" else "inu_deleted_messages"
         val rowSize = if (edited) 150L else 250L
         val timeColumn = if (edited) "COALESCE(archived_at, date)" else "COALESCE(deleted_at, date)"
-        val map = HashMap<Long, Triple<Int, Long, Long>>()
-        val cursor = db.queryFinalized("SELECT dialog_id, COUNT(*), SUM(LENGTH(text)), MAX($timeColumn) FROM $table GROUP BY dialog_id")
+        val tieColumn = if (edited) "id" else "msg_id"
+        val blobColumn = if (edited) "latest.media" else "latest.message"
+        val fromColumn = if (edited) "0" else "latest.from_id"
+        val map = HashMap<Long, InuDatabaseHelper.DialogCacheStat>()
+        val cursor = db.queryFinalized(
+            "SELECT stats.dialog_id, stats.count, stats.text_size, stats.last_date, latest.text, $blobColumn, $fromColumn " +
+                "FROM (SELECT dialog_id, COUNT(*) AS count, SUM(LENGTH(text)) AS text_size, MAX($timeColumn) AS last_date " +
+                "FROM $table GROUP BY dialog_id) stats LEFT JOIN $table latest ON latest.rowid = " +
+                "(SELECT rowid FROM $table WHERE dialog_id = stats.dialog_id ORDER BY date DESC, $tieColumn DESC LIMIT 1) " +
+                "ORDER BY stats.dialog_id",
+        )
         try {
             while (cursor.next()) {
                 val dialogId = cursor.longValue(0)
-                map[dialogId] = Triple(cursor.intValue(1), cursor.longValue(2), cursor.longValue(3))
+                val count = cursor.intValue(1)
+                val text = cursor.stringValue(4).orEmpty().ifBlank {
+                    val media = if (edited) {
+                        readTl(cursor, 5) { data -> TLRPC.MessageMedia.TLdeserialize(data, data.readInt32(false), false) }
+                    } else {
+                        readMessageBlob(cursor, 5)?.media
+                    }
+                    DeletedMessagesHelper.mediaLabel(media)
+                }
+                map[dialogId] = InuDatabaseHelper.DialogCacheStat(
+                    dialogId, count, count * rowSize + cursor.longValue(2),
+                    lastDate = cursor.longValue(3), preview = text, latestFromId = cursor.longValue(6),
+                )
             }
         } finally {
             cursor.dispose()
         }
 
-        val mediaByDialog = getMediaSizeByDialog(db, table)
+        val mediaByDialog = getMediaSizeByDialog(db, table, mediaSizes)
         return map.map { (id, row) ->
             val mediaSize = mediaByDialog[id] ?: 0L
-            val (count, textLen, lastDate) = row
-            val latest = latestPreview(db, id, edited)
-            InuDatabaseHelper.DialogCacheStat(id, count, (count * rowSize) + textLen + mediaSize, mediaSize, lastDate, latest.text, latest.fromId)
+            row.copy(estimatedSize = row.estimatedSize + mediaSize, mediaSize = mediaSize)
         }.sortedWith(compareByDescending<InuDatabaseHelper.DialogCacheStat> { it.lastDate }.thenByDescending { it.estimatedSize })
     }
 
-    private fun latestPreview(db: SQLiteDatabase, dialogId: Long, edited: Boolean): LatestPreview {
-        val sql = if (edited) {
-            "SELECT text, media FROM inu_edit_history WHERE dialog_id = ? ORDER BY date DESC, id DESC LIMIT 1"
-        } else {
-            "SELECT text, message, from_id FROM inu_deleted_messages WHERE dialog_id = ? ORDER BY date DESC, msg_id DESC LIMIT 1"
-        }
-        val cursor = db.queryFinalized(sql, dialogId)
-        try {
-            if (!cursor.next()) return LatestPreview("", 0L)
-            val text = cursor.stringValue(0).orEmpty().ifBlank {
-                val media = if (edited) {
-                    readTl(cursor, 1) { data -> TLRPC.MessageMedia.TLdeserialize(data, data.readInt32(false), false) }
-                } else {
-                    readMessageBlob(cursor, 1)?.media
-                }
-                DeletedMessagesHelper.mediaLabel(media)
-            }
-            return LatestPreview(text, if (edited) 0L else cursor.longValue(2))
-        } finally {
-            cursor.dispose()
-        }
-    }
-
-    private fun getMediaSizeByDialog(db: SQLiteDatabase, table: String): Map<Long, Long> {
+    private fun getMediaSizeByDialog(
+        db: SQLiteDatabase,
+        table: String,
+        mediaSizes: MutableMap<String, Long>?,
+    ): Map<Long, Long> {
         val pathsByDialog = HashMap<Long, MutableSet<String>>()
         val cursor = db.queryFinalized("SELECT dialog_id, media_path FROM $table WHERE media_path IS NOT NULL")
         try {
@@ -535,9 +545,12 @@ object ArchiveStore {
             cursor.dispose()
         }
         return pathsByDialog.mapValues { (_, paths) ->
-            paths.sumOf { path -> try { java.io.File(path).length() } catch (_: Throwable) { 0L } }
+            paths.sumOf { path -> mediaSizes?.getOrPut(path) { mediaLength(path) } ?: mediaLength(path) }
         }
     }
+
+    private fun mediaLength(path: String): Long =
+        try { java.io.File(path).length() } catch (_: Throwable) { 0L }
 
     fun clearDeletedMessages(db: SQLiteDatabase, dialogIds: Collection<Long>? = null, includeHistory: Boolean = true) {
         val where = dialogFilter(dialogIds)

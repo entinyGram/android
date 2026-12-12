@@ -2557,4 +2557,8 @@
     <string name="InuSettingsSectionGestures">Жесты</string>
     <string name="InuSettingsSectionKeyboard">Клавиатура</string>
     <string name="InuSettingsSectionSending">Отправка</string>
+    <string name="InuHiddenForumTopics">Скрытые темы</string>
+    <string name="InuHideForumTopicsLocally">Скрыть локально</string>
+    <string name="InuShowAllHiddenForumTopics">Показать все скрытые темы</string>
+    <string name="InuForumTopicNumber">Тема %1$d</string>
 </resources>

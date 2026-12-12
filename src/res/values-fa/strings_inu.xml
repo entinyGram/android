@@ -2540,4 +2540,8 @@
     <string name="InuSettingsSectionGestures">حرکت‌های لمسی</string>
     <string name="InuSettingsSectionKeyboard">صفحه‌کلید</string>
     <string name="InuSettingsSectionSending">ارسال</string>
+    <string name="InuHiddenForumTopics">موضوع‌های پنهان</string>
+    <string name="InuHideForumTopicsLocally">پنهان‌کردن محلی</string>
+    <string name="InuShowAllHiddenForumTopics">نمایش همهٔ موضوع‌های پنهان</string>
+    <string name="InuForumTopicNumber">موضوع %1$d</string>
 </resources>

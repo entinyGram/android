@@ -3764,3 +3764,8 @@ message = "Allocate folder IDs for the editor account."
 author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-12T09:28:42+02:00"
 message = "Restore joined and returning chats and update their order after sending."
+
+[patches."dialogs/hide-forum-topics.patch"]
+author = "Oleksii Kulinich entaytion@gmail.com"
+date = "2026-12-12T09:45:31+02:00"
+message = "Hide selected forum topics locally and let users restore them."

@@ -231,6 +231,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE144 | offset for bottom bar | removed | had no effect (2026-11-26) |
 | FE145 | raise fab buttons | removed | had no effect (2026-11-17) |
 | FE183 | chat preview sheet | active | long-press a chat avatar to read the chat in a scrollable bottom sheet with older messages and live updates; nothing is marked as read, listened or watched. off by default - *ported from [Novagram](https://github.com/Novagramorg/android) (@azadevs)* |
+| FE193 | hidden forum topics | active | hide selected topics locally in the forum list, tabs and side panel. restore one or all from Hidden topics or by holding All. separate for each account and forum |
 
 ### notifications & calls
 
@@ -556,7 +557,7 @@ from inugram's `FEATURES.md` at the last common commit 65b25bd0b. presence in ou
 
 every patch that ever existed on `main`, built from git history. `E` lived in the `entiny` group, `I` lived in an inugram group. patches with neither go by the first author.
 
-### patches: entinyGram (518)
+### patches: entinyGram (519)
 
 | id | patch | status | what | why / when |
 | --- | --- | --- | --- | --- |
@@ -1078,6 +1079,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E516 | preserve-local-folder-order | active | keep local chat folder positions when the synced folder order refreshes | |
 | E517 | allocate-folder-id-in-editor-account | active | allocate a new folder from the account that owns the editor | |
 | E518 | restore-chat-list-membership | active | list joined channels and returning chats, and sort sent messages by their confirmed time | |
+| E519 | hide-forum-topics | active | hide and restore local forum topics while preserving pinned order and topic pickers | |
 
 ### patches: inugram (549)
 

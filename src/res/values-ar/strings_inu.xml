@@ -2555,4 +2555,8 @@
     <string name="InuSettingsSectionGestures">الإيماءات</string>
     <string name="InuSettingsSectionKeyboard">لوحة المفاتيح</string>
     <string name="InuSettingsSectionSending">الإرسال</string>
+    <string name="InuHiddenForumTopics">المواضيع المخفية</string>
+    <string name="InuHideForumTopicsLocally">إخفاء محليًا</string>
+    <string name="InuShowAllHiddenForumTopics">إظهار كل المواضيع المخفية</string>
+    <string name="InuForumTopicNumber">الموضوع %1$d</string>
 </resources>

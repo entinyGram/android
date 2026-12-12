@@ -2525,4 +2525,8 @@
     <string name="InuSettingsSectionGestures">ジェスチャー</string>
     <string name="InuSettingsSectionKeyboard">キーボード</string>
     <string name="InuSettingsSectionSending">送信</string>
+    <string name="InuHiddenForumTopics">非表示のトピック</string>
+    <string name="InuHideForumTopicsLocally">この端末で非表示</string>
+    <string name="InuShowAllHiddenForumTopics">非表示のトピックをすべて表示</string>
+    <string name="InuForumTopicNumber">トピック %1$d</string>
 </resources>

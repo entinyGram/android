@@ -2562,4 +2562,8 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="InuSettingsSectionGestures">Gesti</string>
     <string name="InuSettingsSectionKeyboard">Tastiera</string>
     <string name="InuSettingsSectionSending">Invio</string>
+    <string name="InuHiddenForumTopics">Argomenti nascosti</string>
+    <string name="InuHideForumTopicsLocally">Nascondi localmente</string>
+    <string name="InuShowAllHiddenForumTopics">Mostra tutti gli argomenti nascosti</string>
+    <string name="InuForumTopicNumber">Argomento %1$d</string>
 </resources>

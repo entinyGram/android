@@ -2525,4 +2525,8 @@
     <string name="InuSettingsSectionGestures">手势</string>
     <string name="InuSettingsSectionKeyboard">键盘</string>
     <string name="InuSettingsSectionSending">发送</string>
+    <string name="InuHiddenForumTopics">已隐藏的话题</string>
+    <string name="InuHideForumTopicsLocally">本地隐藏</string>
+    <string name="InuShowAllHiddenForumTopics">显示所有隐藏的话题</string>
+    <string name="InuForumTopicNumber">话题 %1$d</string>
 </resources>

@@ -2537,4 +2537,8 @@
     <string name="InuSettingsSectionGestures">Gestures</string>
     <string name="InuSettingsSectionKeyboard">Keyboard</string>
     <string name="InuSettingsSectionSending">Sending</string>
+    <string name="InuHiddenForumTopics">Hidden topics</string>
+    <string name="InuHideForumTopicsLocally">Hide locally</string>
+    <string name="InuShowAllHiddenForumTopics">Show all hidden topics</string>
+    <string name="InuForumTopicNumber">Topic %1$d</string>
 </resources>

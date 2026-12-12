@@ -3769,3 +3769,18 @@ message = "Restore joined and returning chats and update their order after sendi
 author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-12T09:45:31+02:00"
 message = "Hide selected forum topics locally and let users restore them."
+
+[patches."media/download-queue-profile.patch"]
+author = "Graveyard9988 116078041+Graveyard9988@users.noreply.github.com"
+date = "2026-12-10T07:04:35+00:00"
+message = "Add profile media files to the download queue from the selection bar."
+
+[patches."media/download-queue-service.patch"]
+author = "Graveyard9988 116078041+Graveyard9988@users.noreply.github.com"
+date = "2026-12-10T07:04:42+00:00"
+message = "Declare the foreground service that keeps the download queue running."
+
+[patches."media/download-queue-tests.patch"]
+author = "Graveyard9988 116078041+Graveyard9988@users.noreply.github.com"
+date = "2026-12-10T07:04:42+00:00"
+message = "Add unit tests for the download queue rules."

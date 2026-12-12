@@ -2565,4 +2565,8 @@ Aunque los concedas, un plugin todavía puede:</string>
     <string name="InuHideForumTopicsLocally">Ocultar localmente</string>
     <string name="InuShowAllHiddenForumTopics">Mostrar todos los temas ocultos</string>
     <string name="InuForumTopicNumber">Tema %1$d</string>
+    <string name="InuKeepDownloadsInBackground">No cancelar descargas al desplazarse/salir</string>
+    <string name="InuKeepDownloadsInBackgroundInfo">Las descargas continúan ejecutándose cuando te desplazas o sales del chat.</string>
+    <string name="InuBlockSleepWhileDownloading">Bloquear la suspensión durante la descarga</string>
+    <string name="InuBlockSleepWhileDownloadingInfo">Mantiene un wake lock parcial mientras hay una descarga activa para que Android no la pause en segundo plano.</string>
 </resources>

@@ -2529,4 +2529,8 @@
     <string name="InuHideForumTopicsLocally">この端末で非表示</string>
     <string name="InuShowAllHiddenForumTopics">非表示のトピックをすべて表示</string>
     <string name="InuForumTopicNumber">トピック %1$d</string>
+    <string name="InuBlockSleepWhileDownloading">ダウンロード中のスリープを防止</string>
+    <string name="InuBlockSleepWhileDownloadingInfo">ダウンロード中に部分的なウェイクロックを保持し、Androidがバックグラウンドで停止しないようにします。</string>
+    <string name="InuKeepDownloadsInBackground">スクロールや終了時にダウンロードを中断しない</string>
+    <string name="InuKeepDownloadsInBackgroundInfo">スクロールで見えなくなったりチャットを離れても、ダウンロードを続けます。</string>
 </resources>

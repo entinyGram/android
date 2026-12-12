@@ -2529,4 +2529,8 @@
     <string name="InuHideForumTopicsLocally">本地隐藏</string>
     <string name="InuShowAllHiddenForumTopics">显示所有隐藏的话题</string>
     <string name="InuForumTopicNumber">话题 %1$d</string>
+    <string name="InuBlockSleepWhileDownloading">下载时阻止休眠</string>
+    <string name="InuBlockSleepWhileDownloadingInfo">在下载进行时保持部分唤醒锁（wake lock），防止 Android 在后台暂停下载。</string>
+    <string name="InuKeepDownloadsInBackground">滑动或退出时不中断下载</string>
+    <string name="InuKeepDownloadsInBackgroundInfo">滚出屏幕或离开聊天时，下载会继续进行。</string>
 </resources>

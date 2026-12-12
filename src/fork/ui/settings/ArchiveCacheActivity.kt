@@ -1,6 +1,5 @@
 package desu.inugram.ui.settings
 
-import desu.inugram.helpers.archive.ArchiveStore
 import android.content.Context
 import android.text.TextUtils
 import android.text.format.DateFormat
@@ -12,9 +11,10 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import desu.inugram.helpers.InuDatabaseHelper
 import desu.inugram.helpers.archive.ArchiveCache
 import desu.inugram.helpers.archive.ArchiveChatHistory
+import desu.inugram.helpers.archive.ArchiveStore
+import desu.inugram.helpers.archive.ArchiveStore.DialogSummary
 import desu.inugram.helpers.security.ArchiveExportHelper
 import desu.inugram.ui.ChipsRow
 import java.text.SimpleDateFormat
@@ -42,10 +42,10 @@ class ArchiveCacheActivity(
 ) : BaseFragment() {
     private class Merged(
         val dialogId: Long,
-        val deleted: InuDatabaseHelper.DialogCacheStat?,
-        val edited: InuDatabaseHelper.DialogCacheStat?,
+        val deleted: DialogSummary?,
+        val edited: DialogSummary?,
     ) {
-        fun stat(tab: Int): InuDatabaseHelper.DialogCacheStat? = when (tab) {
+        fun stat(tab: Int): DialogSummary? = when (tab) {
             TAB_DELETED -> deleted
             TAB_EDITED -> edited
             else -> if (deleted != null && edited != null) {
@@ -217,8 +217,7 @@ class ArchiveCacheActivity(
         storage.storageQueue.postRunnable {
             val result = runCatching {
                 val db = checkNotNull(storage.database)
-                val (deleted, edited) = ArchiveStore.getBothArchiveStats(db)
-                buildSnapshot(deleted, edited)
+                buildSnapshot(ArchiveStore.dialogs(db, edited = false), ArchiveStore.dialogs(db, edited = true))
             }
             AndroidUtilities.runOnUIThread {
                 if (isFinished || generation != refreshGeneration) return@runOnUIThread
@@ -237,8 +236,8 @@ class ArchiveCacheActivity(
     }
 
     private fun buildSnapshot(
-        deleted: List<InuDatabaseHelper.DialogCacheStat>,
-        edited: List<InuDatabaseHelper.DialogCacheStat>,
+        deleted: List<DialogSummary>,
+        edited: List<DialogSummary>,
     ): Snapshot {
         val deletedById = deleted.associateBy { it.dialogId }
         val editedById = edited.associateBy { it.dialogId }
@@ -342,7 +341,7 @@ class ArchiveCacheActivity(
         }
     }
 
-    private fun previewText(stat: InuDatabaseHelper.DialogCacheStat, edited: Boolean): CharSequence {
+    private fun previewText(stat: DialogSummary, edited: Boolean): CharSequence {
         val body = stat.preview
         if (body.isEmpty() || edited) return body
         val chat = if (stat.dialogId < 0) messagesController.getChat(-stat.dialogId) else null

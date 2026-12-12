@@ -1766,7 +1766,7 @@ val MEMORY_TRIM = BoolItem("memory_trim", true)
     val ARCHIVE_SCOPE_MIGRATED = BoolItem("archive_scope_migrated", false)
 
     @JvmField
-    val ARCHIVE_MEDIA_QUOTA_GB = IntItem("archive_media_quota_gb", 0)
+    val ARCHIVE_MEDIA_QUOTA_GB = IntItem("archive_media_quota_gb", desu.inugram.helpers.archive.ArchiveQuota.PAUSE)
 
     @JvmField
     val ARCHIVE_MEDIA_SPACE_OFFER_SHOWN = BoolItem("archive_media_space_offer_shown", false, exportable = false)

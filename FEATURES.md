@@ -280,7 +280,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE176 | hide story avatars | active | tapping an avatar opens the profile instead of stories |
 | FE177 | stream voice messages | active | play voice messages while downloading when media streaming is enabled |
 | FE190 | hide menu items | active | discover profile, context, and popup actions and manage built-in menu switches from one settings page |
-| FE191 | classic channel button | active | restore Join and the direct notification toggle in the channel bottom bar |
+| FE191 | classic channel button | active | restore Join and the direct notification toggle in the channel bottom bar, also used when all News entry points are hidden |
 | FE192 | spring animations | active | spring motion for screen transitions, the drawer, bottom tabs, sheets and popup menus |
 
 ## inugram base
@@ -556,7 +556,7 @@ from inugram's `FEATURES.md` at the last common commit 65b25bd0b. presence in ou
 
 every patch that ever existed on `main`, built from git history. `E` lived in the `entiny` group, `I` lived in an inugram group. patches with neither go by the first author.
 
-### patches: entinyGram (504)
+### patches: entinyGram (518)
 
 | id | patch | status | what | why / when |
 | --- | --- | --- | --- | --- |
@@ -1077,6 +1077,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E515 | save-photo-albums-from-cache | active | save available ordinary album media from the cache or prompt to load missing files first | |
 | E516 | preserve-local-folder-order | active | keep local chat folder positions when the synced folder order refreshes | |
 | E517 | allocate-folder-id-in-editor-account | active | allocate a new folder from the account that owns the editor | |
+| E518 | restore-chat-list-membership | active | list joined channels and returning chats, and sort sent messages by their confirmed time | |
 
 ### patches: inugram (549)
 

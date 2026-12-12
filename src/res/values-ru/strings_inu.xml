@@ -2561,4 +2561,8 @@
     <string name="InuHideForumTopicsLocally">Скрыть локально</string>
     <string name="InuShowAllHiddenForumTopics">Показать все скрытые темы</string>
     <string name="InuForumTopicNumber">Тема %1$d</string>
+    <string name="InuBlockSleepWhileDownloading">Запретить спящий режим при загрузке</string>
+    <string name="InuBlockSleepWhileDownloadingInfo">Удерживает wake lock во время активной загрузки, чтобы Android не приостанавливал её в фоне.</string>
+    <string name="InuKeepDownloadsInBackground">Не прерывать загрузки при скролле и выходе</string>
+    <string name="InuKeepDownloadsInBackgroundInfo">Загрузки продолжаются, когда вы прокручиваете сообщение или выходите из чата.</string>
 </resources>

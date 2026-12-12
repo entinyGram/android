@@ -2544,4 +2544,8 @@
     <string name="InuHideForumTopicsLocally">پنهان‌کردن محلی</string>
     <string name="InuShowAllHiddenForumTopics">نمایش همهٔ موضوع‌های پنهان</string>
     <string name="InuForumTopicNumber">موضوع %1$d</string>
+    <string name="InuKeepDownloadsInBackground">دانلودها با اسکرول/خروج متوقف نشوند</string>
+    <string name="InuKeepDownloadsInBackgroundInfo">وقتی اسکرول می‌کنید یا از گفتگو خارج می‌شوید دانلودها ادامه می‌یابند.</string>
+    <string name="InuBlockSleepWhileDownloading">جلوگیری از خواب هنگام دانلود</string>
+    <string name="InuBlockSleepWhileDownloadingInfo">تا وقتی دانلودی فعال است قفل بیداری جزئی نگه می‌دارد تا Android آن را در پس‌زمینه متوقف نکند.</string>
 </resources>

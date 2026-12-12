@@ -2559,4 +2559,8 @@
     <string name="InuHideForumTopicsLocally">إخفاء محليًا</string>
     <string name="InuShowAllHiddenForumTopics">إظهار كل المواضيع المخفية</string>
     <string name="InuForumTopicNumber">الموضوع %1$d</string>
+    <string name="InuKeepDownloadsInBackground">عدم إيقاف التنزيلات عند التمرير/الخروج</string>
+    <string name="InuKeepDownloadsInBackgroundInfo">تستمر التنزيلات بالعمل عند التمرير بعيداً أو مغادرة المحادثة.</string>
+    <string name="InuBlockSleepWhileDownloading">منع السكون أثناء التنزيل</string>
+    <string name="InuBlockSleepWhileDownloadingInfo">يحتفظ بقفل تنبيه جزئي أثناء نشاط التنزيل حتى لا يوقفه Android في الخلفية.</string>
 </resources>

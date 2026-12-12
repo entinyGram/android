@@ -2541,4 +2541,8 @@
     <string name="InuHideForumTopicsLocally">Hide locally</string>
     <string name="InuShowAllHiddenForumTopics">Show all hidden topics</string>
     <string name="InuForumTopicNumber">Topic %1$d</string>
+    <string name="InuKeepDownloadsInBackground">Don\'t kill downloads on scroll/exit</string>
+    <string name="InuKeepDownloadsInBackgroundInfo">Downloads keep running when you scroll away or leave the chat.</string>
+    <string name="InuBlockSleepWhileDownloading">Block sleep while downloading</string>
+    <string name="InuBlockSleepWhileDownloadingInfo">Holds a partial wake lock while a download is active so Android doesn\'t pause it in the background.</string>
 </resources>

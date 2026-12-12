@@ -3769,3 +3769,8 @@ message = "Restore joined and returning chats and update their order after sendi
 author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-12T09:45:31+02:00"
 message = "Hide selected forum topics locally and let users restore them."
+
+[patches."media/keep-downloads-in-background.patch"]
+author = "Claude noreply@anthropic.com"
+date = "2026-12-12T16:10:00+03:30"
+message = "Keep started document downloads alive when their chat cell scrolls away."

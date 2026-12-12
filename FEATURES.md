@@ -210,7 +210,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE177 | external media share | active | share photos, not-yet-downloaded media and protected media to other apps via Share, and save not-yet-downloaded photos to the gallery |
 | FE129 | legacy round-video recorder | removed | old camera engine for video messages; removed by Telegram 13.4.0 (2026-12-01) |
 | FE130 | download queue | removed | large files one at a time; caused download problems (2026-11-15) |
-| FE131 | keep downloads in background | removed | caused download problems (2026-11-15) |
+| FE131 | keep downloads in background | active | a started document download keeps running when its message scrolls away or the chat closes (at most 3 at a time, photos and stickers still stop as before); optional wake lock while downloading, released after 60 minutes of continuous downloading. returned 2026-12-12 with the problems of the 2026-11-15 version fixed |
 
 ### chat list & folders
 
@@ -557,7 +557,7 @@ from inugram's `FEATURES.md` at the last common commit 65b25bd0b. presence in ou
 
 every patch that ever existed on `main`, built from git history. `E` lived in the `entiny` group, `I` lived in an inugram group. patches with neither go by the first author.
 
-### patches: entinyGram (519)
+### patches: entinyGram (520)
 
 | id | patch | status | what | why / when |
 | --- | --- | --- | --- | --- |
@@ -635,7 +635,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E072 | show-spoilers-directly | active | add auto-reveal spoilers option (show text spoilers without tapping) |  |
 | E073 | remove-dump-canvas | active | remove the debug-only "Dump Canvas" menu entries |  |
 | E074 | auto-marquee | active | auto-scrolling titles, centered chat header, and smooth menu dismissal over the avatar |  |
-| E075 | keep-downloads-in-background | removed | keep chat downloads alive in the background, and never cancel a download the archive started… | caused download problems (2026-11-15, 21f4b60ab) |
+| E075 | keep-downloads-in-background | removed | keep chat downloads alive in the background, and never cancel a download the archive started… | caused download problems (2026-11-15, 21f4b60ab); replaced by E520 |
 | E076 | dialogs-title-text | active | show custom title text on the dialogs list, with an option for the archive |  |
 | E077 | poll-show-results-before-vote | removed | show poll results before voting | server sends no results before voting (2026-10-03, 505fc1e20) |
 | E078 | send-round-video | active | add option to send any gallery video as a round video note |  |
@@ -1080,6 +1080,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E517 | allocate-folder-id-in-editor-account | active | allocate a new folder from the account that owns the editor | |
 | E518 | restore-chat-list-membership | active | list joined channels and returning chats, and sort sent messages by their confirmed time | |
 | E519 | hide-forum-topics | active | hide and restore local forum topics while preserving pinned order and topic pickers | |
+| E520 | keep-downloads-in-background | active | skip cancelling a started document download when its chat cell detaches, if the setting allows it and the helper accepts it |  |
 
 ### patches: inugram (549)
 

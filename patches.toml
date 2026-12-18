@@ -3722,6 +3722,11 @@ author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-13T17:52:30+02:00"
 message = "Keep host.pro in library R8 builds with external engines."
 
+[patches."network/http-proxy-types.patch"]
+author = "Claude noreply@anthropic.com"
+date = "2026-12-11T16:22:17+03:30"
+message = "Add HTTP and HTTPS proxy types bridged through a local SOCKS5 server."
+
 [patches."archive/kept-photo-loading.patch"]
 author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-14T13:34:00+02:00"
@@ -3856,3 +3861,43 @@ message = "Ask before a tapped bot command is sent when enabled."
 author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-18T12:19:28+02:00"
 message = "Offer a member's messages from the group member menu when enabled."
+
+[patches."network/proxy-list-tools.patch"]
+author = "Codex codex@openai.com"
+date = "2026-12-16T01:49:52+03:30"
+message = "Restore optional proxy list tools, TXT transfers, save without connecting and proxy link checks."
+
+[patches."network/proxy-selection.patch"]
+author = "Codex codex@openai.com"
+date = "2026-12-16T02:01:55+03:30"
+message = "Add proxy selection actions and delegate optional connection failover to the selected policy."
+
+[patches."network/mtproto-diagnostics.patch"]
+author = "Codex codex@openai.com"
+date = "2026-12-16T02:18:35+03:30"
+message = "Report MTProto probe failures and handle fragmented FakeTLS response headers."
+
+[patches."network/proxy-credential-paste.patch"]
+author = "Codex codex@openai.com"
+date = "2026-12-16T02:23:51+03:30"
+message = "Paste HTTP and HTTPS proxy credentials without double URL decoding."
+
+[patches."network/subscription-job.patch"]
+author = "Codex codex@openai.com"
+date = "2026-12-16T02:28:42+03:30"
+message = "Schedule optional proxy subscription refreshes in the background."
+
+[patches."network/proxy-vpn.patch"]
+author = "Codex codex@openai.com"
+date = "2026-12-17T11:34:55+03:30"
+message = "Pause proxy connections and rotation while the default network uses a VPN."
+
+[patches."network/proxy-state.patch"]
+author = "Codex codex@openai.com"
+date = "2026-12-17T11:52:16+03:30"
+message = "Keep proxy edits, rotation and subscription ownership consistent across network changes."
+
+[patches."network/proxy-login.patch"]
+author = "Graveyard9988 116078041+Graveyard9988@users.noreply.github.com"
+date = "2026-12-18T15:45:00+03:30"
+message = "Keep the login proxy button visible and reflect proxy settings and VPN pauses."

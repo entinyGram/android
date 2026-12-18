@@ -3,10 +3,13 @@ package desu.inugram.ui.settings.schemas
 import android.os.Build
 import desu.inugram.InuConfig
 import desu.inugram.InuHooks
+import desu.inugram.helpers.proxy.ProxyRouting
+import desu.inugram.helpers.ProxyImportHelper
 import desu.inugram.helpers.push.UnifiedPushHelper
 import desu.inugram.ui.settings.*
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
+import org.telegram.ui.ProxyListActivity
 import org.telegram.messenger.SharedConfig
 import org.telegram.ui.Components.UItem
 
@@ -15,6 +18,10 @@ internal object SystemNetworkSchemas {
         section {
             link(R.string.InuNotificationsPage, R.drawable.entiny_service_notification, slug = "notifications-open") { SchemaPageActivity(NOTIFICATIONS) }
             link(R.string.InuDownloadsPage, R.drawable.entiny_download_folder, slug = "downloads-open") { SchemaPageActivity(DOWNLOADS) }
+            link(R.string.InuProxyPage, R.drawable.entiny_proxy, slug = "proxy-open") { SchemaPageActivity(PROXY) }
+            button("proxy-subscriptions", R.string.InuProxySubscriptions, R.drawable.msg_retry) { page, _ ->
+                desu.inugram.helpers.proxy.ProxySubscriptionMenuHelper.openManager(page)
+            }
             link(R.string.InuBackupSettings, R.drawable.entiny_cloud, slug = "backup-settings-open") { BackupSettingsActivity() }
             link(R.string.InuCacheManagement, R.drawable.entiny_trash, slug = "additional-cache-management") { CacheManagementSettingsActivity() }
             link(R.string.InuPerformanceAndAnimations, R.drawable.entiny_activity, slug = "performance-animations-open") { SchemaPageActivity(PERFORMANCE) }
@@ -139,6 +146,40 @@ internal object SystemNetworkSchemas {
                 },
                 click = { page, _ -> PushSettingsHelper.editGateway(page) },
             )
+        }
+    }
+
+    val PROXY = schema("proxy", R.string.InuProxyPage, R.drawable.entiny_proxy, R.string.InuRootSystem) {
+        notice(R.string.InuProxyDisclaimer)
+        section {
+            button(
+                "proxy-list-open", R.string.ProxySettings, R.drawable.entiny_proxy_list,
+                click = { page, _ -> page.presentFragment(ProxyListActivity()) },
+            )
+        }
+        section(R.string.InuProbeMode) {
+            button("proxy-import-links", R.string.InuProxyImportFromClipboard) { page, _ ->
+                ProxyImportHelper.importFromClipboard(page)
+            }
+            button("proxy-selection-mode", R.string.InuProbeMode, value = { ProxyRouting.label() }) { page, _ ->
+                ProxyRouting.choose(page) { page.refresh() }
+            }
+            button("proxy-test-url", R.string.InuProbeTestUrl, value = { ProxyRouting.targetLabel() }) { page, _ ->
+                ProxyRouting.editTarget(page) { page.refresh() }
+            }
+            button("proxy-test-connect", R.string.InuProbeConnect) { page, _ ->
+                SharedConfig.loadProxyList()
+                ProxyRouting.connect(page, SharedConfig.proxyList)
+            }
+        }
+        section(R.string.InuProxyListHeader) {
+            toggle(InuConfig.PROXY_DISABLE_ON_VPN, R.string.InuProxyDisableOnVpn, onChange = { _, _ -> desu.inugram.helpers.proxy.ProxyVpn.refresh() })
+            toggle(InuConfig.PROXY_LIST_TOOLS, R.string.InuProxyListTools, R.string.InuProxyListToolsInfo)
+            toggle(InuConfig.PROXY_LIST_MENU, R.string.InuProxyListMenu, R.string.InuProxyListMenuInfo)
+            toggle(InuConfig.PROXY_CONNECT_CHOICE, R.string.InuProxyConnectChoice, R.string.InuProxyConnectChoiceInfo)
+        }
+        section(R.string.InuProxyLinksHeader) {
+            toggle(InuConfig.PROXY_LINK_ALERT, R.string.InuProxyLinkAlert, R.string.InuProxyLinkAlertInfo)
         }
     }
 

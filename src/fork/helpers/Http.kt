@@ -16,10 +16,11 @@ internal object Http {
         connectTimeout: Int,
         readTimeout: Int,
         maxChars: Int = Int.MAX_VALUE,
+        followRedirects: Boolean = true,
     ): Response {
         val conn = URL(url).openConnection() as HttpURLConnection
         try {
-            if (headers.keys.any { it.equals("x-goog-api-key", true) || it.equals("Authorization", true) }) {
+            if (!followRedirects || headers.keys.any { it.equals("x-goog-api-key", true) || it.equals("Authorization", true) }) {
                 conn.instanceFollowRedirects = false
             }
             conn.requestMethod = method

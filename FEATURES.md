@@ -211,6 +211,10 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE198 | remove media metadata | active | remove location, camera and date tags from outgoing JPEG, PNG, WebP, MP4 and MOV copies, including files. off by default - *inspired by [wwgtr](https://github.com/wwgtr/android/commit/60cca95a907ec16d29ea56f97459c3193e37a8bc)* |
 | FE230 | misleading link warning | active | optional warning on message and caption links when the destination differs from the displayed domain or Telegram path |
 | FE221 | smart long captions | active | type up to 65,536 characters for photos and videos. after delivery, excess text is sent as replies to the corresponding media. off by default |
+| FE237 | proxy testing and selection | active | The login screen always shows the proxy button and reflects VPN pauses. Optionally pause the selected proxy while the app uses a VPN and restore the latest proxy settings on disconnect (off by default). retest all or selected proxies, select by least use, round robin or lowest ping for test and connect and optional rotation. Custom HTTP(S) test targets apply to HTTP(S) and SOCKS5 proxies. Retry failed probes twice. High latency, timeouts and repeated failures never remove proxies. |
+| FE238 | MTProto diagnostics | active | validate classic, DD and FakeTLS secrets on import. Proxy tools show protocol labels, timeouts and FakeTLS handshake failures. |
+| FE206 | proxy subscriptions | active | add HTTP(S) subscription URLs by domain, IPv4 or bracketed IPv6 with optional ports, case-sensitive path/query tokens and optional Basic credentials. Read feeds (plain text, base64, json or a PAC script; t.me/proxy and tg://proxy links, socks5://, http:// and https:// links) from Network and notifications, select, edit, delete, import and share individual or grouped links via text or QR images, refresh selected feeds manually or schedule all feeds every N hours, days or weeks or daily at a local time (background delivery subject to Android scheduling), merge or replace mode, keep or remove the proxies when a subscription is deleted, last update time in the list, overdue interval refreshes run soon after auto refresh is switched on, off by default; adapted from mei-mei |
+| FE207 | http and https proxies | active | add HTTP and HTTPS proxy types (optional user and password, including direct link paste) next to SOCKS5, MTProto and web proxies, reached through a local SOCKS5 bridge with random credentials; shareable as http(s):// links; import socks5://, http:// and https:// links and the servers named in a PAC script from subscriptions; PAC rules are not evaluated |
 | FE222 | chat calendar | active | choose a local calendar for chat dates in Interface, with today’s date shown beside each option. defaults to Telegram dates |
 | FE229 | rename before sending | active | edit outgoing filenames including photos sent as files, without changing local files |
 | FE231 | paste photo in edit | active | optionally bind a pasted photo to the current edit and keep its URI out of the caption |
@@ -279,7 +283,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | id | feature | status | details |
 | --- | --- | --- | --- |
 | FE151 | entiny scanner | active | downloadable local scanner enabled by default, with a findings report, blocking for critical results and a 10-second confirmation to turn it off and remove the module. |
-| FE152 | experimental proxy page | removed | ping all and delete failed proxies, sort by ping or addition order, proxy list menu with TXT import and export, copy and share all links, save a proxy without connecting, custom proxy link sheet with status check, aggressive rotation, websocket tunnel and leak guard; removed in favor of plugins (2026-12-15) |
+| FE152 | experimental proxy page | active | select, edit or delete proxies and share or import one or more links as text or QR images, ping all proxies, sort by ping or addition order, proxy list menu with TXT import and export, copy and share all links, save a proxy without connecting, custom proxy link sheet with status check. All off by default. Only these tools were restored after the 2026-12-15 removal. |
 | FE153 | plugin market | active | themed catalog with filters, version badges, authors and tags, a dedicated page and automatic sdk installation |
 | FE154 | osmdroid map view | active | optional pure-java openstreetmap renderer replacing maplibre, about 12 MB less native code |
 | FE155 | **faster cold start** | active | **faster cold start**, locale caching and a smaller apk without android auto |
@@ -553,7 +557,7 @@ from inugram's `FEATURES.md` at the last common commit 65b25bd0b. presence in ou
 | FI184 | open bottom-tab menus early by swiping up; open header… | inherited | open bottom-tab menus early by swiping up; open header menus by dragging down from the button and release on an item; flat highlight (not ripple) on menu hover |
 | FI185 | faster downloads/uploads | inherited | faster downloads/uploads |
 | FI186 | auto-disable the configured proxy while a VPN is active | removed | auto-disable the configured proxy while a VPN is active; removed with the proxy page (2026-12-15) |
-| FI187 | batch import proxy links from clipboard | removed | batch import proxy links from clipboard (one per line); removed with the proxy page (2026-12-15) |
+| FI187 | batch import proxy links from clipboard | active | import multiple clipboard items and mixed links on demand, skip invalid and duplicate entries without connecting |
 | FI188 | send MP4 files attached through Files as playable videos… | inherited | send MP4 files attached through Files as playable videos without conversion |
 | FI189 | enable muting | inherited | enable muting, quality changes, and cropping for AV1 and other video formats when Android provides a compatible decoder; conversion selects a decoder matching the video format, including software decoders |
 | FI190 | sort attach panel albums by photo count instead of recency | inherited | sort attach panel albums by photo count instead of recency |
@@ -1144,6 +1148,13 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E547 | play-video-files | active | let a tap on a not yet downloaded video file card reach the click handler | |
 | E558 | smart-long-captions | active | extend the chat gallery caption editor and reply with overflow after the server confirms delivery | |
 | E559 | ghost-account-state | active | isolate temporary read and schedule state by account and wait for successful sends before marking chats read | |
+| E541 | http-proxy-types | active | add HTTP and HTTPS proxy types to the proxy settings, list and connection setup via a local SOCKS5 bridge |  |
+| E574 | proxy-list-tools | active | restore selected FE152 list, file, save and link actions without rotation or clipboard import | adapted from E441 and E530 |
+| E575 | proxy-selection | active | retest a selection and apply the chosen policy during proxy rotation | |
+| E576 | mtproto-diagnostics | active | report native proxy check errors and wait for complete FakeTLS record headers | |
+| E577 | proxy-credential-paste | active | paste HTTP(S) and SOCKS proxy URLs without decoding credentials twice | |
+| E578 | subscription-job | active | refresh subscriptions in the background when automatic updates are enabled | |
+| E579 | proxy-login | active | keep the login proxy button visible and refresh its status when proxy settings change | |
 | E560 | chat-calendar | active | format chat date labels with the selected ICU calendar | |
 | E568 | rename-documents | active | prompt for outgoing document names before upload | |
 | E569 | link-mismatch | active | check chat links before opening | |

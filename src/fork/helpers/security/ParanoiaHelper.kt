@@ -29,6 +29,29 @@ object ParanoiaHelper {
 
     @JvmStatic
     fun isHidden(account: Int, dialogId: Long): Boolean {
+        if (isParanoiaHidden(account, dialogId)) return true
+        return HiddenChatsHelper.isHidden(account, dialogId)
+    }
+
+    @JvmStatic
+    fun isHiddenNotification(account: Int, dialogId: Long): Boolean {
+        if (isParanoiaHidden(account, dialogId)) return true
+        return HiddenChatsHelper.isHidden(account, dialogId) && HiddenChatsHelper.isHideNotifications(account)
+    }
+
+    @JvmStatic
+    fun isHiddenCall(account: Int, dialogId: Long): Boolean {
+        if (isParanoiaHidden(account, dialogId)) return true
+        return HiddenChatsHelper.shouldBlockIncomingCall(account, dialogId)
+    }
+
+    @JvmStatic
+    fun isHiddenStorage(account: Int, dialogId: Long): Boolean {
+        if (isParanoiaHidden(account, dialogId)) return true
+        return HiddenChatsHelper.isHidden(account, dialogId) && HiddenChatsHelper.isHideFromStorage(account)
+    }
+
+    private fun isParanoiaHidden(account: Int, dialogId: Long): Boolean {
         if (!isParanoia()) return false
         if (DialogObject.isFolderDialogId(dialogId)) return false
         if (DialogObject.isEncryptedDialog(dialogId)) return true
@@ -243,19 +266,19 @@ object ParanoiaHelper {
 
     @JvmStatic
     fun filterTopPeers(account: Int, peers: MutableList<TLRPC.TL_topPeer>) {
-        if (!isParanoia()) return
+        if (!isParanoia() && !HiddenChatsHelper.hasHidden(account)) return
         peers.removeAll { isHidden(account, DialogObject.getPeerDialogId(it.peer)) }
     }
 
     @JvmStatic
     fun filterDialogs(account: Int, dialogs: ArrayList<TLRPC.Dialog>): ArrayList<TLRPC.Dialog> {
-        if (!isParanoia()) return dialogs
+        if (!isParanoia() && !HiddenChatsHelper.hasHidden(account)) return dialogs
         return dialogs.filterTo(ArrayList()) { !isHidden(account, it.id) }
     }
 
     @JvmStatic
     fun filterContacts(account: Int, list: MutableList<TLRPC.TL_contact>) {
-        if (!isParanoia()) return
+        if (!isParanoia() && !HiddenChatsHelper.hasHidden(account)) return
         list.removeAll { isHidden(account, it.user_id) }
     }
 
@@ -299,7 +322,7 @@ object ParanoiaHelper {
     @JvmStatic
     fun filterPrivacyRules(account: Int, type: Int, rules: MutableList<TLRPC.PrivacyRule>?) {
         val key = getExceptionsKey(account, type)
-        if (!isParanoia()) {
+        if (!isParanoia() && !HiddenChatsHelper.hasHidden(account)) {
             strippedExceptions.remove(key)
             return
         }
@@ -339,14 +362,14 @@ object ParanoiaHelper {
 
     @JvmStatic
     fun stripPrivacyExceptions(account: Int, allowed: MutableList<Long>, disallowed: MutableList<Long>) {
-        if (!isParanoia()) return
+        if (!isParanoia() && !HiddenChatsHelper.hasHidden(account)) return
         allowed.removeAll { isHidden(account, it) }
         disallowed.removeAll { isHidden(account, it) }
     }
 
     @JvmStatic
     fun anyHidden(account: Int, ids: Collection<Long>): Boolean {
-        if (!isParanoia()) return false
+        if (!isParanoia() && !HiddenChatsHelper.hasHidden(account)) return false
         return ids.any { isHidden(account, it) }
     }
 

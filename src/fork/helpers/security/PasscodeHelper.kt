@@ -52,21 +52,61 @@ object PasscodeHelper {
         return SharedConfig.checkPasscode(passcode)
     }
 
+    @JvmStatic
+    fun matchesAccountPasscode(account: Int, passcode: String): Boolean {
+        if (passcode.isEmpty()) return false
+        if (SharedConfig.passcodeHash.isNotEmpty() && SharedConfig.checkPasscode(passcode)) return true
+        return account in 0 until UserConfig.MAX_ACCOUNT_COUNT &&
+            UserConfig.getInstance(account).isClientActivated &&
+            hasPasscodeForAccount(account) &&
+            verify(account, passcode)
+    }
+
+    @JvmStatic
+    fun matchesAnyAccountPasscode(passcode: String): Boolean {
+        if (passcode.isEmpty()) return false
+        if (SharedConfig.passcodeHash.isNotEmpty() && SharedConfig.checkPasscode(passcode)) return true
+        for (a in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
+            if (!UserConfig.getInstance(a).isClientActivated) continue
+            if (hasPasscodeForAccount(a) && verify(a, passcode)) return true
+        }
+        return false
+    }
+
+    @JvmStatic
+    fun hasAppOrAccountPasscode(account: Int): Boolean {
+        if (SharedConfig.passcodeHash.isNotEmpty()) return true
+        return account in 0 until UserConfig.MAX_ACCOUNT_COUNT &&
+            UserConfig.getInstance(account).isClientActivated &&
+            hasPasscodeForAccount(account)
+    }
+
+    @JvmStatic
+    fun isBlockedByHiddenChats(activity: PasscodeActivity, passcode: String): Boolean {
+        val account = activity.inu_account
+        if (account == PANIC_ACCOUNT) return false
+        if (account == -1) return HiddenChatsHelper.collidesWithGlobalPasscodeSetup(passcode)
+        return HiddenChatsHelper.collidesWithAccountPasscodeSetup(account, passcode)
+    }
+
     private fun verify(account: Int, passcode: String): Boolean =
         SecretHash.verify(prefs, "passcodeHash$account", "passcodeSalt$account", passcode)
 
     @JvmStatic
     fun handleSetupSubmit(activity: PasscodeActivity, passcode: String): Boolean {
         if (activity.inu_account == -1) return false
-        setForAccount(passcode, activity.inu_account)
+        if (!setForAccount(passcode, activity.inu_account)) return true
         AndroidUtilities.hideKeyboard(activity.fragmentView)
         activity.finishFragment()
         return true
     }
 
     @JvmStatic
-    fun setForAccount(passcode: String, account: Int) {
-        SecretHash.store(prefs, "passcodeHash$account", "passcodeSalt$account", passcode)
+    fun setForAccount(passcode: String, account: Int): Boolean {
+        if (account != PANIC_ACCOUNT && HiddenChatsHelper.collidesWithAccountPasscodeSetup(account, passcode)) {
+            return false
+        }
+        return SecretHash.store(prefs, "passcodeHash$account", "passcodeSalt$account", passcode)
     }
 
     @JvmStatic

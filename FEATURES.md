@@ -54,6 +54,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE007 | presence logger | active | per-contact online and offline history with notifications |
 | FE008 | force relay calls | active | route calls through telegram servers to hide your ip |
 | FE009 | sign-up privacy | active | ask telegram not to tell contacts when you register a new number |
+| FE258 | hidden chats | active | hide selected chats from chat lists, folders, search, storage/cache details, Recent Chats, shortcuts and notifications behind a separate Secret PIN accessed by holding Search; optional decoy PIN, biometric/passcode disguise, screenshot block, screen-off auto-close and hidden-call controls (local UI hiding only: does not encrypt local databases/files or sync across devices) |
 | FE010 | hide account in system | active | removes entinyGram from android's system accounts list and stops creating it; contacts are not synced to the phone book while it is on. off by default - *inspired by Nagram* |
 | FE011 | chat preview buttons | active | open chat and close buttons in the press-and-hold chat preview menu |
 | FE012 | adblock & content filtering | active | hide sponsored messages, proxy sponsor chat, stories of unjoined channels and business bot banner |
@@ -1202,6 +1203,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E592 | separate-database | active | hand the message archive over before telegram's database is deleted and offer to erase it on logout |  |
 | E594 | camera-shutter | active | apply the shutter preference before legacy camera capture | |
 | E593 | all-files-access | active | declare all files access so it can be granted in system settings | a user reported freezes without it |
+| E603 | hidden-chats | active | hide selected dialogs per account behind a separate Secret PIN in the Search hold action, with decoy disguise, auto-lock triggers and local call/notification/storage filtering | |
 | E538 | kept-photo-loading | active | open saved photos, stickers, gifs and videos from the archive when the original cache entry is missing | |
 | E539 | sender-avatar-preview | active | draw a small sender avatar before the last message preview in group chat rows | |
 | E540 | closed-screen-leaks | active | release closed chats, dialog lists and profiles held by listeners, the photo viewer, navigation and thumbnail or link caches | |

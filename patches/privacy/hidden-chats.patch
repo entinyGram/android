@@ -1,0 +1,1870 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FilePathDatabase.java b/TMessagesProj/src/main/java/org/telegram/messenger/FilePathDatabase.java
+index 48d9dd18df..086689be48 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/FilePathDatabase.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/FilePathDatabase.java
+@@ -528,8 +528,48 @@ public class FilePathDatabase {
+         return metaTmp;
+     }
+ 
++    public static String inu_shield(String path) {
++        return path == null ? "" : path.replace("'", "").replace("\"", "");
++    }
++
++    public java.util.HashSet<String> inu_getPathsForDialogs(java.util.Collection<Long> dialogIds) {
++        java.util.HashSet<String> result = new java.util.HashSet<>();
++        if (database == null || dialogIds == null || dialogIds.isEmpty()) {
++            return result;
++        }
++        StringBuilder query = new StringBuilder("SELECT path FROM paths_by_dialog_id WHERE dialog_id IN (");
++        boolean first = true;
++        for (Long id : dialogIds) {
++            if (id == null) continue;
++            if (!first) query.append(',');
++            query.append(id.longValue());
++            first = false;
++        }
++        if (first) {
++            return result;
++        }
++        query.append(')');
++        SQLiteCursor cursor = null;
++        try {
++            cursor = database.queryFinalized(query.toString());
++            while (cursor.next()) {
++                String path = cursor.stringValue(0);
++                if (path != null && !path.isEmpty()) {
++                    result.add(path);
++                }
++            }
++        } catch (Exception e) {
++            FileLog.e(e);
++        } finally {
++            if (cursor != null) {
++                cursor.dispose();
++            }
++        }
++        return result;
++    }
++
+     private String shield(String path) {
+-        return path.replace("'","").replace("\"","");
++        return inu_shield(path);
+     }
+ 
+     public DispatchQueue2 getQueue() {
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FlagSecureReason.java b/TMessagesProj/src/main/java/org/telegram/messenger/FlagSecureReason.java
+index 4c0db3b376..1303ee543f 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/FlagSecureReason.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/FlagSecureReason.java
+@@ -64,6 +64,12 @@ public class FlagSecureReason {
+             return;
+         }
+ 
++        if (desu.inugram.helpers.security.HiddenChatsHelper.shouldBlockScreenshots()) {
++            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
++            AndroidUtilities.logFlagSecure();
++            return;
++        }
++
+         if (desu.inugram.InuConfig.ALLOW_SCREENSHOTS.getValue()) {
+             window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+             return;
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
+index 848f19498a..ed97541f95 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MediaDataController.java
+@@ -5085,7 +5085,11 @@ public class MediaDataController extends BaseController {
+         ArrayList<TLRPC.TL_topPeer> hintsFinal = new ArrayList<>();
+         if (SharedConfig.passcodeHash.length() <= 0 && !desu.inugram.InuConfig.HIDE_RECENT_CHATS_SHORTCUTS.getValue()) {
+             for (int a = 0; a < hints.size(); a++) {
+-                hintsFinal.add(hints.get(a));
++                TLRPC.TL_topPeer hint = hints.get(a);
++                if (desu.inugram.helpers.security.ParanoiaHelper.isHidden(currentAccount, MessageObject.getPeerId(hint.peer))) {
++                    continue;
++                }
++                hintsFinal.add(hint);
+                 if (hintsFinal.size() == maxShortcuts - 2) {
+                     break;
+                 }
+@@ -5738,6 +5742,12 @@ public class MediaDataController extends BaseController {
+         installShortcut(dialogId, type, null);
+     }
+     public void installShortcut(long dialogId, int type, Utilities.Callback<Boolean> callback) {
++        if (desu.inugram.helpers.security.ParanoiaHelper.isHidden(currentAccount, dialogId)) {
++            if (callback != null) {
++                callback.run(false);
++            }
++            return;
++        }
+         try {
+             Intent shortcutIntent = type == SHORTCUT_TYPE_USER_OR_CHAT ? createIntrnalShortcutIntent(dialogId) : createIntrnalAttachedBotShortcutIntent(dialogId);
+             if (shortcutIntent == null) {
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+index 1e600a6ef6..7c052ef6f9 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/MessagesController.java
+@@ -7856,6 +7856,10 @@ public class MessagesController extends BaseController implements NotificationCe
+         return desu.inugram.helpers.security.ParanoiaHelper.filterDialogs(currentAccount, allDialogs);
+     }
+ 
++    public ArrayList<TLRPC.Dialog> inu_getAllDialogsUnfiltered() {
++        return allDialogs;
++    }
++
+     public void putDialogsEndReachedAfterRegistration() {
+         dialogsEndReached.put(0, true);
+         serverDialogsEndReached.put(0, true);
+@@ -19509,6 +19513,16 @@ public class MessagesController extends BaseController implements NotificationCe
+                             voipDebug.done(p.id, p.need_debug);
+                         }
+                         if (call instanceof TL_phone.phoneCallRequested) {
++                            long callPeerId = call.participant_id == getUserConfig().getClientUserId() ? call.admin_id : call.participant_id;
++                            if (desu.inugram.helpers.security.ParanoiaHelper.isHiddenCall(currentAccount, callPeerId)) {
++                                final TL_phone.discardCall req = new TL_phone.discardCall();
++                                req.peer = new TLRPC.TL_inputPhoneCall();
++                                req.peer.access_hash = call.access_hash;
++                                req.peer.id = call.id;
++                                req.reason = new TLRPC.TL_phoneCallDiscardReasonBusy();
++                                getConnectionsManager().sendRequest(req, null);
++                                continue;
++                            }
+                             if (call.date + callRingTimeout / 1000 < getConnectionsManager().getCurrentTime()) {
+                                 if (BuildVars.LOGS_ENABLED) {
+                                     FileLog.d("ignoring too old call");
+@@ -22139,6 +22153,10 @@ public class MessagesController extends BaseController implements NotificationCe
+         if (user == null && chat == null || fragment == null) {
+             return;
+         }
++        long targetDialogId = chat != null ? -chat.id : user.id;
++        if (!desu.inugram.helpers.security.HiddenChatsHelper.canOpenDialog(currentAccount, targetDialogId)) {
++            return;
++        }
+         String reason;
+         if (chat != null) {
+             reason = getRestrictionReason(chat.restriction_reason);
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+index 365e90f51b..ff7c82d6cf 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java
+@@ -1552,7 +1552,7 @@ public class NotificationsController extends BaseController implements Notificat
+             SharedPreferences preferences = getAccountInstance().getNotificationsSettings();
+             for (int b = 0; b < dialogsToUpdate.size(); b++) {
+                 long dialogId = dialogsToUpdate.keyAt(b);
+-                if (desu.inugram.helpers.security.ParanoiaHelper.isHidden(currentAccount, dialogId)) continue;
++                if (desu.inugram.helpers.security.ParanoiaHelper.isHiddenNotification(currentAccount, dialogId)) continue;
+                 Integer currentCount = pushDialogs.get(dialogId);
+                 int newCount = dialogsToUpdate.get(dialogId);
+                 boolean forum = false;
+@@ -1912,7 +1912,7 @@ public class NotificationsController extends BaseController implements Notificat
+                         final ArrayList<TLRPC.Dialog> dialogs = new ArrayList<>(MessagesController.getInstance(a).allDialogs);
+                         for (int i = 0, N = dialogs.size(); i < N; i++) {
+                             TLRPC.Dialog dialog = dialogs.get(i);
+-                            if (dialog != null && desu.inugram.helpers.security.ParanoiaHelper.isHidden(a, dialog.id)) continue;
++                            if (dialog != null && desu.inugram.helpers.security.ParanoiaHelper.isHiddenNotification(a, dialog.id)) continue;
+                             if (dialog != null && DialogObject.isChatDialog(dialog.id)) {
+                                 TLRPC.Chat chat = getMessagesController().getChat(-dialog.id);
+                                 if (ChatObject.isNotInChat(chat) || ChatObject.isCommunity(chat)) {
+@@ -1934,7 +1934,7 @@ public class NotificationsController extends BaseController implements Notificat
+                     try {
+                         for (int i = 0, N = MessagesController.getInstance(a).allDialogs.size(); i < N; i++) {
+                             TLRPC.Dialog dialog = MessagesController.getInstance(a).allDialogs.get(i);
+-                            if (desu.inugram.helpers.security.ParanoiaHelper.isHidden(a, dialog.id)) continue;
++                            if (desu.inugram.helpers.security.ParanoiaHelper.isHiddenNotification(a, dialog.id)) continue;
+                             if (DialogObject.isChatDialog(dialog.id)) {
+                                 TLRPC.Chat chat = getMessagesController().getChat(-dialog.id);
+                                 if (ChatObject.isNotInChat(chat) || ChatObject.isCommunity(chat)) {
+@@ -1981,6 +1981,87 @@ public class NotificationsController extends BaseController implements Notificat
+         }
+     }
+ 
++    public void inu_refreshHiddenNotifications() {
++        ArrayList<MessageObject> popupArrayRemove = new ArrayList<>(0);
++        notificationsQueue.postRunnable(() -> {
++            boolean removedAny = false;
++            for (int a = pushMessages.size() - 1; a >= 0; a--) {
++                MessageObject messageObject = pushMessages.get(a);
++                long dialogId = messageObject.getDialogId();
++                if (!desu.inugram.helpers.security.ParanoiaHelper.isHiddenNotification(currentAccount, dialogId)) {
++                    continue;
++                }
++                removedAny = true;
++                if (isPersonalMessage(messageObject)) {
++                    personalCount = Math.max(0, personalCount - 1);
++                }
++                long dictDid = messageObject.isStoryReactionPush
++                        ? dialogId
++                        : (messageObject.messageOwner.peer_id.channel_id != 0 ? -messageObject.messageOwner.peer_id.channel_id : 0);
++                SparseArray<MessageObject> sparseArray = pushMessagesDict.get(dictDid);
++                if (sparseArray != null) {
++                    sparseArray.remove(messageObject.getId());
++                    if (sparseArray.size() == 0) {
++                        pushMessagesDict.remove(dictDid);
++                    }
++                }
++                delayedPushMessages.remove(messageObject);
++                pushMessages.remove(a);
++                popupArrayRemove.add(messageObject);
++            }
++            for (int a = storyPushMessages.size() - 1; a >= 0; a--) {
++                StoryNotification n = storyPushMessages.get(a);
++                if (desu.inugram.helpers.security.ParanoiaHelper.isHiddenNotification(currentAccount, n.dialogId)) {
++                    storyPushMessages.remove(a);
++                    removedAny = true;
++                }
++            }
++            ArrayList<Long> hiddenDialogKeys = new ArrayList<>(0);
++            for (int b = 0, N = pushDialogs.size(); b < N; b++) {
++                long dialogId = pushDialogs.keyAt(b);
++                if (desu.inugram.helpers.security.ParanoiaHelper.isHiddenNotification(currentAccount, dialogId)) {
++                    hiddenDialogKeys.add(dialogId);
++                    int count = pushDialogs.valueAt(b);
++                    if (getMessagesController().isForum(dialogId)) {
++                        total_unread_count -= count > 0 ? 1 : 0;
++                    } else {
++                        total_unread_count -= count;
++                    }
++                }
++            }
++            for (int i = 0; i < hiddenDialogKeys.size(); i++) {
++                long dialogId = hiddenDialogKeys.get(i);
++                pushDialogs.remove(dialogId);
++                pushDialogsOverrideMention.remove(dialogId);
++                smartNotificationsDialogs.remove(dialogId);
++                removedAny = true;
++            }
++            if (total_unread_count < 0) {
++                total_unread_count = 0;
++            }
++            if (!popupArrayRemove.isEmpty()) {
++                inu_deletePushMessagesFromStorage(popupArrayRemove);
++                AndroidUtilities.runOnUIThread(() -> {
++                    for (int a = 0, size = popupArrayRemove.size(); a < size; a++) {
++                        popupMessages.remove(popupArrayRemove.get(a));
++                    }
++                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.pushMessagesUpdated);
++                });
++            }
++            if (removedAny) {
++                showOrUpdateNotification(false);
++                int pushDialogsCount = pushDialogs.size();
++                AndroidUtilities.runOnUIThread(() -> {
++                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.notificationsCountUpdated, currentAccount);
++                    getNotificationCenter().postNotificationName(NotificationCenter.dialogsUnreadCounterChanged, pushDialogsCount);
++                });
++            }
++            if (showBadgeNumber) {
++                setBadge(getTotalAllUnreadCount());
++            }
++        });
++    }
++
+     public void updateBadge() {
+         notificationsQueue.postRunnable(() -> setBadge(getTotalAllUnreadCount()));
+     }
+@@ -4562,6 +4643,9 @@ public class NotificationsController extends BaseController implements Notificat
+             long maxDate = 0;
+             for (int i = 0; i < pushMessages.size(); ++i) {
+                 MessageObject message = pushMessages.get(i);
++                if (desu.inugram.helpers.security.ParanoiaHelper.isHiddenNotification(currentAccount, message.getDialogId())) {
++                    continue;
++                }
+                 if (maxDate < message.messageOwner.date) {
+                     lastNotification = message;
+                     maxDate = message.messageOwner.date;
+@@ -4569,12 +4653,16 @@ public class NotificationsController extends BaseController implements Notificat
+             }
+             for (int i = 0; i < storyPushMessages.size(); ++i) {
+                 StoryNotification n = storyPushMessages.get(i);
++                if (desu.inugram.helpers.security.ParanoiaHelper.isHiddenNotification(currentAccount, n.dialogId)) {
++                    continue;
++                }
+                 if (maxDate < n.date / 1000L) {
+                     lastNotification = n;
+                     maxDate = n.date / 1000L;
+                 }
+             }
+             if (lastNotification == null) {
++                dismissNotification();
+                 return;
+             }
+ 
+@@ -4626,7 +4714,7 @@ public class NotificationsController extends BaseController implements Notificat
+                 lastMessageObject = new MessageObject(currentAccount, msg, msg.message, name, name, false, false, false, false);
+                 lastMessageObject.isStoryPush = true;
+             } else {
+-                lastMessageObject = pushMessages.get(0);
++                lastMessageObject = (MessageObject) lastNotification;
+             }
+             SharedPreferences preferences = getAccountInstance().getNotificationsSettings();
+             int dismissDate = preferences.getInt("dismissDate", 0);
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/PushListenerController.java b/TMessagesProj/src/main/java/org/telegram/messenger/PushListenerController.java
+index e855f05882..8d25195eba 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/PushListenerController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/PushListenerController.java
+@@ -369,20 +369,24 @@ public class PushListenerController {
+                         if ("CONF_CALL_REQUEST".equals(loc_key) || "CONF_VIDEOCALL_REQUEST".equals(loc_key)) {
+                             final long call_id = custom.getLong("call_id");
+                             final int msg_id = custom.getInt("msg_id");
+-                            String[] args;
+-                            if (json.has("loc_args")) {
+-                                JSONArray loc_args = json.getJSONArray("loc_args");
+-                                args = new String[loc_args.length()];
+-                                for (int a = 0; a < args.length; a++) {
+-                                    args[a] = loc_args.getString(a);
+-                                }
+-                            } else {
+-                                args = null;
+-                            }
+-                            if ((System.currentTimeMillis() - time) < MessagesController.getInstance(account).callRingTimeout) {
+-                                VoIPGroupNotification.request(ApplicationLoader.applicationContext, account, dialogId, args != null && args.length > 2 ? args[2] : null, call_id, msg_id, "CONF_VIDEOCALL_REQUEST".equals(loc_key));
+-                            } else {
++                            if (desu.inugram.helpers.security.ParanoiaHelper.isHiddenCall(account, dialogId)) {
+                                 VoIPGroupNotification.hide(ApplicationLoader.applicationContext, account, msg_id);
++                            } else {
++                                String[] args;
++                                if (json.has("loc_args")) {
++                                    JSONArray loc_args = json.getJSONArray("loc_args");
++                                    args = new String[loc_args.length()];
++                                    for (int a = 0; a < args.length; a++) {
++                                        args[a] = loc_args.getString(a);
++                                    }
++                                } else {
++                                    args = null;
++                                }
++                                if ((System.currentTimeMillis() - time) < MessagesController.getInstance(account).callRingTimeout) {
++                                    VoIPGroupNotification.request(ApplicationLoader.applicationContext, account, dialogId, args != null && args.length > 2 ? args[2] : null, call_id, msg_id, "CONF_VIDEOCALL_REQUEST".equals(loc_key));
++                                } else {
++                                    VoIPGroupNotification.hide(ApplicationLoader.applicationContext, account, msg_id);
++                                }
+                             }
+                         } else if ("READ_HISTORY".equals(loc_key)) {
+                             int max_id = custom.getInt("max_id");
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java b/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java
+index 3635b00799..66c232666d 100755
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/voip/VoIPService.java
+@@ -244,6 +244,55 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+ 	private PowerManager.WakeLock proximityWakelock;
+ 	private PowerManager.WakeLock cpuWakelock;
+ 	private boolean isProximityNear;
++
++	public boolean inu_isProximityNear() {
++		return isProximityNear;
++	}
++
++	private long inu_sourceDialogId;
++
++	public int inu_getAccount() {
++		return currentAccount;
++	}
++
++	public boolean inu_isHiddenCall() {
++		if (groupCall != null && groupCall.chatId != 0 && desu.inugram.helpers.security.HiddenChatsHelper.isHidden(currentAccount, -groupCall.chatId)) {
++			return true;
++		}
++		if (chat != null && chat.id != 0 && desu.inugram.helpers.security.HiddenChatsHelper.isHidden(currentAccount, -chat.id)) {
++			return true;
++		}
++		if (user != null && user.id != 0 && desu.inugram.helpers.security.HiddenChatsHelper.isHidden(currentAccount, user.id)) {
++			return true;
++		}
++		if (convertingFromCallWithUserId != 0 && desu.inugram.helpers.security.HiddenChatsHelper.isHidden(currentAccount, convertingFromCallWithUserId)) {
++			return true;
++		}
++		if (inu_sourceDialogId != 0 && desu.inugram.helpers.security.HiddenChatsHelper.isHidden(currentAccount, inu_sourceDialogId)) {
++			return true;
++		}
++		if (isConference()) {
++			long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
++			if (groupCallPeer != null) {
++				long did = org.telegram.messenger.DialogObject.getPeerDialogId(groupCallPeer);
++				if (did != 0 && did != selfId && desu.inugram.helpers.security.HiddenChatsHelper.isHidden(currentAccount, did)) {
++					return true;
++				}
++			}
++			if (groupCall != null && groupCall.sortedParticipants != null) {
++				for (int i = 0; i < groupCall.sortedParticipants.size(); i++) {
++					TLRPC.GroupCallParticipant p = groupCall.sortedParticipants.get(i);
++					if (p != null && !p.left && !p.self && p.peer != null) {
++						long pid = MessageObject.getPeerId(p.peer);
++						if (pid != 0 && pid != selfId && desu.inugram.helpers.security.HiddenChatsHelper.isHidden(currentAccount, pid)) {
++							return true;
++						}
++					}
++				}
++			}
++		}
++		return false;
++	}
+ 	private boolean isHeadsetPlugged;
+ 	private int previousAudioOutput = -1;
+ 	private ArrayList<StateListener> stateListeners = new ArrayList<>();
+@@ -559,6 +608,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+ 				for (int i = 0; i< stateListeners.size(); i++) {
+ 					stateListeners.get(i).onScreenOnChange(false);
+ 				}
++				desu.inugram.helpers.security.HiddenChatsHelper.onVoipScreenOff(VoIPService.this);
+ 			}
+ 		}
+ 	};
+@@ -932,6 +982,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+ 			stopSelf();
+ 			return START_NOT_STICKY;
+ 		}
++		inu_sourceDialogId = intent.getLongExtra("inu_dialog_id", 0);
++		if (inu_sourceDialogId == 0 && user == null && chat == null && joinConference != null) {
++			org.telegram.ui.ActionBar.BaseFragment top = org.telegram.ui.LaunchActivity.getSafeLastFragment();
++			if (top instanceof org.telegram.ui.ChatActivity && top.getCurrentAccount() == currentAccount) {
++				inu_sourceDialogId = ((org.telegram.ui.ChatActivity) top).getDialogId();
++			}
++		}
+ 		sharedInstance = this;
+ 		FileLog.e("(4) set sharedInstance = this");
+ 		synchronized (sync) {
+@@ -4230,6 +4287,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+ 					break;
+ 			}
+ 			updateOutputGainControlState();
++			if (which != 1) {
++				checkIsNear(false);
++			}
+ 		} else {
+ 			switch (which) {
+ 				case 2:
+@@ -5264,6 +5324,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
+ 					}
+ 					updateOutputGainControlState();
+ 					audioConfigured = true;
++					if (lastSensorEvent != null && audioRouteToSet == AUDIO_ROUTE_EARPIECE) {
++						onSensorChanged(lastSensorEvent);
++					}
+ 				});
+ 			});
+ 		}
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
+index 0ef9b6b261..bd53348195 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
+@@ -2959,6 +2959,164 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
+         }
+     }
+ 
++    @Override
++    public boolean inu_removeFragments(FragmentPredicate shouldRemove) {
++        if (fragmentsStack == null || shouldRemove == null) {
++            return false;
++        }
++        boolean matched = (oldFragment != null && shouldRemove.test(oldFragment))
++                || (newFragment != null && shouldRemove.test(newFragment));
++        if (!matched) {
++            for (int i = 0; i < fragmentsStack.size(); i++) {
++                BaseFragment fragment = fragmentsStack.get(i);
++                if (fragment != null && shouldRemove.test(fragment)) {
++                    matched = true;
++                    break;
++                }
++            }
++        }
++        if (!matched) {
++            return false;
++        }
++
++        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
++            desu.inugram.helpers.theme.Material3PredictiveBack.cancelFor(this);
++        }
++        if (backAnimator != null) {
++            backAnimator.removeAllListeners();
++            backAnimator.cancel();
++            backAnimator = null;
++        }
++        if (currentAnimation != null) {
++            currentAnimation.removeAllListeners();
++            currentAnimation.cancel();
++            currentAnimation = null;
++        }
++        if (animationRunnable != null) {
++            AndroidUtilities.cancelRunOnUIThread(animationRunnable);
++            animationRunnable = null;
++        }
++        if (delayedOpenAnimationRunnable != null) {
++            AndroidUtilities.cancelRunOnUIThread(delayedOpenAnimationRunnable);
++            delayedOpenAnimationRunnable = null;
++        }
++        onCloseAnimationEndRunnable = null;
++        onOpenAnimationEndRunnable = null;
++        transitionAnimationInProgress = false;
++        transitionAnimationStartTime = 0;
++        transitionAnimationPreviewMode = false;
++        inPreviewMode = false;
++        previewOpenAnimationInProgress = false;
++        animationInProgress = false;
++        startedTracking = false;
++        maybeStartTracking = false;
++        predictiveBackInProgress = false;
++        predictiveInput = false;
++        predictiveBackHasProgress = false;
++        beginTrackingSent = false;
++        inu_m3PredictiveActive = false;
++        rebuildAfterAnimation = false;
++        oldFragment = null;
++        newFragment = null;
++        layoutToIgnore = null;
++        if (previewMenu != null) {
++            if (previewMenu.getParent() != null) {
++                ((ViewGroup) previewMenu.getParent()).removeView(previewMenu);
++            }
++            previewMenu = null;
++        }
++
++        if (parentActivity != null && parentActivity.getCurrentFocus() != null) {
++            AndroidUtilities.hideKeyboard(parentActivity.getCurrentFocus());
++        }
++        Bulletin.hideVisible();
++
++        boolean removedAny = false;
++        for (int i = fragmentsStack.size() - 1; i >= 0; i--) {
++            if (i >= fragmentsStack.size()) {
++                continue;
++            }
++            BaseFragment fragment = fragmentsStack.get(i);
++            if (fragment == null || !shouldRemove.test(fragment)) {
++                continue;
++            }
++            fragment.dismissCurrentDialog();
++            if (fragment.hasShownSheet()) {
++                fragment.closeSheet();
++            }
++            fragment.onBecomeFullyHidden();
++            fragment.onPause();
++            fragment.detachSheets();
++            if (fragment.fragmentView != null) {
++                ViewGroup p = (ViewGroup) fragment.fragmentView.getParent();
++                if (p != null) {
++                    fragment.onRemoveFromParent();
++                    try {
++                        p.removeView(fragment.fragmentView);
++                    } catch (Exception e) {
++                        FileLog.e(e);
++                    }
++                }
++            }
++            if (fragment.actionBar != null && fragment.actionBar.getParent() instanceof ViewGroup) {
++                ((ViewGroup) fragment.actionBar.getParent()).removeView(fragment.actionBar);
++            }
++            fragment.setRemovingFromStack(true);
++            fragment.setFinishing(true);
++            fragment.onFragmentDestroy();
++            fragment.setParentLayout(null);
++            fragmentsStack.remove(i);
++            removedAny = true;
++        }
++
++        if (containerView != null) {
++            containerView.removeAllViews();
++            containerView.setTranslationX(0);
++            containerView.setTranslationY(0);
++            containerView.setScaleX(1.0f);
++            containerView.setScaleY(1.0f);
++            containerView.setAlpha(1.0f);
++            containerView.setLayerType(LAYER_TYPE_NONE, null);
++        }
++        if (containerViewBack != null) {
++            containerViewBack.removeAllViews();
++            containerViewBack.setTranslationX(0);
++            containerViewBack.setTranslationY(0);
++            containerViewBack.setScaleX(1.0f);
++            containerViewBack.setScaleY(1.0f);
++            containerViewBack.setAlpha(1.0f);
++            containerViewBack.setLayerType(LAYER_TYPE_NONE, null);
++            containerViewBack.setVisibility(View.INVISIBLE);
++        }
++        setInnerTranslationX(0);
++        setAlpha(1.0f);
++
++        if (!fragmentsStack.isEmpty()) {
++            if (containerView != null) {
++                containerView.setVisibility(View.VISIBLE);
++                bringChildToFront(containerView);
++                if (sheetContainer != null) {
++                    bringChildToFront(sheetContainer);
++                }
++            }
++            BaseFragment top = fragmentsStack.get(fragmentsStack.size() - 1);
++            attachView(top);
++            currentActionBar = top.actionBar;
++            if (!top.hasOwnBackground && top.fragmentView != null && top.fragmentView.getBackground() == null) {
++                ThemeBind.backgroundColor(top.fragmentView, Theme.key_windowBackgroundWhite);
++            }
++            top.onResume();
++            top.onBecomeFullyVisible();
++        } else if (isLayersLayout || isRightLayout || useAlphaAnimations) {
++            setVisibility(GONE);
++            if (backgroundView != null) {
++                backgroundView.setVisibility(GONE);
++            }
++        }
++        onFragmentStackChanged("inu_removeFragments");
++        return removedAny;
++    }
++
+     @Keep
+     public void setThemeAnimationValue(float value) {
+         themeAnimationValue = value;
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/INavigationLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/INavigationLayout.java
+index 308858460b..a687d1a2ce 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/INavigationLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/INavigationLayout.java
+@@ -32,6 +32,15 @@ public interface INavigationLayout {
+     boolean checkTransitionAnimation();
+     boolean addFragmentToStack(BaseFragment fragment, int position);
+     void removeFragmentFromStack(BaseFragment fragment, boolean immediate);
++
++    interface FragmentPredicate {
++        boolean test(BaseFragment fragment);
++    }
++
++    default boolean inu_removeFragments(FragmentPredicate shouldRemove) {
++        return false;
++    }
++
+     List<BaseFragment> getFragmentStack();
+     void setDelegate(INavigationLayoutDelegate INavigationLayoutDelegate);
+     void closeLastFragment(boolean animated, boolean forceNoAnimation);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java b/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java
+index 25d5bd11e7..7a8cb91efc 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Adapters/DialogsAdapter.java
+@@ -951,6 +951,9 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
+     }
+ 
+     public int dialogsEmptyType() {
++        if (parentFragment != null && parentFragment.inu_isHiddenChats()) {
++            return DialogsEmptyCell.TYPE_HIDDEN_CHATS;
++        }
+         if (isUnreadOnlyList()) {
+             if (dialogsType == 0 || MessagesController.getInstance(currentAccount).isDialogsEndReached(folderId)) {
+                 return DialogsEmptyCell.TYPE_FILTER_NO_UNREAD_CHATS;
+@@ -1895,7 +1898,11 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
+                 }
+             }
+ 
+-            if (communityId == 0 && !forceShowEmptyCell && dialogsType != 7 && dialogsType != 8 && !MessagesController.getInstance(currentAccount).isDialogsEndReached(folderId)) {
++            boolean inuHiddenChats = parentFragment != null && parentFragment.inu_isHiddenChats();
++            if (inuHiddenChats && dialogsCount > 0) {
++                parentFragment.setScrollDisabled(false);
++            }
++            if (!inuHiddenChats && communityId == 0 && !forceShowEmptyCell && dialogsType != 7 && dialogsType != 8 && !MessagesController.getInstance(currentAccount).isDialogsEndReached(folderId)) {
+                 if (dialogsCount != 0) {
+                     itemInternals.add(new ItemInternal(VIEW_TYPE_FLICKER));
+                 }
+@@ -1908,7 +1915,7 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
+                     itemInternals.add(new ItemInternal(VIEW_TYPE_EMPTY, dialogsEmptyType()));
+                 }
+             } else {
+-                if (folderId == 0 && dialogsCount > 10 && dialogsType == DialogsActivity.DIALOGS_TYPE_DEFAULT) {
++                if (!inuHiddenChats && folderId == 0 && dialogsCount > 10 && dialogsType == DialogsActivity.DIALOGS_TYPE_DEFAULT) {
+                     itemInternals.add(new ItemInternal(VIEW_TYPE_NEW_CHAT_HINT));
+                 }
+                 itemInternals.add(new ItemInternal(VIEW_TYPE_LAST_EMPTY));
+@@ -1928,7 +1935,7 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
+     }
+ 
+     private void inu_addExtraEntries() {
+-        if (communityId != 0) {
++        if (communityId != 0 || (parentFragment != null && parentFragment.inu_isHiddenChats())) {
+             return;
+         }
+         java.util.List<desu.inugram.helpers.dialogs.DialogEntriesHelper.Entry> linked = desu.inugram.helpers.dialogs.DialogEntriesHelper.getEntries(currentAccount, dialogsType, folderId, isOnlySelect);
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CacheChatsExceptionsFragment.java b/TMessagesProj/src/main/java/org/telegram/ui/CacheChatsExceptionsFragment.java
+index 5bd7fe32e9..e869079440 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/CacheChatsExceptionsFragment.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/CacheChatsExceptionsFragment.java
+@@ -216,6 +216,9 @@ public class CacheChatsExceptionsFragment extends BaseFragment {
+         items.add(new Item(VIEW_TYPE_ADD_EXCEPTION, null));
+         boolean added = false;
+         for (CacheByChatsController.KeepMediaException exception : exceptionsDialogs) {
++            if (desu.inugram.helpers.security.ParanoiaHelper.isHiddenStorage(currentAccount, exception.dialogId)) {
++                continue;
++            }
+             items.add(new Item(VIEW_TYPE_CHAT, exception));
+             added = true;
+         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CacheControlActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/CacheControlActivity.java
+index cb72e411e3..d970e345ee 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/CacheControlActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/CacheControlActivity.java
+@@ -246,22 +246,23 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
+                 return;
+             }
+         }
++        final int account = org.telegram.messenger.UserConfig.selectedAccount;
+         Utilities.cacheClearQueue.postRunnable(() -> {
+             canceled = false;
+-            long cacheSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 5);
+-            long cacheTempSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 4);
+-            long photoSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE), 0);
+-            photoSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE_PUBLIC), 0);
+-            long videoSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO), 0);
+-            videoSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO_PUBLIC), 0);
+-            long documentsSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), 1);
+-            documentsSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), 1);
+-            long musicSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), 2);
+-            musicSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), 2);
+-            long stickersCacheSize = getDirectorySize(new File(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), "acache"), 0);
+-            stickersCacheSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 3);
+-            long audioSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_AUDIO), 0);
+-            long storiesSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_STORIES), 0);
++            long cacheSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 5);
++            long cacheTempSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 4);
++            long photoSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE), 0);
++            photoSize += getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE_PUBLIC), 0);
++            long videoSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO), 0);
++            videoSize += getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO_PUBLIC), 0);
++            long documentsSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), 1);
++            documentsSize += getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), 1);
++            long musicSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), 2);
++            musicSize += getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), 2);
++            long stickersCacheSize = getDirectorySize(account, new File(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), "acache"), 0);
++            stickersCacheSize += getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 3);
++            long audioSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_AUDIO), 0);
++            long storiesSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_STORIES), 0);
+             long logsSize = FileLog.inu_getCleanableLogsSize();
+             if (!BuildVars.DEBUG_VERSION && logsSize < 1024 * 1024 * 256) {
+                 logsSize = 0;
+@@ -327,24 +328,25 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
+         databaseSize = MessagesStorage.getInstance(currentAccount).getDatabaseSize();
+         loadingDialogs = true;
+ 
++        final int account = currentAccount;
+         Utilities.globalQueue.postRunnable(() -> {
+-            cacheSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 5);
++            cacheSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 5);
+             if (canceled) {
+                 return;
+             }
+ 
+-            cacheTempSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 4);
++            cacheTempSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 4);
+             if (canceled) {
+                 return;
+             }
+ 
+-            photoSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE), 0);
+-            photoSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE_PUBLIC), 0);
++            photoSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE), 0);
++            photoSize += getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE_PUBLIC), 0);
+             if (canceled) {
+                 return;
+             }
+-            videoSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO), 0);
+-            videoSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO_PUBLIC), 0);
++            videoSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO), 0);
++            videoSize += getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO_PUBLIC), 0);
+             if (canceled) {
+                 return;
+             }
+@@ -355,27 +357,27 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
+             if (canceled) {
+                 return;
+             }
+-            documentsSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), 1);
+-            documentsSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), 1);
++            documentsSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), 1);
++            documentsSize += getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), 1);
+             if (canceled) {
+                 return;
+             }
+-            musicSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), 2);
+-            musicSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), 2);
++            musicSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), 2);
++            musicSize += getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), 2);
+             if (canceled) {
+                 return;
+             }
+-            stickersCacheSize = getDirectorySize(new File(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), "acache"), 0);
++            stickersCacheSize = getDirectorySize(account, new File(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), "acache"), 0);
+             if (canceled) {
+                 return;
+             }
+-            cacheEmojiSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 3);
++            cacheEmojiSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 3);
+             if (canceled) {
+                 return;
+             }
+             stickersCacheSize += cacheEmojiSize;
+-            audioSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_AUDIO), 0);
+-            storiesSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_STORIES), 0);
++            audioSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_AUDIO), 0);
++            storiesSize = getDirectorySize(account, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_STORIES), 0);
+             if (canceled) {
+                 return;
+             }
+@@ -478,8 +480,11 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
+             ArrayList<Long> unknownChats = new ArrayList<>();
+             for (int i = 0; i < dilogsFilesEntities.size(); i++) {
+                 DialogFileEntities dialogEntities = dilogsFilesEntities.valueAt(i);
++                if (desu.inugram.helpers.security.ParanoiaHelper.isHiddenStorage(currentAccount, dialogEntities.dialogId)) {
++                    continue;
++                }
+                 entities.add(dialogEntities);
+-                if (getMessagesController().getUserOrChat(entities.get(i).dialogId) == null) {
++                if (getMessagesController().getUserOrChat(dialogEntities.dialogId) == null) {
+                     if (dialogEntities.dialogId > 0) {
+                         unknownUsers.add(dialogEntities.dialogId);
+                     } else {
+@@ -593,6 +598,9 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
+                     continue;
+                 }
+                 FilePathDatabase.FileMeta fileMetadata = getFileLoader().getFileDatabase().getFileDialogId(fileEntry, null);
++                if (fileMetadata != null && desu.inugram.helpers.security.ParanoiaHelper.isHiddenStorage(currentAccount, fileMetadata.dialogId)) {
++                    continue;
++                }
+                 int addToType = type;
+                 String fileName = fileEntry.getName().toLowerCase();
+                 if (fileName.endsWith(".mp3") || fileName.endsWith(".m4a") ) {
+@@ -825,10 +833,13 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
+         canceled = true;
+     }
+ 
+-    private static long getDirectorySize(File dir, int documentsMusicType) {
+-        if (dir == null || canceled) {
++    private static long getDirectorySize(int account, File dir, int documentsMusicType) {
++        if (dir == null || canceled || Thread.currentThread().isInterrupted()) {
+             return 0;
+         }
++        if (desu.inugram.helpers.security.HiddenChatsHelper.hasStorageFilter(account)) {
++            return desu.inugram.helpers.security.HiddenChatsHelper.getFilteredDirSize(account, dir, documentsMusicType, () -> canceled);
++        }
+         long size = 0;
+         if (dir.isDirectory()) {
+             size = Utilities.getDirSize(dir.getAbsolutePath(), documentsMusicType, false);
+@@ -1075,32 +1086,32 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
+             if (a == 9) {
+                 logsSize = FileLog.inu_getCleanableLogsSize();
+             } else if (type == FileLoader.MEDIA_DIR_CACHE) {
+-                cacheSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 5);
+-                cacheTempSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 4);
++                cacheSize = getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 5);
++                cacheTempSize = getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 4);
+                 imagesCleared = true;
+             } else if (type == FileLoader.MEDIA_DIR_AUDIO) {
+-                audioSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_AUDIO), documentsMusicType);
++                audioSize = getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_AUDIO), documentsMusicType);
+             } else if (type == FileLoader.MEDIA_DIR_STORIES) {
+-                storiesSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_STORIES), documentsMusicType);
++                storiesSize = getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_STORIES), documentsMusicType);
+             } else if (type == FileLoader.MEDIA_DIR_DOCUMENT) {
+                 if (documentsMusicType == 1) {
+-                    documentsSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), documentsMusicType);
+-                    documentsSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), documentsMusicType);
++                    documentsSize = getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), documentsMusicType);
++                    documentsSize += getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), documentsMusicType);
+                 } else {
+-                    musicSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), documentsMusicType);
+-                    musicSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), documentsMusicType);
++                    musicSize = getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_DOCUMENT), documentsMusicType);
++                    musicSize += getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_FILES), documentsMusicType);
+                 }
+             } else if (type == FileLoader.MEDIA_DIR_IMAGE) {
+                 imagesCleared = true;
+-                photoSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE), documentsMusicType);
+-                photoSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE_PUBLIC), documentsMusicType);
++                photoSize = getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE), documentsMusicType);
++                photoSize += getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_IMAGE_PUBLIC), documentsMusicType);
+             } else if (type == FileLoader.MEDIA_DIR_VIDEO) {
+-                videoSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO), documentsMusicType);
+-                videoSize += getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO_PUBLIC), documentsMusicType);
++                videoSize = getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO), documentsMusicType);
++                videoSize += getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_VIDEO_PUBLIC), documentsMusicType);
+             } else if (type == 100) {
+                 imagesCleared = true;
+-                stickersCacheSize = getDirectorySize(new File(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), "acache"), documentsMusicType);
+-                cacheEmojiSize = getDirectorySize(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 3);
++                stickersCacheSize = getDirectorySize(currentAccount, new File(FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), "acache"), documentsMusicType);
++                cacheEmojiSize = getDirectorySize(currentAccount, FileLoader.checkDirectory(FileLoader.MEDIA_DIR_CACHE), 3);
+                 stickersCacheSize += cacheEmojiSize;
+             }
+         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogsEmptyCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogsEmptyCell.java
+index 671afefe76..10526ae90b 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogsEmptyCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogsEmptyCell.java
+@@ -48,7 +48,8 @@ public class DialogsEmptyCell extends LinearLayout {
+         TYPE_WELCOME_WITH_CONTACTS = 1,
+         TYPE_FILTER_NO_CHATS_TO_DISPLAY = 2,
+         TYPE_FILTER_ADDING_CHATS = 3,
+-        TYPE_FILTER_NO_UNREAD_CHATS = 4;
++        TYPE_FILTER_NO_UNREAD_CHATS = 4,
++        TYPE_HIDDEN_CHATS = 5;
+     private final static int TYPE_UNSPECIFIED = -1;
+ 
+     @Retention(RetentionPolicy.SOURCE)
+@@ -58,7 +59,8 @@ public class DialogsEmptyCell extends LinearLayout {
+             TYPE_WELCOME_WITH_CONTACTS,
+             TYPE_FILTER_NO_CHATS_TO_DISPLAY,
+             TYPE_FILTER_ADDING_CHATS,
+-            TYPE_FILTER_NO_UNREAD_CHATS
++            TYPE_FILTER_NO_UNREAD_CHATS,
++            TYPE_HIDDEN_CHATS
+     })
+     public @interface EmptyType {}
+ 
+@@ -158,6 +160,12 @@ public class DialogsEmptyCell extends LinearLayout {
+                 titleView.setText(LocaleController.getString(R.string.FilterNoUnreadChats));
+                 help = LocaleController.getString(R.string.FilterNoUnreadChatsInfo);
+                 break;
++            case TYPE_HIDDEN_CHATS:
++                imageView.setAutoRepeat(false);
++                icon = R.raw.filter_no_chats;
++                titleView.setText(LocaleController.getString(R.string.InuHiddenChatsEmptyTitle));
++                help = LocaleController.getString(R.string.InuHiddenChatsEmptyHint);
++                break;
+             default:
+             case TYPE_FILTER_ADDING_CHATS:
+                 imageView.setAutoRepeat(true);
+@@ -277,7 +285,7 @@ public class DialogsEmptyCell extends LinearLayout {
+ 
+     public void updateLayout() {
+         int offset = 0;
+-        if (getParent() instanceof View && (currentType == TYPE_FILTER_NO_CHATS_TO_DISPLAY || currentType == TYPE_FILTER_ADDING_CHATS || currentType == TYPE_FILTER_NO_UNREAD_CHATS)) {
++        if (getParent() instanceof View && (currentType == TYPE_FILTER_NO_CHATS_TO_DISPLAY || currentType == TYPE_FILTER_ADDING_CHATS || currentType == TYPE_FILTER_NO_UNREAD_CHATS || currentType == TYPE_HIDDEN_CHATS)) {
+             View view = (View) getParent();
+             int paddingTop = view.getPaddingTop();
+             if (paddingTop != 0) {
+@@ -311,7 +319,7 @@ public class DialogsEmptyCell extends LinearLayout {
+     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+         if (currentType == TYPE_WELCOME_NO_CONTACTS || currentType == TYPE_WELCOME_WITH_CONTACTS) {
+             super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(measureUtyanHeight(heightMeasureSpec), MeasureSpec.EXACTLY));
+-        } else if (currentType == TYPE_FILTER_NO_CHATS_TO_DISPLAY || currentType == TYPE_FILTER_ADDING_CHATS || currentType == TYPE_FILTER_NO_UNREAD_CHATS) {
++        } else if (currentType == TYPE_FILTER_NO_CHATS_TO_DISPLAY || currentType == TYPE_FILTER_ADDING_CHATS || currentType == TYPE_FILTER_NO_UNREAD_CHATS || currentType == TYPE_HIDDEN_CHATS) {
+             int totalHeight;
+             if (getParent() instanceof View) {
+                 View view = (View) getParent();
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index b287acb5af..c8f9e70190 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -2958,6 +2958,9 @@ public class ChatActivity extends BaseFragment implements
+         }
+ 
+         dialog_id_Long = dialog_id;
++        if (!desu.inugram.helpers.security.HiddenChatsHelper.canOpenDialog(currentAccount, dialog_id)) {
++            return false;
++        }
+ 
+         transitionAnimationGlobalIndex = NotificationCenter.getGlobalInstance().setAnimationInProgress(transitionAnimationGlobalIndex, new int[0]);
+ 
+@@ -14142,7 +14145,7 @@ public class ChatActivity extends BaseFragment implements
+         }
+         if (Build.VERSION.SDK_INT >= 23 && getParentActivity() != null) {
+             if (getParentActivity().checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+-                getParentActivity().requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 3);
++                desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(getParentActivity(), new String[]{Manifest.permission.RECORD_AUDIO}, 3);
+                 return true;
+             }
+         }
+@@ -15166,7 +15169,7 @@ public class ChatActivity extends BaseFragment implements
+     private void processSelectedAttach(int which) {
+         if (which == attach_photo) {
+             if (Build.VERSION.SDK_INT >= 23 && getParentActivity().checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+-                getParentActivity().requestPermissions(new String[]{Manifest.permission.CAMERA}, 19);
++                desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(getParentActivity(), new String[]{Manifest.permission.CAMERA}, 19);
+                 return;
+             }
+             try {
+@@ -15191,14 +15194,14 @@ public class ChatActivity extends BaseFragment implements
+             if (Build.VERSION.SDK_INT >= 33) {
+                 if (activity.checkSelfPermission(Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED) {
+                     try {
+-                        getParentActivity().requestPermissions(new String[]{Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                        desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(getParentActivity(), new String[]{Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+                     } catch (Throwable ignore) {}
+                     return;
+                 }
+             } else if (Build.VERSION.SDK_INT >= 23) {
+                 if (activity.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                     try {
+-                        getParentActivity().requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                        desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(getParentActivity(), new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+                     } catch (Throwable ignore) {}
+                     return;
+                 }
+@@ -15246,7 +15249,7 @@ public class ChatActivity extends BaseFragment implements
+         } else if (which == attach_video) {
+             if (Build.VERSION.SDK_INT >= 23 && getParentActivity().checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                 try {
+-                    getParentActivity().requestPermissions(new String[]{Manifest.permission.CAMERA}, BasePermissionsActivity.REQUEST_CODE_OPEN_CAMERA);
++                    desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(getParentActivity(), new String[]{Manifest.permission.CAMERA}, BasePermissionsActivity.REQUEST_CODE_OPEN_CAMERA);
+                 } catch (Throwable ignore) {
+ 
+                 }
+@@ -32480,6 +32483,10 @@ public class ChatActivity extends BaseFragment implements
+     @Override
+     public void onResume() {
+         super.onResume();
++        if (dialog_id != 0 && !desu.inugram.helpers.security.HiddenChatsHelper.canOpenDialog(currentAccount, dialog_id)) {
++            desu.inugram.helpers.security.HiddenChatsHelper.lockNow(this);
++            return;
++        }
+         if (inu_classicChannelButton != InuConfig.CLASSIC_CHANNEL_BUTTON.getValue() && isNewsChannel()) {
+             updateBottomOverlay();
+         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
+index a77a66e1ba..fa3e7d8121 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
+@@ -2741,11 +2741,11 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+                     }
+                     if (Build.VERSION.SDK_INT >= 33) {
+                         if (activity.checkSelfPermission(Manifest.permission.READ_MEDIA_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+-                            activity.requestPermissions(new String[]{Manifest.permission.READ_MEDIA_AUDIO}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                            desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(activity, new String[]{Manifest.permission.READ_MEDIA_AUDIO}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+                             return;
+                         }
+                     } else if (Build.VERSION.SDK_INT >= 23 && activity.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+-                        AndroidUtilities.findActivity(getContext()).requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                        desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(AndroidUtilities.findActivity(getContext()), new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+                         return;
+                     }
+                     openAudioLayout(true);
+@@ -2756,11 +2756,11 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+                     if (Build.VERSION.SDK_INT >= 33) {
+                         if (activity.checkSelfPermission(Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED ||
+                                 activity.checkSelfPermission(Manifest.permission.READ_MEDIA_VIDEO) != PackageManager.PERMISSION_GRANTED) {
+-                            activity.requestPermissions(new String[]{Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                            desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(activity, new String[]{Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+                             return;
+                         }
+                     } else if (Build.VERSION.SDK_INT >= 23 && activity.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+-                        AndroidUtilities.findActivity(getContext()).requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                        desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(AndroidUtilities.findActivity(getContext()), new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+                         return;
+                     }
+                     openDocumentsLayout(true);
+@@ -2770,7 +2770,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+                     }
+                     if (Build.VERSION.SDK_INT >= 23 && plainTextEnabled) {
+                         if (getContext().checkSelfPermission(Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
+-                            AndroidUtilities.findActivity(getContext()).requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, BasePermissionsActivity.REQUEST_CODE_ATTACH_CONTACT);
++                            desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(AndroidUtilities.findActivity(getContext()), new String[]{Manifest.permission.READ_CONTACTS}, BasePermissionsActivity.REQUEST_CODE_ATTACH_CONTACT);
+                             return;
+                         }
+                     }
+@@ -4513,11 +4513,11 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
+             if (activity != null) {
+                 if (Build.VERSION.SDK_INT >= 33) {
+                     if (activity.checkSelfPermission(Manifest.permission.READ_MEDIA_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+-                        activity.requestPermissions(new String[]{Manifest.permission.READ_MEDIA_AUDIO}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                        desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(activity, new String[]{Manifest.permission.READ_MEDIA_AUDIO}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+                         return;
+                     }
+                 } else if (Build.VERSION.SDK_INT >= 23 && activity.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+-                    activity.requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                    desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(activity, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+                     return;
+                 }
+             }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertLocationLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertLocationLayout.java
+index 7fee5d8599..3a1384475a 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertLocationLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertLocationLayout.java
+@@ -1843,13 +1843,13 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
+                         if (adapter != null) {
+                             adapter.setMyLocationDenied(locationDenied, askedForLocation);
+                         }
+-                        activity.requestPermissions(permissions, BasePermissionsActivity.REQUEST_CODE_GEOLOCATION);
++                        desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(activity, permissions, BasePermissionsActivity.REQUEST_CODE_GEOLOCATION);
+                     } else if (Build.VERSION.SDK_INT >= 29 && parentAlert.isStoryLocationPicker && parentAlert.storyLocationPickerPhotoFile != null && activity.checkSelfPermission(Manifest.permission.ACCESS_MEDIA_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                         askedForLocation = true;
+                         if (adapter != null) {
+                             adapter.setMyLocationDenied(locationDenied, askedForLocation);
+                         }
+-                        activity.requestPermissions(new String[]{Manifest.permission.ACCESS_MEDIA_LOCATION}, BasePermissionsActivity.REQUEST_CODE_MEDIA_GEO);
++                        desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(activity, new String[]{Manifest.permission.ACCESS_MEDIA_LOCATION}, BasePermissionsActivity.REQUEST_CODE_MEDIA_GEO);
+                     }
+                 }
+             }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
+index 9ca032171c..0b6451e4b2 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlertPhotoLayout.java
+@@ -982,7 +982,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+             if (Build.VERSION.SDK_INT >= 23) {
+                 if (adapter.needCamera && selectedAlbumEntry == galleryAlbumEntry && position == 0 && noCameraPermissions) {
+                     try {
+-                        fragment.getParentActivity().requestPermissions(new String[]{Manifest.permission.CAMERA}, 18);
++                        desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(fragment.getParentActivity(), new String[]{Manifest.permission.CAMERA}, 18);
+                     } catch (Exception ignore) {
+ 
+                     }
+@@ -990,11 +990,11 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+                 } else if (noGalleryPermissions) {
+                     if (Build.VERSION.SDK_INT >= 33) {
+                         try {
+-                            fragment.getParentActivity().requestPermissions(new String[]{Manifest.permission.READ_MEDIA_VIDEO, Manifest.permission.READ_MEDIA_IMAGES}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                            desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(fragment.getParentActivity(), new String[]{Manifest.permission.READ_MEDIA_VIDEO, Manifest.permission.READ_MEDIA_IMAGES}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+                         } catch (Exception ignore) {}
+                     } else {
+                         try {
+-                            fragment.getParentActivity().requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                            desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(fragment.getParentActivity(), new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+                         } catch (Exception ignore) {}
+                     }
+                     return;
+@@ -1361,7 +1361,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+                 if (Build.VERSION.SDK_INT >= 23) {
+                     if (getContext().checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                         requestingPermissions = true;
+-                        baseFragment.getParentActivity().requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 21);
++                        desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(baseFragment.getParentActivity(), new String[]{Manifest.permission.RECORD_AUDIO}, 21);
+                         return false;
+                     }
+                 }
+@@ -1600,9 +1600,9 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+     private void requestGalleryPermission() {
+         try {
+             if (Build.VERSION.SDK_INT >= 33) {
+-                parentAlert.baseFragment.getParentActivity().requestPermissions(new String[]{Manifest.permission.READ_MEDIA_VIDEO, Manifest.permission.READ_MEDIA_IMAGES}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(parentAlert.baseFragment.getParentActivity(), new String[]{Manifest.permission.READ_MEDIA_VIDEO, Manifest.permission.READ_MEDIA_IMAGES}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+             } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+-                parentAlert.baseFragment.getParentActivity().requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
++                desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(parentAlert.baseFragment.getParentActivity(), new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, BasePermissionsActivity.REQUEST_CODE_EXTERNAL_STORAGE);
+             }
+         } catch (Exception ignore) {}
+     }
+@@ -1611,7 +1611,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+             if (ContextCompat.checkSelfPermission(parentAlert.baseFragment.getParentActivity(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                 try {
+-                    parentAlert.baseFragment.getParentActivity().requestPermissions(new String[]{Manifest.permission.CAMERA}, 18);
++                    desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(parentAlert.baseFragment.getParentActivity(), new String[]{Manifest.permission.CAMERA}, 18);
+                 } catch (Exception ignore) {
+                 }
+                 return;
+@@ -2564,7 +2564,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
+                 if (noCameraPermissions = (fragment.getParentActivity().checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)) {
+                     if (request) {
+                         try {
+-                            parentAlert.baseFragment.getParentActivity().requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.READ_EXTERNAL_STORAGE}, 17);
++                            desu.inugram.helpers.security.HiddenChatsHelper.requestPermissions(parentAlert.baseFragment.getParentActivity(), new String[]{Manifest.permission.CAMERA, Manifest.permission.READ_EXTERNAL_STORAGE}, 17);
+                         } catch (Exception ignore) {
+ 
+                         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
+index 487df7f56c..b1ee887b8d 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/FragmentSearchField.java
+@@ -21,8 +21,11 @@ import android.transition.TransitionSet;
+ import android.transition.TransitionValues;
+ import android.transition.Visibility;
+ import android.util.TypedValue;
++import android.view.GestureDetector;
+ import android.view.Gravity;
++import android.view.HapticFeedbackConstants;
+ import android.view.KeyEvent;
++import android.view.MotionEvent;
+ import android.view.View;
+ import android.view.ViewGroup;
+ import android.view.inputmethod.EditorInfo;
+@@ -69,10 +72,25 @@ public class FragmentSearchField extends FrameLayout implements FactorAnimator.T
+     private BlurredBackgroundDrawable blurredBackgroundDrawable;
+     public desu.inugram.ui.ClassicBarDrawable inu_classicBackground;
+     public desu.inugram.helpers.pillstack.PillStackController inu_pillStackController;
++    public Runnable inu_onEmptyLongPress;
++    private final GestureDetector inu_longPressDetector;
+ 
+     public FragmentSearchField(Context context, Theme.ResourcesProvider resourcesProvider) {
+         super(context);
+         this.resourcesProvider = resourcesProvider;
++        inu_longPressDetector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
++            @Override
++            public void onLongPress(MotionEvent e) {
++                if (inu_onEmptyLongPress != null && editText.getText().length() == 0 && !editText.hasFocus()) {
++                    performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
++                    MotionEvent cancel = MotionEvent.obtain(e);
++                    cancel.setAction(MotionEvent.ACTION_CANCEL);
++                    editText.dispatchTouchEvent(cancel);
++                    cancel.recycle();
++                    inu_onEmptyLongPress.run();
++                }
++            }
++        });
+ 
+         editText = new EditTextBoldCursor(context) {
+             @Override
+@@ -568,4 +586,12 @@ public class FragmentSearchField extends FrameLayout implements FactorAnimator.T
+         }
+         searchFilterLayout.setTag(visible ? 1 : null);
+     }
++
++    @Override
++    public boolean dispatchTouchEvent(MotionEvent ev) {
++        if (inu_onEmptyLongPress != null && editText.getText().length() == 0 && !editText.hasFocus()) {
++            inu_longPressDetector.onTouchEvent(ev);
++        }
++        return super.dispatchTouchEvent(ev);
++    }
+ }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
+index ef6424012e..3053035379 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ShareAlert.java
+@@ -3484,6 +3484,9 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+                     SQLiteCursor cursor = MessagesStorage.getInstance(currentAccount).getDatabase().queryFinalized("SELECT did, date FROM dialogs ORDER BY date DESC LIMIT 400");
+                     while (cursor.next()) {
+                         long id = cursor.longValue(0);
++                        if (desu.inugram.helpers.security.ParanoiaHelper.isHidden(currentAccount, id)) {
++                            continue;
++                        }
+                         DialogSearchResult dialogSearchResult = new DialogSearchResult();
+                         dialogSearchResult.date = cursor.intValue(1);
+                         dialogsResult.put(id, dialogSearchResult);
+@@ -3586,6 +3589,9 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
+                     cursor = MessagesStorage.getInstance(currentAccount).getDatabase().queryFinalized("SELECT u.data, u.status, u.name, u.uid FROM contacts as c CROSS JOIN users as u ON u.uid = c.uid");
+                     while (cursor.next()) {
+                         long uid = cursor.longValue(3);
++                        if (desu.inugram.helpers.security.ParanoiaHelper.isHidden(currentAccount, uid)) {
++                            continue;
++                        }
+                         if (dialogsResult.indexOfKey(uid) >= 0) {
+                             continue;
+                         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+index d22b406fa4..156662aadb 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
+@@ -616,6 +616,19 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+     private ActionBarMenuSubItem readItem;
+     @Nullable
+     private ActionBarMenuSubItem blockItem;
++    @Nullable
++    private ActionBarMenuSubItem inu_unhideItem;
++
++    private boolean inu_hiddenChats;
++    private boolean inu_hiddenForward;
++
++    public boolean inu_isHiddenChats() {
++        return inu_hiddenChats;
++    }
++
++    public boolean inu_isHiddenForward() {
++        return inu_hiddenForward;
++    }
+ 
+     private float additionalFloatingTranslation;
+     private float floatingButtonPanOffset;
+@@ -738,6 +751,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+     private final static int remove_from_folder = 110;
+     private final static int community_ungroup = 111;
+     private final static int inu_select_all = 900;
++    private final static int inu_unhide = 901;
+     private desu.inugram.helpers.dialogs.LinkedChatsHelper.Observer inu_linkedChatsObserver;
+ 
+     private final static int ARCHIVE_ITEM_STATE_PINNED = 0;
+@@ -2197,7 +2211,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             if (hasStories && !actionModeFullyShowed) {
+                 t += dp(DialogStoriesCell.HEIGHT_IN_DP);
+             }
+-            if (!actionModeFullyShowed && !NonIslandHelper.globalSearch()) {
++            if (!actionModeFullyShowed && !NonIslandHelper.globalSearch() && !shouldSuppressSearchFieldSpace()) {
+                 t += dp(SEARCH_FIELD_HEIGHT);
+             }
+ 
+@@ -2925,7 +2939,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             allowBots = arguments.getBoolean("allowBots", true);
+             closeFragment = arguments.getBoolean("closeFragment", true);
+             allowGlobalSearch = arguments.getBoolean("allowGlobalSearch", true);
+-            hasMainTabs = arguments.getBoolean("hasMainTabs", false) && !MainTabsHelper.isHidden();
++            inu_hiddenChats = arguments.getBoolean("inu_hiddenChats", false);
++            if (inu_hiddenChats && !desu.inugram.helpers.security.HiddenChatsHelper.isSessionUnlockedForAccount(currentAccount)) {
++                return false;
++            }
++            int forwardSourceAccount = arguments.getInt("inu_forwardSource", currentAccount);
++            inu_hiddenForward = onlySelect && initialDialogsType == DIALOGS_TYPE_FORWARD && (
++                desu.inugram.helpers.security.HiddenChatsHelper.isSessionUnlockedForAccount(forwardSourceAccount) ||
++                (parentForwardDialogFragment != null && parentForwardDialogFragment.inu_isHiddenForward())
++            );
++            hasMainTabs = !inu_hiddenChats && arguments.getBoolean("hasMainTabs", false) && !MainTabsHelper.isHidden();
+ 
+             byte[] requestPeerTypeBytes = arguments.getByteArray("requestPeerType");
+             if (requestPeerTypeBytes != null) {
+@@ -3311,7 +3334,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         if (inu_folderGroups != null) inu_folderGroups.releaseInactive(null);
+         inu_folderGroups = null;
+         if (arguments != null) {
+-            hasMainTabs = arguments.getBoolean("hasMainTabs", false) && !MainTabsHelper.isHidden();
++            hasMainTabs = !inu_hiddenChats && arguments.getBoolean("hasMainTabs", false) && !MainTabsHelper.isHidden();
+         }
+         additionNavigationBarHeight = hasMainTabs ? dp(MainTabsHelper.getMainTabsHeightWithMargins()) : 0;
+         additionFloatingButtonOffset = hasMainTabs ? dp(MainTabsHelper.getMainTabsHeight() + MainTabsHelper.getMainTabsMargin()) : 0;
+@@ -3331,6 +3354,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         ActionBarMenu menu = actionBar.createMenu();
+         menu.setTranslationX(-dp(5));
+         searchItem = menu.addItem(0, R.drawable.outline_header_search).setIsSearchField(true, false);
++        if (!onlySelect && folderId == 0 && communityId == 0 && searchString == null && !inu_hiddenChats) {
++            searchItem.setOnLongClickListener(v -> {
++                desu.inugram.helpers.security.HiddenChatsHelper.openHiddenChats(DialogsActivity.this);
++                return true;
++            });
++        }
+         searchItem.setOnClickListener(v -> {
+             showSearch(true, false, true);
+             fragmentSearchFieldWatcher.toggleSearch(true);
+@@ -3417,6 +3446,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         if (initialDialogsType == DIALOGS_TYPE_DEFAULT) {
+             fragmentSearchField.inu_pillStackController = desu.inugram.helpers.pillstack.PillStackHelper.attach(this, fragmentSearchField, fragmentSearchField.editText);
+         }
++        if (!onlySelect && folderId == 0 && communityId == 0 && searchString == null && !inu_hiddenChats) {
++            fragmentSearchField.inu_onEmptyLongPress = () -> desu.inugram.helpers.security.HiddenChatsHelper.openHiddenChats(DialogsActivity.this);
++        }
+ 
+         fragmentSearchField.setCloseButtonOnClickListener(() -> {
+             if (searchViewPager != null && searchViewPager.actionModeShowing()) {
+@@ -3565,7 +3597,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         });
+         fragmentSearchFieldWatcher.setDoNotCloseAfterFieldEmpty();
+ 
+-        if (initialDialogsType == DIALOGS_TYPE_DEFAULT && !(inu_isMainDialogsScreen() && desu.inugram.InuConfig.HIDE_DIALOGS_MENU.getValue())) {
++        if (initialDialogsType == DIALOGS_TYPE_DEFAULT && (inu_hiddenChats || !(inu_isMainDialogsScreen() && desu.inugram.InuConfig.HIDE_DIALOGS_MENU.getValue()))) {
+             optionsItem = menu.addItem(4, R.drawable.ic_ab_other);
+             optionsItem.setContentDescription(LocaleController.getString(R.string.AccDescrMoreOptions));
+             optionsItem.setOnClickListener(v -> {
+@@ -3626,12 +3658,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                 ThemeBind.backgroundColor(actionBar, Theme.key_windowBackgroundWhite, getResourceProvider());
+             }
+         } else {
+-            if (searchString != null || folderId != 0 || communityId != 0) {
++            if (searchString != null || folderId != 0 || communityId != 0 || inu_hiddenChats) {
+                 actionBar.setBackButtonDrawable(backDrawable = new BackDrawable(false));
+             } else if (desu.inugram.InuConfig.NAVIGATION_DRAWER.getValue()) {
+                 actionBar.setBackButtonDrawable(desu.inugram.helpers.dialogs.DrawerHelper.createMenuDrawable());
+             }
+-            if (folderId != 0) {
++            if (inu_hiddenChats) {
++                actionBar.setTitle(getString(R.string.InuHiddenChatsTitle));
++            } else if (folderId != 0) {
+                 actionBar.setTitle(getString(R.string.ArchivedChats));
+             } else if (communityId != 0) {
+                 actionBar.setTitle(DialogObject.getName(community));
+@@ -3680,7 +3714,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+ 
+         if (
+             (initialDialogsType == DIALOGS_TYPE_DEFAULT && !onlySelect || initialDialogsType == DIALOGS_TYPE_FORWARD) &&
+-            folderId == 0 && communityId == 0 && TextUtils.isEmpty(searchString)
++            folderId == 0 && communityId == 0 && !inu_hiddenChats && TextUtils.isEmpty(searchString)
+         ) {
+             filterTabsView = new FilterTabsView(context, resourceProvider, true) {
+                 @Override
+@@ -4078,7 +4112,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                         } else {
+                             hideActionMode(true);
+                         }
+-                    } else if (onlySelect || folderId != 0 || communityId != 0) {
++                    } else if (onlySelect || folderId != 0 || communityId != 0 || inu_hiddenChats) {
+                         finishFragment();
+                     }
+                 } else if (id == 1) {
+@@ -4214,7 +4248,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                     updateVisibleRows(MessagesController.UPDATE_MASK_SELECT_DIALOG);
+                     updateCounters(false);
+                     if (selectedDialogsCountTextView != null) selectedDialogsCountTextView.setNumber(selectedDialogs.size(), true);
+-                } else if (id == pin || id == read || id == delete || id == clear || id == mute || id == archive || id == block || id == archive2 || id == pin2) {
++                } else if (id == inu_unhide || id == pin || id == read || id == delete || id == clear || id == mute || id == archive || id == block || id == archive2 || id == pin2) {
+                     performSelectedDialogsAction(selectedDialogs, id, true, false);
+                 }
+             }
+@@ -4399,7 +4433,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                     if (hasStories && !rightSlidingDialogContainer.hasFragment() && !fixScrollYAfterArchiveOpened) {
+                         pTop -= dp(DialogStoriesCell.HEIGHT_IN_DP);
+                     }
+-                    boolean hasHiddenArchive = !fixScrollYAfterArchiveOpened && viewPage.dialogsType == DIALOGS_TYPE_DEFAULT && !onlySelect && folderId == 0 && communityId == 0 && getMessagesController().hasHiddenArchive() && viewPage.archivePullViewState == ARCHIVE_ITEM_STATE_HIDDEN && !desu.inugram.helpers.dialogs.PullActionHelper.hideArchiveRow();
++                    boolean hasHiddenArchive = !inu_hiddenChats && !fixScrollYAfterArchiveOpened && viewPage.dialogsType == DIALOGS_TYPE_DEFAULT && !onlySelect && folderId == 0 && communityId == 0 && getMessagesController().hasHiddenArchive() && viewPage.archivePullViewState == ARCHIVE_ITEM_STATE_HIDDEN && !desu.inugram.helpers.dialogs.PullActionHelper.hideArchiveRow();
+                     if ((hasHiddenArchive || (hasStories && !rightSlidingDialogContainer.hasFragment())) && dy < 0) {
+                         viewPage.listView.setOverScrollMode(View.OVER_SCROLL_ALWAYS);
+                         int currentPosition = viewPage.layoutManager.findFirstVisibleItemPosition();
+@@ -5695,7 +5729,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             showSearch(false, false, false);
+         }
+ 
+-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
++        if (!inu_hiddenChats && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+             FilesMigrationService.checkBottomSheet(this);
+         }
+         actionBar.setDrawBlurBackground(((ContentView) fragmentView)::drawBlurRect);
+@@ -5926,7 +5960,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         glassEngine.setGlassInvalidationListener(this::invalidateBlurCaptures);
+ 
+         ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onApplyWindowInsets);
+-        if (!onlySelect && folderId == 0) desu.inugram.helpers.dialogs.RecentChatsSidebar.attach(this, 0);
++        if (!onlySelect && folderId == 0 && !inu_hiddenChats) desu.inugram.helpers.dialogs.RecentChatsSidebar.attach(this, 0);
+         return fragmentView;
+     }
+ 
+@@ -6049,7 +6083,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+     }
+ 
+     private boolean shouldSuppressSearchFieldSpace() {
+-        return InuConfig.BOTTOM_TABS_HIDE_TOP_SEARCH.getValue() && animatorSearchVisible.getFloatValue() <= 0.01f;
++        return inu_hiddenChats || InuConfig.BOTTOM_TABS_HIDE_TOP_SEARCH.getValue() && animatorSearchVisible.getFloatValue() <= 0.01f;
+     }
+ 
+     public boolean isStarsSubscriptionHintVisible() {
+@@ -7065,6 +7099,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         readItem = otherItem.addSubItem(read, R.drawable.msg_markread, LocaleController.getString(R.string.MarkAsRead));
+         clearItem = otherItem.addSubItem(clear, R.drawable.msg_clear, LocaleController.getString(R.string.ClearHistory));
+         blockItem = otherItem.addSubItem(block, R.drawable.msg_block, LocaleController.getString(R.string.BlockUser));
++        inu_unhideItem = otherItem.addSubItem(inu_unhide, R.drawable.msg_clear, LocaleController.getString(R.string.InuHiddenChatsUnhide));
+         otherItem.addSubItem(inu_select_all, R.drawable.msg_select, LocaleController.getString(R.string.SelectAll));
+ 
+         muteItem.setOnLongClickListener(e -> {
+@@ -7207,7 +7242,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+     }
+ 
+     private void inu_applyDialogsTitle() {
+-        if (actionBar == null || communityId != 0 || desu.inugram.helpers.security.ParanoiaHelper.isDisguised()) {
++        if (actionBar == null || inu_hiddenChats || communityId != 0 || desu.inugram.helpers.security.ParanoiaHelper.isDisguised()) {
+             return;
+         }
+         if (folderId != 0 && !desu.inugram.InuConfig.DIALOGS_TITLE_TEXT_OVERRIDE_ARCHIVE.getValue()) {
+@@ -7533,6 +7568,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+     @Override
+     public void onResume() {
+         super.onResume();
++        if ((inu_hiddenChats && !desu.inugram.helpers.security.HiddenChatsHelper.isSessionUnlockedForAccount(currentAccount)) ||
++                (inu_hiddenForward && !desu.inugram.helpers.security.HiddenChatsHelper.isSessionUnlockedForAccount(arguments != null ? arguments.getInt("inu_forwardSource", currentAccount) : currentAccount))) {
++            desu.inugram.helpers.security.HiddenChatsHelper.lockNow(this);
++            return;
++        }
+         listViewTick();
+         checkUi_itemOptionsVisibility();
+         if (desu.inugram.helpers.security.ArchiveLockHelper.shouldGate(this, folderId)) {
+@@ -7589,7 +7629,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             tosAccepted = true;
+         }
+         final NotificationManager notificationManager = (NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE);
+-        if (tosAccepted && folderId == 0 && communityId == 0 && checkPermission && !onlySelect && Build.VERSION.SDK_INT >= 23) {
++        if (tosAccepted && folderId == 0 && communityId == 0 && !inu_hiddenChats && checkPermission && !onlySelect && Build.VERSION.SDK_INT >= 23) {
+             Activity activity = getParentActivity();
+             if (activity != null) {
+                 checkPermission = false;
+@@ -7634,7 +7674,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                     }
+                 }, afterSignup && (hasNotContactsPermission || hasNotNotificationsPermission) ? 4000 : 0);
+             }
+-        } else if (!onlySelect && folderId == 0 && communityId == 0 && XiaomiUtilities.isMIUI() && !XiaomiUtilities.isCustomPermissionGranted(XiaomiUtilities.OP_SHOW_WHEN_LOCKED)) {
++        } else if (!onlySelect && folderId == 0 && communityId == 0 && !inu_hiddenChats && XiaomiUtilities.isMIUI() && !XiaomiUtilities.isCustomPermissionGranted(XiaomiUtilities.OP_SHOW_WHEN_LOCKED)) {
+             if (getParentActivity() == null) {
+                 return;
+             }
+@@ -7663,7 +7703,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                     .create());
+             }
+ 
+-        } else if (folderId == 0 && communityId == 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && !notificationManager.canUseFullScreenIntent()) {
++        } else if (folderId == 0 && communityId == 0 && !inu_hiddenChats && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && !notificationManager.canUseFullScreenIntent()) {
+             if (getParentActivity() == null) {
+                 return;
+             }
+@@ -9469,7 +9509,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+     }
+ 
+     private void updateFloatingButtonVisibility(boolean animated) {
+-        final boolean isVisible = !(onlySelect && initialDialogsType != 10 || folderId != 0 || communityId != 0 || inPreviewMode || (searching && !onlySelect) || floatingButtonHidden);
++        final boolean isVisible = !(inu_hiddenChats || onlySelect && initialDialogsType != 10 || folderId != 0 || communityId != 0 || inPreviewMode || (searching && !onlySelect) || floatingButtonHidden);
+         final boolean inu_configurable = initialDialogsType == DIALOGS_TYPE_DEFAULT && !onlySelect;
+         final boolean inu_mainVisible = !inu_configurable || DialogsFabHelper.mainAction() != DialogsFabHelper.Action.NONE;
+         final boolean inu_secondaryVisible = !inu_configurable || DialogsFabHelper.secondaryAction() != DialogsFabHelper.Action.NONE;
+@@ -9528,11 +9568,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         if (desu.inugram.helpers.dialogs.PullActionHelper.hideArchiveRow()) {
+             return false;
+         }
+-        return !onlySelect && initialDialogsType == DIALOGS_TYPE_DEFAULT && communityId == 0 && folderId == 0 && getMessagesController().hasHiddenArchive();
++        return !inu_hiddenChats && !onlySelect && initialDialogsType == DIALOGS_TYPE_DEFAULT && communityId == 0 && folderId == 0 && getMessagesController().hasHiddenArchive();
+     }
+ 
+     public boolean inu_hasStandalonePull() {
+-        return !onlySelect && initialDialogsType == DIALOGS_TYPE_DEFAULT && communityId == 0 && folderId == 0 && desu.inugram.helpers.dialogs.PullActionHelper.isStandalonePull();
++        return !inu_hiddenChats && !onlySelect && initialDialogsType == DIALOGS_TYPE_DEFAULT && communityId == 0 && folderId == 0 && desu.inugram.helpers.dialogs.PullActionHelper.isStandalonePull();
+     }
+ 
+     private boolean waitingForDialogsAnimationEnd(ViewPage viewPage) {
+@@ -9970,6 +10010,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         int count = selectedDialogs.size();
+         int pinnedActionCount = 0;
+         boolean bulkUseLocalPin = false;
++        if (inu_hiddenChats && action == inu_unhide) {
++            desu.inugram.helpers.security.HiddenChatsHelper.unhideDialogs(currentAccount, selectedDialogs);
++            hideActionMode(true);
++            return;
++        }
+         if (action == archive || action == archive2) {
+             ArrayList<Long> copy = new ArrayList<>(selectedDialogs);
+             getMessagesController().addDialogToFolder(copy, canUnarchiveCount == 0 ? 1 : 0, -1, null, 0);
+@@ -10712,7 +10757,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             }
+         }
+         if (archiveItem != null && archive2Item != null) {
+-            if (canUnarchiveCount != 0 && communitiesCount == 0 && communityId == 0) {
++            if (inu_hiddenChats) {
++                archiveItem.setVisibility(View.GONE);
++                archive2Item.setVisibility(View.GONE);
++            } else if (canUnarchiveCount != 0 && communitiesCount == 0 && communityId == 0) {
+                 final String contentDescription = LocaleController.getString(R.string.Unarchive);
+                 archiveItem.setTextAndIcon(contentDescription, R.drawable.msg_unarchive);
+                 archive2Item.setIcon(R.drawable.msg_unarchive);
+@@ -10778,12 +10826,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             }
+         }
+         if (addToFolderItem != null) {
+-            if (folderId == 1 || filterTabsView != null && getFilterTabsVisibilityFactor(false) > 0.5f && (filterTabsView.currentTabIsDefault() || desu.inugram.InuConfig.ADD_TO_FOLDER_IN_FOLDER.getValue()) && !FiltersListBottomSheet.getCanAddDialogFilters(this, selectedDialogs).isEmpty()) {
++            if (!inu_hiddenChats && (folderId == 1 || filterTabsView != null && getFilterTabsVisibilityFactor(false) > 0.5f && (filterTabsView.currentTabIsDefault() || desu.inugram.InuConfig.ADD_TO_FOLDER_IN_FOLDER.getValue()) && !FiltersListBottomSheet.getCanAddDialogFilters(this, selectedDialogs).isEmpty())) {
+                 addToFolderItem.setVisibility(View.VISIBLE);
+             } else {
+                 addToFolderItem.setVisibility(View.GONE);
+             }
+         }
++        if (inu_unhideItem != null) {
++            inu_unhideItem.setVisibility(inu_hiddenChats ? View.VISIBLE : View.GONE);
++        }
+         if (muteItem != null) {
+             if (canUnmuteCount != 0) {
+                 muteItem.setIcon(R.drawable.msg_unmute);
+@@ -11865,6 +11916,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             return frozenDialogsList;
+         }
+         MessagesController messagesController = AccountInstance.getInstance(currentAccount).getMessagesController();
++        if (inu_hiddenChats && dialogsType == DIALOGS_TYPE_DEFAULT) {
++            return desu.inugram.helpers.security.HiddenChatsHelper.getHiddenDialogs(currentAccount);
++        }
+         if (dialogsType == DIALOGS_TYPE_DEFAULT) {
+             if (folderId == 0 && isAllChatsUnreadOnlyList()) {
+                 if (desu.inugram.helpers.dialogs.PullActionHelper.hideArchiveRow()) {
+@@ -13378,7 +13432,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         }
+         boolean onlySelfStories = !isArchive() && getStoriesController().hasOnlySelfStories();
+         boolean newVisibility;
+-        if (communityId != 0) {
++        if (inu_hiddenChats || communityId != 0) {
+             newVisibility = false;
+         } else if (isArchive()) {
+             newVisibility = !getStoriesController().getHiddenList().isEmpty();
+@@ -14297,6 +14351,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             return;
+         }
+ 
++        if (inu_hiddenChats) {
++            io.add(R.drawable.entiny_hidden_chats, getString(R.string.InuHiddenChatsHideChats), () -> desu.inugram.helpers.security.HiddenChatsHelper.openHiddenChatsPicker(this));
++            io.add(R.drawable.msg_settings, getString(R.string.InuHiddenChatsSettings), () -> desu.inugram.helpers.security.HiddenChatsHelper.openHiddenChatsSettings(this));
++            io.show();
++            io.setTranslationY(-dp(64));
++            return;
++        }
++
+         if (isArchive()) {
+             io.add(R.drawable.msg_customize, getString(R.string.ArchiveSettings), () -> presentFragment(new ArchiveSettingsActivity()));
+             io.add(R.drawable.msg_help, getString(R.string.HowDoesItWork), this::showArchiveHelp);
+@@ -14824,7 +14886,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+     }
+ 
+     private boolean inu_hasOptionsItems() {
+-        if (optionsItem == null || isArchive() || communityId != 0) return true;
++        if (optionsItem == null || isArchive() || communityId != 0 || inu_hiddenChats) return true;
+         final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE);
+         final boolean proxyVisible = proxyMenuSubItem != null && (preferences.getBoolean("proxy_enabled", false) && !TextUtils.isEmpty(preferences.getString("proxy_ip", ""))
+                 || getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty());
+@@ -14880,7 +14942,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+     }
+ 
+     private boolean isSupportSearch() {
+-        return initialDialogsType != DIALOGS_TYPE_ADD_USERS_TO;
++        return !inu_hiddenChats && initialDialogsType != DIALOGS_TYPE_ADD_USERS_TO;
+     }
+ 
+     public long getCommunityId() {
+@@ -14922,7 +14984,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                 - (inu_bottomTabsHeight > 0 ? inu_bottomTabsHeight + dp(MainTabsHelper.getMainTabsMargin()) : 0);
+ 
+             final int actionBarHeight = actionBar.getMeasuredHeight()
+-                + dp(DialogsActivity.SEARCH_FIELD_HEIGHT)
++                + (NonIslandHelper.globalSearch() || shouldSuppressSearchFieldSpace() ? 0 : dp(DialogsActivity.SEARCH_FIELD_HEIGHT))
+                 + dp(hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0)
+                 + (filterTabsView != null && filterTabsView.getVisibility() == View.VISIBLE && !inu_filterTabsAtBottom ? filterTabsView.getMeasuredHeight() : 0)
+                 + (topPanelLayout != null && topPanelLayout.getVisibility() == View.VISIBLE ? topPanelLayout.getSumHeightOfAllVisibleChild() : 0)
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateActivity.java
+index b256f20b76..55c57bdee6 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/GroupCreateActivity.java
+@@ -150,6 +150,11 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
+     private final boolean inu_peerPicker;
+     private final int inu_peerTypes;
+     private final boolean inu_allowEmpty;
++    private final boolean inu_includeHidden;
++
++    public boolean inu_isIncludeHidden() {
++        return inu_includeHidden;
++    }
+     private GroupCreateSpan selectedPremium;
+     private GroupCreateSpan selectedMiniApps;
+     private LongSparseArray<GroupCreateSpan> selectedContacts = new LongSparseArray<>();
+@@ -246,6 +251,7 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
+         inu_peerPicker = args.getBoolean("inu_peerPicker", false);
+         inu_peerTypes = args.getInt("inu_peerTypes", 7);
+         inu_allowEmpty = args.getBoolean("inu_allowEmpty", false);
++        inu_includeHidden = args.getBoolean("inu_includeHidden", false);
+         chatId = args.getLong("chatId");
+         channelId = args.getLong("channelId");
+         if (inu_peerPicker) {
+@@ -269,6 +275,9 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
+ 
+     @Override
+     public boolean onFragmentCreate() {
++        if (inu_includeHidden && !desu.inugram.helpers.security.HiddenChatsHelper.isSessionUnlockedForAccount(currentAccount)) {
++            return false;
++        }
+         getNotificationCenter().addWeakObserver(this, NotificationCenter.contactsDidLoad);
+         getNotificationCenter().addWeakObserver(this, NotificationCenter.updateInterfaces);
+         getNotificationCenter().addWeakObserver(this, NotificationCenter.chatDidCreated);
+@@ -277,6 +286,15 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
+         return super.onFragmentCreate();
+     }
+ 
++    @Override
++    public void onResume() {
++        super.onResume();
++        if (inu_includeHidden && !desu.inugram.helpers.security.HiddenChatsHelper.isSessionUnlockedForAccount(currentAccount)) {
++            desu.inugram.helpers.security.HiddenChatsHelper.lockNow(this);
++            return;
++        }
++    }
++
+     @Override
+     public void onFragmentDestroy() {
+         super.onFragmentDestroy();
+@@ -1217,7 +1235,7 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
+                 addedContacts.add(user.id);
+             }
+             if (isNeverShare || isAlwaysShare || isCall) {
+-                ArrayList<TLRPC.Dialog> dialogs = getMessagesController().getAllDialogs();
++                ArrayList<TLRPC.Dialog> dialogs = inu_includeHidden ? getMessagesController().inu_getAllDialogsUnfiltered() : getMessagesController().getAllDialogs();
+                 if (isCall) {
+                     for (int a = 0, N = dialogs.size(); a < N; a++) {
+                         TLRPC.Dialog dialog = dialogs.get(a);
+@@ -1234,6 +1252,14 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
+                 } else {
+                     for (int a = 0, N = dialogs.size(); a < N; a++) {
+                         TLRPC.Dialog dialog = dialogs.get(a);
++                        if (inu_includeHidden && DialogObject.isUserDialog(dialog.id) && !addedContacts.contains(dialog.id)) {
++                            TLRPC.User user = getMessagesController().getUser(dialog.id);
++                            if (user != null && !user.deleted && !UserObject.isService(dialog.id) && !MessagesController.isSupportUser(user)) {
++                                contacts.add(user);
++                                addedContacts.add(user.id);
++                            }
++                            continue;
++                        }
+                         if (!DialogObject.isChatDialog(dialog.id)) {
+                             continue;
+                         }
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+index dbb6bf0b65..73ad2f5afc 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
+@@ -555,6 +555,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+                 getLastFragment().getLastStoryViewer().updatePlayingMode();
+             }
+             desu.inugram.helpers.plugins.ui.PluginScreens.onFragmentStackChanged(this);
++            desu.inugram.helpers.security.HiddenChatsHelper.onFragmentStackChanged(this);
+         });
+         actionBarLayout.setDelegate(this);
+         Theme.loadWallpaper(true);
+@@ -1285,6 +1286,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+         if (account == UserConfig.selectedAccount || !UserConfig.isValidAccount(account)) {
+             return;
+         }
++        desu.inugram.helpers.security.HiddenChatsHelper.onAccountSwitch(this, account);
+         switchingAccount = true;
+ 
+         ConnectionsManager.getInstance(currentAccount).setAppPaused(true, false);
+@@ -6867,8 +6869,24 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+         return rightActionBarLayout;
+     }
+ 
++    @Override
++    public void startActivityForResult(Intent intent, int requestCode, @Nullable Bundle options) {
++        boolean inuTracked = desu.inugram.helpers.security.HiddenChatsHelper.onExternalRequestStarted(this, requestCode, false);
++        try {
++            super.startActivityForResult(intent, requestCode, options);
++        } catch (Throwable t) {
++            if (inuTracked) {
++                desu.inugram.helpers.security.HiddenChatsHelper.clearPendingExternalRequest();
++            }
++            throw t;
++        }
++    }
++
+     @Override
+     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
++        if (!desu.inugram.helpers.security.HiddenChatsHelper.onExternalRequestResult(this, requestCode, false)) {
++            return;
++        }
+         if (SharedConfig.passcodeHash.length() != 0 && SharedConfig.lastPauseTime != 0) {
+             SharedConfig.lastPauseTime = 0;
+             if (BuildVars.LOGS_ENABLED) {
+@@ -6943,6 +6961,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+ 
+     @Override
+     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
++        if (!desu.inugram.helpers.security.HiddenChatsHelper.onExternalRequestResult(this, requestCode, true)) {
++            return;
++        }
+         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+         if (!checkPermissionsResult(requestCode, permissions, grantResults)) return;
+         if (ApplicationLoader.applicationLoaderInstance != null && ApplicationLoader.applicationLoaderInstance.checkRequestPermissionResult(requestCode, permissions, grantResults)) return;
+@@ -6985,6 +7006,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+     protected void onPause() {
+         super.onPause();
+         isResumed = false;
++        desu.inugram.helpers.security.HiddenChatsHelper.onActivityPause(this);
+         WidgetMedia.onAppPaused(true);
+         PipCoordinator.getInstance().onActivityPause(this);
+         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.stopAllHeavyOperations, 4096);
+@@ -7057,6 +7079,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+     @Override
+     protected void onStop() {
+         super.onStop();
++        desu.inugram.helpers.security.HiddenChatsHelper.onActivityStop(this);
+         GramWalletStorageAuth.onActivityStopped(this);
+         isStarted = false;
+         PipCoordinator.getInstance().onActivityStop(this);
+@@ -7236,6 +7259,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+         }
+         VideoAds.dropCache();
+ 
++        desu.inugram.helpers.security.HiddenChatsHelper.onActivityDestroy(this);
+         clearFragments();
+         super.onDestroy();
+         onFinish();
+@@ -7287,8 +7311,21 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+         }
+     }
+ 
++    @Override
++    public void onWindowFocusChanged(boolean hasFocus) {
++        super.onWindowFocusChanged(hasFocus);
++        desu.inugram.helpers.security.HiddenChatsHelper.onWindowFocusChanged(this, hasFocus);
++    }
++
++    @Override
++    public void onTrimMemory(int level) {
++        super.onTrimMemory(level);
++        desu.inugram.helpers.security.HiddenChatsHelper.onTrimMemory(this, level);
++    }
++
+     @Override
+     protected void onUserLeaveHint() {
++        desu.inugram.helpers.security.HiddenChatsHelper.onUserLeaveHint(this);
+         PipCoordinator.getInstance().onUserLeaveHint();
+         for (Runnable callback : onUserLeaveHintListeners) {
+             callback.run();
+@@ -7303,6 +7340,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+     @Override
+     protected void onResume() {
+         super.onResume();
++        desu.inugram.helpers.security.HiddenChatsHelper.onActivityResume(this);
+         getWindow().getDecorView().setVisibility(View.VISIBLE);
+         WidgetMedia.onAppPaused(false);
+         isResumed = true;
+@@ -8026,11 +8064,19 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+             if (permissions != null) {
+                 requsetPermissionsPointer++;
+                 requestedPermissions.put(requsetPermissionsPointer, type);
+-                ActivityCompat.requestPermissions(
+-                        this,
+-                        permissions,
+-                        requsetPermissionsPointer
+-                );
++                boolean inuTracked = desu.inugram.helpers.security.HiddenChatsHelper.onExternalRequestStarted(this, requsetPermissionsPointer, true);
++                try {
++                    ActivityCompat.requestPermissions(
++                            this,
++                            permissions,
++                            requsetPermissionsPointer
++                    );
++                } catch (Throwable t) {
++                    if (inuTracked) {
++                        desu.inugram.helpers.security.HiddenChatsHelper.clearPendingExternalRequest();
++                    }
++                    throw t;
++                }
+             }
+         } else if (id == NotificationCenter.chatSwitchedForum) {
+             long chatId = (long) args[0];
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PasscodeActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/PasscodeActivity.java
+index d366a9afa7..86e89a3bb9 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/PasscodeActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/PasscodeActivity.java
+@@ -956,11 +956,39 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
+                 AndroidUtilities.displaySize.x < AndroidUtilities.displaySize.y && !AndroidUtilities.isAccessibilityTouchExplorationEnabled();
+     }
+ 
++    private void showHiddenChatsCollisionError(boolean resetStep) {
++        if (resetStep) {
++            passcodeSetStep = 0;
++            firstPassword = null;
++            titleTextView.setText(LocaleController.getString(!SharedConfig.passcodeHash.isEmpty() ? R.string.EnterNewPasscode : R.string.CreatePasscode));
++            if (otherItem != null) {
++                otherItem.setVisibility(View.VISIBLE);
++            }
++            updateFields();
++        }
++        for (CodeNumberField f : codeFieldContainer.codeField) {
++            f.setText("");
++        }
++        passwordEditText.setText("");
++        if (isPinCode()) {
++            codeFieldContainer.codeField[0].requestFocus();
++        }
++        onPasscodeError();
++        if (getParentActivity() != null) {
++            Toast.makeText(getParentActivity(), LocaleController.getString(R.string.InuHiddenChatsPasscodeConflict), Toast.LENGTH_LONG).show();
++        }
++    }
++
+     private void processNext() {
+         if (currentPasswordType == SharedConfig.PASSCODE_TYPE_PASSWORD && passwordEditText.getText().length() == 0 || currentPasswordType == SharedConfig.PASSCODE_TYPE_PIN && codeFieldContainer.getCode().length() != 4) {
+             onPasscodeError();
+             return;
+         }
++        String candidate = isPinCode() ? codeFieldContainer.getCode() : passwordEditText.getText().toString();
++        if (desu.inugram.helpers.security.PasscodeHelper.isBlockedByHiddenChats(this, candidate)) {
++            showHiddenChatsCollisionError(false);
++            return;
++        }
+ 
+         if (otherItem != null) {
+             otherItem.setVisibility(View.GONE);
+@@ -1012,6 +1040,10 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
+                 return;
+             }
+ 
++            if (desu.inugram.helpers.security.PasscodeHelper.isBlockedByHiddenChats(this, firstPassword)) {
++                showHiddenChatsCollisionError(true);
++                return;
++            }
+             if (desu.inugram.helpers.security.PasscodeHelper.handleSetupSubmit(this, firstPassword)) return;
+             boolean isFirst = SharedConfig.passcodeHash.isEmpty();
+             try {
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/TopicsFragment.java b/TMessagesProj/src/main/java/org/telegram/ui/TopicsFragment.java
+index 95450bbabf..1a8ec87acf 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/TopicsFragment.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/TopicsFragment.java
+@@ -2955,6 +2955,10 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
+         this.dialogsActivity = dialogsActivity;
+     }
+ 
++    public boolean inu_isHiddenForward() {
++        return dialogsActivity != null && dialogsActivity.inu_isHiddenForward();
++    }
++
+     private class Adapter extends AdapterWithDiffUtils {
+ 
+         @Override

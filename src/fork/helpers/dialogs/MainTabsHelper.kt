@@ -15,6 +15,7 @@ import desu.inugram.InuConfig
 import desu.inugram.helpers.chat.ChatHelper
 import desu.inugram.helpers.icons.ScaledIconDrawable
 import desu.inugram.helpers.menu.MainTabsMenuConfig
+import desu.inugram.helpers.security.HiddenChatsHelper
 import desu.inugram.helpers.security.PasscodeHelper
 import desu.inugram.helpers.theme.M3MainTabsHelper
 import desu.inugram.helpers.theme.MainTabsV2Helper
@@ -317,7 +318,7 @@ object MainTabsHelper {
         }
         tab.setOnLongClickListener {
             searchLongPressHandled[activity] = true
-            openSavedMessages(activity)
+            HiddenChatsHelper.openHiddenChats(activity)
             true
         }
     }

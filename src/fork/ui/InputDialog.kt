@@ -8,6 +8,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.LinearLayout
+import android.widget.TextView
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.R
@@ -25,13 +26,21 @@ fun showInputDialog(
     selectAll: Boolean = false,
     inputType: Int = InputType.TYPE_CLASS_TEXT,
     multiline: Boolean = false,
-    onSubmit: (String) -> Boolean,
+    neutralText: CharSequence? = null,
+    onNeutral: ((AlertDialog) -> Unit)? = null,
+    onCreated: ((dialog: AlertDialog, input: EditTextBoldCursor, errorText: TextView) -> Unit)? = null,
+    onSubmitAsync: ((String, (Boolean) -> Unit) -> Unit)? = null,
+    onSubmit: (String) -> Boolean = { true },
 ): AlertDialog? {
     val ctx = fragment.parentActivity ?: return null
     return showInputDialog(
         ctx, fragment.resourceProvider, title, hint, initialText, selectAll, inputType,
         multiline = multiline,
+        neutralText = neutralText,
+        onNeutral = onNeutral,
         showDialog = { fragment.showDialog(it) },
+        onCreated = onCreated,
+        onSubmitAsync = onSubmitAsync,
         onSubmit = onSubmit,
     )
 }
@@ -46,8 +55,12 @@ fun showInputDialog(
     inputType: Int = InputType.TYPE_CLASS_TEXT,
     adaptive: Boolean = false,
     multiline: Boolean = false,
+    neutralText: CharSequence? = null,
+    onNeutral: ((AlertDialog) -> Unit)? = null,
     showDialog: (AlertDialog) -> Unit = { it.show() },
-    onSubmit: (String) -> Boolean,
+    onCreated: ((dialog: AlertDialog, input: EditTextBoldCursor, errorText: TextView) -> Unit)? = null,
+    onSubmitAsync: ((String, (Boolean) -> Unit) -> Unit)? = null,
+    onSubmit: (String) -> Boolean = { true },
 ): AlertDialog {
     val typedInputType = inputType
     val editText = EditTextBoldCursor(ctx).apply {
@@ -95,28 +108,68 @@ fun showInputDialog(
             if (selectAll) setSelection(0, initialText.length)
         }
     }
+    val errorText = TextView(ctx).apply {
+        setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13f)
+        setTextColor(Theme.getColor(Theme.key_text_RedBold, theme))
+        gravity = LayoutHelper.getAbsoluteGravityStart()
+        visibility = View.GONE
+        setPadding(0, AndroidUtilities.dp(6f), 0, 0)
+    }
     val container = LinearLayout(ctx).apply {
         orientation = LinearLayout.VERTICAL
         addView(
             editText,
             LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, if (multiline) LayoutHelper.WRAP_CONTENT else 36, Gravity.TOP or LayoutHelper.getAbsoluteGravityStart(), 24, 6, 24, 0),
         )
+        addView(
+            errorText,
+            LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP or LayoutHelper.getAbsoluteGravityStart(), 24, 2, 24, 0),
+        )
     }
-    val submit = submit@{
-        val text = editText.text?.toString()?.trim().orEmpty()
-        val ok = onSubmit(text)
-        if (!ok) AndroidUtilities.shakeView(editText)
-        ok
-    }
-    val builder = if (adaptive) AlertDialogDecor.Builder(ctx, theme) else AlertDialog.Builder(ctx, theme)
-    val dialog = builder
+    val builder = (if (adaptive) AlertDialogDecor.Builder(ctx, theme) else AlertDialog.Builder(ctx, theme))
         .setTitle(title)
         .setView(container)
         .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
         .setPositiveButton(LocaleController.getString(R.string.OK)) { _, _ -> }
-        .create()
+    if (neutralText != null && onNeutral != null) {
+        builder.setNeutralButton(neutralText) { _, _ -> }
+    }
+    val dialog = builder.create()
+    var submitting = false
+    fun setDialogEnabled(enabled: Boolean) {
+        editText.isEnabled = enabled
+        dialog.setCancelable(enabled)
+        dialog.getButton(DialogInterface.BUTTON_POSITIVE)?.isEnabled = enabled
+        dialog.getButton(DialogInterface.BUTTON_NEGATIVE)?.isEnabled = enabled
+        dialog.getButton(DialogInterface.BUTTON_NEUTRAL)?.isEnabled = enabled
+    }
+    val submit = {
+        if (!submitting) {
+            val text = editText.text?.toString()?.trim().orEmpty()
+            if (onSubmitAsync != null) {
+                submitting = true
+                setDialogEnabled(false)
+                onSubmitAsync(text) { ok ->
+                    AndroidUtilities.runOnUIThread {
+                        submitting = false
+                        if (!dialog.isShowing) return@runOnUIThread
+                        if (ok) {
+                            dialog.dismiss()
+                        } else {
+                            setDialogEnabled(true)
+                            AndroidUtilities.shakeView(editText)
+                            editText.requestFocus()
+                        }
+                    }
+                }
+            } else {
+                val ok = onSubmit(text)
+                if (ok) dialog.dismiss() else AndroidUtilities.shakeView(editText)
+            }
+        }
+    }
     editText.setOnEditorActionListener { _, _, _ ->
-        if (submit()) dialog.dismiss()
+        submit()
         true
     }
     dialog.setOnShowListener {
@@ -131,7 +184,15 @@ fun showInputDialog(
         showDialog(dialog)
     }
     dialog.getButton(DialogInterface.BUTTON_POSITIVE)?.setOnClickListener {
-        if (submit()) dialog.dismiss()
+        submit()
     }
+    if (neutralText != null && onNeutral != null) {
+        dialog.getButton(DialogInterface.BUTTON_NEUTRAL)?.setOnClickListener {
+            AndroidUtilities.hideKeyboard(editText)
+            dialog.dismiss()
+            onNeutral(dialog)
+        }
+    }
+    onCreated?.invoke(dialog, editText, errorText)
     return dialog
 }

@@ -173,6 +173,7 @@ object InuHooks {
         RestrictedReferenceSender.resetSlot(account)
         RestrictedFeaturesHelper.resetSlot(account)
         CloudSettingsHelper.resetSlot(account)
+        desu.inugram.helpers.security.HiddenChatsHelper.resetSlot(account)
         // #if PLUGINS
         PluginCompose.resetSlot(account)
         PluginSentFiles.resetSlot(account)
@@ -184,6 +185,7 @@ object InuHooks {
             NotificationCenter.appDidLogout -> {
                 invalidateSlot(account)
                 BurnHelper.clearAccount(account)
+                desu.inugram.helpers.security.HiddenChatsHelper.clearAccount(account)
             }
             NotificationCenter.onDatabaseReset -> {
                 invalidateSlot(account)
@@ -249,6 +251,7 @@ object InuHooks {
         // entiny: the report reads LocaleController, which needs the native libraries preInit runs before
         CrashReporter.collectNativeExit(context)
         FontHelper.init(context)
+        desu.inugram.helpers.security.HiddenChatsHelper.registerScreenReceiver(context)
         if (InuConfig.PILL_STACK_GHOST_UNTIL.value != 0L) desu.inugram.helpers.pillstack.PillTimers.restoreGhost()
         syncDoubleTapDelay()
         if (InuConfig.ANIMATION_SPEED.value != 1f) syncAnimationSpeed()

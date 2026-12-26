@@ -25,6 +25,7 @@ import androidx.annotation.RequiresApi
 import org.telegram.messenger.AndroidUtilities.dpf2
 import org.telegram.ui.ActionBar.ActionBarLayout
 import org.telegram.ui.ActionBar.Theme
+import java.util.WeakHashMap
 import kotlin.math.abs
 
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -39,6 +40,7 @@ object Material3PredictiveBack {
 
     private val VERTICAL_INTERP: Interpolator = DecelerateInterpolator()
     private val EMPHASIZED_DECELERATE: Interpolator = PathInterpolator(0.05f, 0.7f, 0.1f, 1f)
+    private val activeCallbacks = WeakHashMap<ActionBarLayout, Callback>()
 
     @JvmStatic
     fun createCallback(
@@ -47,11 +49,20 @@ object Material3PredictiveBack {
         plainBack: Runnable,
     ): OnBackAnimationCallback = Callback(activity, layout, plainBack)
 
+    @JvmStatic
+    fun cancelFor(layout: ActionBarLayout) {
+        activeCallbacks[layout]?.forceReset()
+    }
+
     private class Callback(
         private val activity: Activity,
         private val layout: ActionBarLayout,
         private val plainBack: Runnable,
     ) : OnBackAnimationCallback {
+
+        init {
+            activeCallbacks[layout] = this
+        }
 
         private var attached = false
         private var invoked = false
@@ -138,6 +149,19 @@ object Material3PredictiveBack {
                 return
             }
             runFinishAnim(cancel = false)
+        }
+
+        fun forceReset() {
+            invoked = false
+            attached = false
+            finishCancel = false
+            runningAnim?.let {
+                it.removeAllListeners()
+                it.cancel()
+                runningAnim = null
+            }
+            cleanupViews()
+            layout.inu_m3PredictiveActive = false
         }
 
         private fun undoStockPrep() {

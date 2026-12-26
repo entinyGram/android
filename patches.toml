@@ -4041,3 +4041,8 @@ message = "Disable local replies and quotes to kept deleted messages when the se
 author = "Graveyard9988 116078041+Graveyard9988@users.noreply.github.com"
 date = "2026-12-26T15:56:35+03:30"
 message = "Respect automatic download settings for voice messages in chats, notifications and playback."
+
+[patches."privacy/hidden-chats.patch"]
+author = "devvsid jadhavsudarshan8806@gmail.com"
+date = "2026-12-24T14:31:14+05:30"
+message = "Add hidden chats with separate PIN lock"

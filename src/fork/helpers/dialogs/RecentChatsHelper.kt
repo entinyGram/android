@@ -63,7 +63,8 @@ object RecentChatsHelper {
     }
 
     fun entries(account: Int): List<Long> = synchronized(cache) {
-        if (InuHooks.isSlotReady(account)) ArrayList(listFor(account)) else emptyList()
+        if (!InuHooks.isSlotReady(account)) emptyList()
+        else listFor(account).filterNot { desu.inugram.helpers.security.ParanoiaHelper.isHidden(account, it) }
     }
 
     internal fun count(account: Int): Int? = synchronized(cache) {
@@ -120,7 +121,7 @@ object RecentChatsHelper {
 
     @JvmStatic
     fun addToRecentDialogs(account: Int, dialogId: Long) {
-        if (!isEnabled() || dialogId == 0L) return
+        if (!isEnabled() || dialogId == 0L || desu.inugram.helpers.security.HiddenChatsHelper.isHidden(account, dialogId)) return
         val generation = InuHooks.slotGeneration(account)
         if (!InuHooks.isSlotReady(account)) return
         synchronized(cache) {
@@ -185,6 +186,7 @@ object RecentChatsHelper {
     }
 
     fun openChat(fragment: BaseFragment, dialogId: Long) {
+        if (!desu.inugram.helpers.security.HiddenChatsHelper.canOpenDialog(fragment.currentAccount, dialogId)) return
         val bundle = Bundle()
         if (dialogId < 0) {
             bundle.putLong("chat_id", -dialogId)
@@ -200,6 +202,7 @@ object RecentChatsHelper {
     }
 
     fun openProfile(fragment: BaseFragment, dialogId: Long) {
+        if (!desu.inugram.helpers.security.HiddenChatsHelper.canOpenDialog(fragment.currentAccount, dialogId)) return
         val bundle = Bundle()
         if (dialogId < 0) bundle.putLong("chat_id", -dialogId) else bundle.putLong("user_id", dialogId)
         fragment.presentFragment(ProfileActivity(bundle))

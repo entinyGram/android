@@ -28,6 +28,10 @@ object BiometricHelper {
         return false
     }
 
+    fun canAuthenticateBiometricOnly(): Boolean =
+        BiometricManager.from(ApplicationLoader.applicationContext)
+            .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
+
     fun isSupported(): Boolean {
         val manager = BiometricManager.from(ApplicationLoader.applicationContext)
         if (manager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS) {
@@ -80,6 +84,51 @@ object BiometricHelper {
             prompt.authenticate(builder.build())
         } catch (e: Exception) {
             FileLog.e(e)
+        }
+    }
+
+    @JvmStatic
+    fun promptBiometricDecoy(
+        context: Context?,
+        title: CharSequence,
+        negativeText: CharSequence,
+        onDecoySuccess: Runnable,
+        onFallbackToPin: Runnable,
+        onCancel: Runnable? = null,
+    ) {
+        val activity = context as? Activity
+        if (activity !is FragmentActivity || !canAuthenticateBiometricOnly()) {
+            onFallbackToPin.run()
+            return
+        }
+        val executor = ContextCompat.getMainExecutor(activity)
+        val prompt = BiometricPrompt(activity, executor, object : BiometricPrompt.AuthenticationCallback() {
+            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                onDecoySuccess.run()
+            }
+
+            override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                when (errorCode) {
+                    BiometricPrompt.ERROR_NEGATIVE_BUTTON,
+                    BiometricPrompt.ERROR_NO_BIOMETRICS,
+                    BiometricPrompt.ERROR_HW_UNAVAILABLE,
+                    BiometricPrompt.ERROR_HW_NOT_PRESENT,
+                    BiometricPrompt.ERROR_LOCKOUT,
+                    BiometricPrompt.ERROR_LOCKOUT_PERMANENT -> onFallbackToPin.run()
+                    else -> onCancel?.run()
+                }
+            }
+        })
+        val builder = BiometricPrompt.PromptInfo.Builder()
+            .setTitle(title)
+            .setNegativeButtonText(negativeText)
+            .setConfirmationRequired(false)
+            .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
+        try {
+            prompt.authenticate(builder.build())
+        } catch (e: Exception) {
+            FileLog.e(e)
+            onFallbackToPin.run()
         }
     }
 }

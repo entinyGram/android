@@ -4067,6 +4067,11 @@ author = "Codex codex@openai.com"
 date = "2026-12-27T18:53:44+03:30"
 message = "Keep eligible notifications on remote message deletion."
 
+[patches."privacy/hidden-chats.patch"]
+author = "devvsid jadhavsudarshan8806@gmail.com"
+date = "2026-12-24T14:31:14+05:30"
+message = "Add hidden chats with separate PIN lock"
+
 [patches."privacy/incognito-keyboard.patch"]
 author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-28T13:58:13+02:00"

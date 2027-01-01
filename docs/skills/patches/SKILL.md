@@ -20,10 +20,10 @@ Areas: `chat`, `media`, `appearance`, `dialogs`, `profile`, `accounts`, `notific
 For a patch written here, use your configured git author and the real author date. Write an imperative English sentence, starting with a capital and ending in a period. Explain the change in terms of what it does. Use a second plain sentence only if needed. Patch messages have no bracketed area, Conventional Commit prefix or attribution trailer. The repository commit still uses the separate `[area] subject` convention.
 
 ```toml
-[patches."entiny/pager-theme-crash.patch"]
+[patches."dialogs/main-tabs-separate-search.patch"]
 author = "Oleksii Kulinich entaytion@gmail.com"
-date = "2026-12-01T10:40:42+02:00"
-message = "Skip missing theme descriptions when updating pager fragments."
+date = "2026-10-21T12:29:22+03:00"
+message = "separate bottom search tab"
 ```
 
 The exporter reads these values from the commit. The last line of every stack commit is `Entiny-Patch: <group>/<name>.patch`; it names the file and never reaches `patches.toml`.

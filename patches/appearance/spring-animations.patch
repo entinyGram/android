@@ -632,10 +632,10 @@ index 2d1514b327..e8cd31fcdf 100644
              } else {
                  for (int i = 0; i < listView.getChildCount(); i++) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
-index 4f5840130f..20c8dcc821 100644
+index cbf674af23..372df6dc98 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
-@@ -71,6 +71,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -70,6 +70,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
  
      @Override
      protected void onDetachedFromWindow() {
@@ -643,7 +643,7 @@ index 4f5840130f..20c8dcc821 100644
          if (inu_glint != null) inu_glint.cancel();
          super.onDetachedFromWindow();
      }
-@@ -83,6 +84,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -82,6 +83,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
      private final BoolAnimator isSelectedAnimator = new BoolAnimator(ANIMATOR_ID_IS_SELECTED, this, AnimatorUtils.DECELERATE_INTERPOLATOR, 320);
      private final BoolAnimator isHasCounterAnimator = new BoolAnimator(ANIMATOR_ID_COUNTER_VISIBLE, this, CubicBezierInterpolator.EASE_OUT_QUINT, 380);
      private final BoolAnimator isHasCounterErrorAnimator = new BoolAnimator(ANIMATOR_ID_COUNTER_ERROR, this, CubicBezierInterpolator.EASE_OUT_QUINT, 380);
@@ -651,7 +651,7 @@ index 4f5840130f..20c8dcc821 100644
      private int colorSelected;
      private int colorSelectedText;
      private int colorDefault;
-@@ -192,8 +194,8 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -191,8 +193,8 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
              canvas.restore();
          }
  
@@ -662,7 +662,7 @@ index 4f5840130f..20c8dcc821 100644
          }
  
          if (inu_glint != null && isTabSelected() && !skipDrawSelector) inu_glint.draw(canvas, viewWidth, getHeight());
-@@ -265,6 +267,10 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -264,6 +266,10 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
      }
  
      public void setSelected(boolean selected, boolean animated) {

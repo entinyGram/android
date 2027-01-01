@@ -40,10 +40,10 @@ index b389282fb9..d95ac007e7 100644
 \ No newline at end of file
 +}
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index 58d6ad5a53..9483848548 100644
+index e9f24b21f7..9fa77388cb 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -2992,7 +2992,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2991,7 +2991,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          }
          Long emojiStatusId = UserObject.getEmojiStatusDocumentId(user);
          statusDrawableGiftId = null;
@@ -52,7 +52,7 @@ index 58d6ad5a53..9483848548 100644
              final boolean isCollectible = user.emoji_status instanceof TLRPC.TL_emojiStatusCollectible;
              statusDrawable.set(emojiStatusId, animated);
              statusDrawable.setParticles(isCollectible, animated);
-@@ -3007,7 +3007,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3006,7 +3006,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  showSelectStatusDialog();
              });
              SelectAnimatedEmojiDialog.preload(currentAccount);

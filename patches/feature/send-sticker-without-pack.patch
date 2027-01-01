@@ -33,7 +33,7 @@ index 64e3390452..1a338f9ab6 100644
                  if (MessageObject.isNewGifDocument(sentMedia.document)) {
                      boolean save;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index 43cec95994..b3fa39d96f 100644
+index ec96ddf854..89f7d53159 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -9797,7 +9797,13 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate

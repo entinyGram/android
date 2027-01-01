@@ -25,7 +25,7 @@ index 23dc0ac8cb..ae0352735d 100644
          if (wasPaused && currentUser != null && currentUser.bot && chatMode == MODE_DEFAULT) {
              // the chat was kept open (back stack, app in background): the bot's description is not pushed by the server
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index 5a8452d925..c3c1ddd0a2 100644
+index 243112cc71..cf780cf8a1 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 @@ -744,6 +744,7 @@ public class ChatActivityEnterView extends FrameLayout implements

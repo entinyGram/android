@@ -44,10 +44,10 @@ index d5a667b594..0c3d74e4c0 100644
                  info.canDeleteAfter = entry.canDeleteAfter;
                  info.highQuality = entry.isHighQuality();
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index 07935d0318..7d1241df7b 100644
+index a70d5a65f1..e4d56c2425 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -8581,6 +8581,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -8580,6 +8580,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                      info.entities = photoEntry.entities;
                      info.masks = photoEntry.stickers;
                      info.ttl = photoEntry.ttl;
@@ -55,7 +55,7 @@ index 07935d0318..7d1241df7b 100644
                      info.videoEditedInfo = videoEditedInfo;
                      info.canDeleteAfter = true;
                      photos.add(info);
-@@ -18764,7 +18765,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -18763,7 +18764,7 @@ public class ChatActivityEnterView extends FrameLayout implements
  
                                      SendMessagesHelper.prepareSendingMedia(AccountInstance.getInstance(currentAccount), photos, dialog_id, replyingMessageObject, getThreadMessage(), null, replyingQuote, false, false, editingMessageObject, notify, scheduleDate, scheduleRepeatPeriod, 0, false, null, parentFragment != null ? parentFragment.getMessageChatSendParams() : null, effectId, invertMedia, stars, getSendMonoForumPeerId(),  getSendMessageSuggestionParams());
                                  } else {

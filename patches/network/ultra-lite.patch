@@ -232,10 +232,10 @@ index 2d2b805dd6..49fce17416 100644
          final boolean tabs = ev.getY() > getHeight() - getBottomTabsHeight(true) - systemAndDisplayInsets.bottom;
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index 6a2a4ae7b6..47214bcd86 100644
+index 72c591e8a9..10a55a0405 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -518,6 +518,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -517,6 +517,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
      private float contactsAlpha = 1f;
      private ValueAnimator contactsAlphaAnimator;
      private ViewPage[] viewPages;
@@ -251,7 +251,7 @@ index 6a2a4ae7b6..47214bcd86 100644
      private ActionBarMenuItem passcodeItem;
      private ActionBarMenuItem downloadsItem;
      private DownloadProgressIcon downloadProgressIcon;
-@@ -3384,6 +3393,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3383,6 +3392,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              proxyMenuSubItem.setTextAndIcon(getString(R.string.MenuProxyTitle), 0, proxyDrawable);
              proxyMenuSubItem.setContentDescription(getString(R.string.ProxySettings));
  
@@ -267,7 +267,7 @@ index 6a2a4ae7b6..47214bcd86 100644
              passcodeItem = menu.addItem(1, R.drawable.outline_header_lock_24);
              passcodeItem.setContentDescription(getString(R.string.AccDescrPasscodeLock));
  
-@@ -7549,6 +7567,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7548,6 +7566,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  this::finishFragment
              );
          }

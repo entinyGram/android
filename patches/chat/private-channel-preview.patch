@@ -31,10 +31,10 @@ index 312fa34753..412b54e149 100644
  
          if (desu.inugram.InuConfig.HIDE_PROFILE_GIFT_BUTTON.getValue()) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 29ee818cc7..84f86d698c 100644
+index 7111ebbeaa..99333d3fda 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -5318,6 +5318,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -5317,6 +5317,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                  });
                              } else {
                                  BaseFragment fragment = mainFragmentsStack.get(mainFragmentsStack.size() - 1);

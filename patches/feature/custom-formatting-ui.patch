@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index 07b3aeed17..ba84d59070 100644
+index e8e8f037ed..86bb6e7a97 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -19434,7 +19434,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -19433,7 +19433,7 @@ public class ChatActivityEnterView extends FrameLayout implements
          if (emojiButton == null) {
              return;
          }

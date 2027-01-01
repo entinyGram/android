@@ -191,20 +191,18 @@ index e3ed300702..00bf6e8158 100644
          speedMultiply *= multiplier;
      }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index e208b06490..79c6b13bbd 100644
+index e208b06490..dc8bf940c8 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -31,7 +31,9 @@ import android.content.BroadcastReceiver;
- import android.content.Intent;
+@@ -32,6 +32,7 @@ import android.content.Intent;
  import android.content.IntentFilter;
  import android.content.SharedPreferences;
-+import android.content.res.AssetManager;
  import android.content.res.Configuration;
 +import android.content.res.Resources;
  import android.database.Cursor;
  import android.animation.ObjectAnimator;
  import android.graphics.drawable.Drawable;
-@@ -402,6 +404,20 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -402,6 +403,20 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
      private FrameMetricsOverlayView frameMetricsOverlayView;
      // private RefreshRateController refreshRateController;
  

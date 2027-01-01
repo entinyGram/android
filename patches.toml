@@ -97,11 +97,6 @@ author = "alina sireneva alina@tei.su"
 date = "2026-04-10T03:26:07+03:00"
 message = "add password autofill hints for password managers\n"
 
-[patches."bugfix/keyboard-image-paste.patch"]
-author = "alina sireneva alina@tei.su"
-date = "2026-04-10T04:23:15+03:00"
-message = "fix for a bug causing images pasted from gboard to be sent directly, without PhotoViewer\n"
-
 [patches."feature/default-delete-for-both.patch"]
 author = "alina sireneva alina@tei.su"
 date = "2026-04-10T04:50:52+03:00"
@@ -1556,11 +1551,6 @@ message = "Display Ultra HDR images on supported screens"
 author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-10-21T12:24:57+03:00"
 message = "Add option to send any gallery video as a round video note"
-
-[patches."dialogs/ios-bottom-navigation-bar.patch"]
-author = "Oleksii Kulinich entaytion@gmail.com"
-date = "2026-08-29T15:21:13+03:00"
-message = "Add an iOS-style wide bottom navigation bar"
 
 [patches."dialogs/dialogs-title-text.patch"]
 author = "Oleksii Kulinich entaytion@gmail.com"

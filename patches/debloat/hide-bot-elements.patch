@@ -12,7 +12,7 @@ index 7947ff7c42..57fa6072c6 100644
              int buttonWidth = (int) (dp(2 * 13) + openButtonText.getCurrentWidth()), p = dp(13);
              messageWidth -= buttonWidth;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index 7de969cd01..042ad437a9 100644
+index 13cf7211ad..8f6576f6eb 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 @@ -8,6 +8,8 @@
@@ -24,7 +24,7 @@ index 7de969cd01..042ad437a9 100644
  import static org.telegram.messenger.AndroidUtilities.dp;
  import static org.telegram.messenger.AndroidUtilities.dpf2;
  import static org.telegram.messenger.AndroidUtilities.lerp;
-@@ -17759,7 +17761,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -17758,7 +17760,7 @@ public class ChatActivityEnterView extends FrameLayout implements
      }
  
      public boolean hasBotWebView() {
@@ -33,7 +33,7 @@ index 7de969cd01..042ad437a9 100644
      }
  
      private void updateBotButton(boolean animated) {
-@@ -17770,7 +17772,8 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -17769,7 +17771,8 @@ public class ChatActivityEnterView extends FrameLayout implements
              animated = false;
          }
          boolean hasBotWebView = hasBotWebView();
@@ -43,7 +43,7 @@ index 7de969cd01..042ad437a9 100644
          boolean wasVisible = botButton != null && botButton.getVisibility() == VISIBLE;
          if (hasBotWebView || hasBotCommands || hasQuickReplies || botReplyMarkup != null) {
              if (botReplyMarkup != null) {
-@@ -17788,7 +17791,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -17787,7 +17790,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                      botButton.setContentDescription(getString("AccDescrBotKeyboard", R.string.AccDescrBotKeyboard));
                  }
              } else {

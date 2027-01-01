@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index 7d1241df7b..2991cbef6e 100644
+index e4d56c2425..b3e18ac4b6 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -8813,7 +8813,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -8812,7 +8812,7 @@ public class ChatActivityEnterView extends FrameLayout implements
          messageEditText.setInputType(commonInputType = (messageEditText.getInputType() | EditorInfo.TYPE_TEXT_FLAG_CAP_SENTENCES | EditorInfo.TYPE_TEXT_FLAG_MULTI_LINE));
          updateFieldHint(false);
          messageEditText.setSingleLine(false);

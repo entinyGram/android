@@ -505,10 +505,10 @@ index 66ba958ef4..3489f6f3a8 100644
                      tabs.add(new Pair(TAB_ARCHIVED_STORIES, getString(R.string.ProfileArchivedStories)));
                      scrollSlidingTextTabStrip.animationDuration = 420;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index b194eec2ba..9fa86094c9 100644
+index d86b7e40e8..1c487085c2 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -6943,7 +6943,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -6942,7 +6942,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              filterOptions = null;
          }
          final ArrayList<MessagesController.DialogFilter> filters = getMessagesController().getDialogFilters();
@@ -517,7 +517,7 @@ index b194eec2ba..9fa86094c9 100644
              if (force || filterTabsView.getVisibility() != View.VISIBLE) {
                  boolean animatedUpdateItems = animated;
                  if (filterTabsView.getVisibility() != View.VISIBLE) {
-@@ -8675,7 +8675,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -8674,7 +8674,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              getMessagesController().config.filtersEnabled.get() &&
              getMessagesController().dialogFiltersLoaded &&
              getMessagesController().dialogFilters != null &&

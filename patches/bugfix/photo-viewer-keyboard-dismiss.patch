@@ -12,10 +12,10 @@ index 3489f6f3a8..403e2acf9b 100644
                      object.animatingImageViewYOffset = -coords[1];
                      object.imageReceiver = imageReceiver;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 0dc6ab6425..8780e57981 100644
+index 5c7505f0df..65333ea8fc 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -9644,14 +9644,18 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -9643,14 +9643,18 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
      private int reasonsToHideMainContent = 0;
      private int reasonsToHideDecorView = 0;
  

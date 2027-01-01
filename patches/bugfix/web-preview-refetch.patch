@@ -83,10 +83,10 @@ index a01c059475..28cefe0764 100644
                      foundWebPage = webpage;
                      foundWebPage.display_url = req.message;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index c2b76ceec7..3998e1a1ca 100644
+index c5ac1505f7..ca921500ee 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -12967,7 +12967,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -12966,7 +12966,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                  }
                  if (parentFragment != null) {
                      parentFragment.editingMessageObject = null;

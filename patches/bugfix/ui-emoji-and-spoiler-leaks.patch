@@ -75,7 +75,7 @@ index 00e49847c4..9e1d7c88af 100644
                      } else if (iconRes != 0) {
                          botButton.iconDrawable = cell.getResources().getDrawable(iconRes);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index d10bf62aed..d77299280d 100644
+index 6f258b2e14..cf4dc7b52c 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -6605,6 +6605,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate

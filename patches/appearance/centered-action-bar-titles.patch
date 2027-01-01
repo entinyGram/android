@@ -120,7 +120,7 @@ index 1a96b25c36..d5f51ef596 100644
  
          if (avatarSearchImageView != null) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
-index 6b27a41a8f..cdf5c6b20e 100644
+index 37f9b055ee..e43932af19 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
 @@ -98,6 +98,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
@@ -131,7 +131,7 @@ index 6b27a41a8f..cdf5c6b20e 100644
      private int totalWidth;
      private int textHeight;
      public int rightDrawableX;
-@@ -222,6 +223,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -218,6 +219,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
              return;
          }
          textPaint.setTextSize(newSize);
@@ -139,7 +139,7 @@ index 6b27a41a8f..cdf5c6b20e 100644
          if (!recreateLayoutMaybe()) {
              invalidate();
          }
-@@ -319,6 +321,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -315,6 +317,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
  
      public void setTypeface(Typeface typeface) {
          textPaint.setTypeface(typeface);
@@ -147,7 +147,7 @@ index 6b27a41a8f..cdf5c6b20e 100644
      }
  
      public int getSideDrawablesSize() {
-@@ -337,6 +340,11 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -333,6 +336,11 @@ public class SimpleTextView extends View implements Drawable.Callback {
          return size;
      }
  
@@ -159,7 +159,7 @@ index 6b27a41a8f..cdf5c6b20e 100644
      public TextPaint getPaint() {
          return textPaint;
      }
-@@ -357,7 +365,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -353,7 +361,8 @@ public class SimpleTextView extends View implements Drawable.Callback {
  
              layoutOffsetX = 0;
              if ((gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.CENTER_HORIZONTAL) {
@@ -169,7 +169,7 @@ index 6b27a41a8f..cdf5c6b20e 100644
                  layoutOffsetX = -(int) layout.getLineLeft(0);
              } else if ((gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.LEFT) {
                  if (firstLineLayout != null) {
-@@ -731,6 +740,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -727,6 +736,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
              return false;
          }
          text = value;
@@ -177,7 +177,7 @@ index 6b27a41a8f..cdf5c6b20e 100644
          currentScrollDelay = SCROLL_DELAY_MS;
          recreateLayoutMaybe();
          return true;
-@@ -1213,17 +1223,22 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1197,17 +1207,22 @@ public class SimpleTextView extends View implements Drawable.Callback {
          return getMeasuredWidth() - (rightDrawableOutside && rightDrawable != null ? rightDrawable.getIntrinsicWidth() + drawablePadding : 0) - (rightDrawableOutside && rightDrawable2 != null ? rightDrawable2.getIntrinsicWidth() + drawablePadding : 0);
      }
  
@@ -218,10 +218,10 @@ index bb54cf4a2f..b1fce25660 100644
              containerView.addView(actionBar, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 6, 0, 6, 0));
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index ef51c6cea9..c0562f9a9d 100644
+index a139a0e05b..833dac1a78 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -367,6 +367,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -366,6 +366,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
      private boolean wasDrawn;
      public boolean hasMainTabs;
  

@@ -94,10 +94,10 @@ index 5ad5d4816e..84280e7374 100644
              if (playingMessageObject != null) {
                  final float left = -dpf2(1);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index dcc2a3db12..57060df9a4 100644
+index b2d91cc668..d56b142dc4 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -9173,8 +9173,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9172,8 +9172,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          }
      }
  
@@ -108,7 +108,7 @@ index dcc2a3db12..57060df9a4 100644
          final float baseTranslationY = top
              - floatingButtonPanOffset;
  
-@@ -14527,7 +14527,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14526,7 +14526,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          } else if (communityId != 0) {
              return navigationBarHeight + dp(12 + 48 + 12);
          } else {
@@ -117,7 +117,7 @@ index dcc2a3db12..57060df9a4 100644
          }
      }
  
-@@ -14585,7 +14585,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14584,7 +14584,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          }
      }
  
@@ -127,10 +127,10 @@ index dcc2a3db12..57060df9a4 100644
              final int listPaddingBottom = calculateListViewPaddingBottom();
              for (int i = 0; i < viewPages.length; i++) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 4a06849889..1d2c0e2c0a 100644
+index 4bb39c7d04..d7f41c9616 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -3309,7 +3309,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -3308,7 +3308,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
              } else if (showPlayer) {
                  if (!actionBarLayout.getFragmentStack().isEmpty()) {
                      BaseFragment fragment = actionBarLayout.getFragmentStack().get(0);
@@ -140,10 +140,10 @@ index 4a06849889..1d2c0e2c0a 100644
                  pushOpened = false;
              } else if (showLocations) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-index 91a89c1f7d..c58d8d36f6 100644
+index 7551cad695..758ea93e24 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -431,6 +431,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -428,6 +428,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          fadeView.setBackground(fadeDrawable);
  
          contentView.addView(fadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 0, Gravity.BOTTOM));
@@ -151,7 +151,7 @@ index 91a89c1f7d..c58d8d36f6 100644
  
          tabsViewWrapper = new FrameLayout(context) {
              @Override
-@@ -1120,6 +1121,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -1117,6 +1118,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
      }
  
      private void checkUi_fadeView() {

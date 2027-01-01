@@ -254,7 +254,6 @@ pub fn generate(root: &Path) -> Result<bool> {
         (DRAWABLE, "icon_background_inu", &background()),
         (DRAWABLE, "icon_plane_inu", &foreground(&mono, true, "")?),
         (DRAWABLE, "icon_foreground_inu", &regular),
-        (DRAWABLE, "icon_foreground_inu_round", &regular),
         (
             DRAWABLE,
             "icon_foreground_inu_debug",

@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index 0a92979fd3..dcc2a3db12 100644
+index 76971e2f0c..b2d91cc668 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -10756,7 +10756,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -10755,7 +10755,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  break;
              }
          }

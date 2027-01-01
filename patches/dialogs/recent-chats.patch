@@ -35,10 +35,10 @@ index 8bbc219ddc..d840352f99 100644
      }
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index 2afaebb1d4..cb7796a4e4 100644
+index 78ac3bb348..61fd3014fc 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -2110,12 +2110,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2109,12 +2109,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  additionalPadding += h;
              }
  
@@ -56,7 +56,7 @@ index 2afaebb1d4..cb7796a4e4 100644
              if (t != topPadding || b != getPaddingBottom()) {
                  setTopGlowOffset(t);
                  setPadding(0, t, 0, b);
-@@ -5740,6 +5744,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -5739,6 +5743,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          glassEngine.setGlassInvalidationListener(this::invalidateBlurCaptures);
  
          ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onApplyWindowInsets);

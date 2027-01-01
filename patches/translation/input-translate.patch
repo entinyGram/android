@@ -39,7 +39,7 @@ index d840352f99..1238aa55ba 100644
      }
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index e7041671d2..3ee201051c 100644
+index c7438db38e..a5bf68c03c 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 @@ -4573,6 +4573,7 @@ public class ChatActivityEnterView extends FrameLayout implements
@@ -50,7 +50,7 @@ index e7041671d2..3ee201051c 100644
  
          aiButton = new ImageView(context);
          aiButton.setImageDrawable(aiButtonIcon = new AiButtonDrawable(context));
-@@ -9562,6 +9563,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -9561,6 +9562,7 @@ public class ChatActivityEnterView extends FrameLayout implements
      private org.telegram.ui.Dictation.DictationRebuild aiRebuild;
      private int aiReqId = -1;
      private boolean aiBusy, aiBypass;
@@ -58,7 +58,7 @@ index e7041671d2..3ee201051c 100644
      private Runnable aiSendRunnable;
      private long aiSentUptime;
  
-@@ -9833,14 +9835,20 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -9832,14 +9834,20 @@ public class ChatActivityEnterView extends FrameLayout implements
                      return;
                  }
                  aiSendRunnable = null;
@@ -79,7 +79,7 @@ index e7041671d2..3ee201051c 100644
                      // the send button fades out now: keep the sparkles away until it is gone (no 1-frame flash)
                      AndroidUtilities.runOnUIThread(ChatActivityEnterView.this::aiEndFlow, 450);
                  }
-@@ -11075,6 +11083,12 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -11074,6 +11082,12 @@ public class ChatActivityEnterView extends FrameLayout implements
          setRecordVideoButtonVisible(!isInVideoMode(), true);
      }
  
@@ -92,7 +92,7 @@ index e7041671d2..3ee201051c 100644
      public void inu_startRecordingLocked(boolean video) {
          createRecordCircle();
          setRecordVideoButtonVisible(video, false);
-@@ -11385,6 +11399,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -11384,6 +11398,7 @@ public class ChatActivityEnterView extends FrameLayout implements
  
      public void onDestroy() {
          aiAlwaysCancel(false); // [AI-ALWAYS]
@@ -100,7 +100,7 @@ index e7041671d2..3ee201051c 100644
          if (voiceLive != null) { // [VOICE-LIVE]
              voiceLive.onDestroy();
              voiceLive = null;
-@@ -12441,6 +12456,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -12440,6 +12455,7 @@ public class ChatActivityEnterView extends FrameLayout implements
  
      protected boolean sendMessageInternal(boolean notify, int scheduleDate, int scheduleRepeatPeriod, long payStars, boolean allowConfirm) {
          final boolean allowConfirmFinal = allowConfirm && !animatorEphemeralMessageVisibility.getValue();
@@ -108,7 +108,7 @@ index e7041671d2..3ee201051c 100644
  
          final Runnable send = () -> {
              if (slowModeTimer == Integer.MAX_VALUE && !isInScheduleMode()) {
-@@ -12569,6 +12585,25 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -12568,6 +12584,25 @@ public class ChatActivityEnterView extends FrameLayout implements
                  return;
              }
              CharSequence message = messageEditText == null ? "" : messageEditText.getTextToUse();
@@ -134,7 +134,7 @@ index e7041671d2..3ee201051c 100644
              if (parentFragment != null) {
                  TLGen_Chat chat = parentFragment.getCurrentChat();
                  if (chat != null && chat.slowmode_enabled && !ChatObject.hasAdminRights(chat)) {
-@@ -13975,6 +14010,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -13974,6 +14009,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                  suggestButton.setTranslationX(shownSendButton ? -Math.max(0, sendButton.width() - dp(64)) : dp(42));
              }
          }
@@ -142,7 +142,7 @@ index e7041671d2..3ee201051c 100644
      }
  
      private void setSlowModeButtonVisible(boolean visible) {
-@@ -14007,8 +14043,15 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -14006,8 +14042,15 @@ public class ChatActivityEnterView extends FrameLayout implements
              if (suggestButtonVisible) {
                  layoutParams.rightMargin += dp(48);
              }
@@ -159,7 +159,7 @@ index e7041671d2..3ee201051c 100644
                  layoutParams.rightMargin = dp(50);
              } else {
                  layoutParams.rightMargin = dp(2);
-@@ -14035,6 +14078,15 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -14034,6 +14077,15 @@ public class ChatActivityEnterView extends FrameLayout implements
              layoutParams2.rightMargin = editingMessageObject == null ? Math.max(0, sendButton.width() - dp(DEFAULT_HEIGHT)) : 0;
              recordedAudioPanel.setLayoutParams(layoutParams2);
          }

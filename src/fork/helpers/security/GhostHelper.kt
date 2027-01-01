@@ -210,11 +210,6 @@ object GhostHelper {
     fun getChatOverride(dialogId: Long, account: Int = UserConfig.selectedAccount): ChatOverride =
         if (dialogId == 0L) DEFAULT_OVERRIDE else overrides(account)[dialogId] ?: DEFAULT_OVERRIDE
 
-    @JvmStatic
-    @JvmOverloads
-    fun setChatOverride(dialogId: Long, read: Int, typing: Int, live: Int = getChatOverride(dialogId).live) =
-        updateOverride(UserConfig.selectedAccount, dialogId, read, typing, live)
-
     @Synchronized
     fun updateOverride(account: Int, dialogId: Long, read: Int, typing: Int, live: Int) {
         val owner = UserConfig.getInstance(account).clientUserId

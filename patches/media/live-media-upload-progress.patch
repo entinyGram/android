@@ -11,7 +11,7 @@ index 983156318e..2913ba5f96 100644
      public long actionDeleteGroupEventId = -1;
      public HashSet<Integer> expandedQuotes;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index fd505d3dbc..25a1dd719f 100644
+index 6127538eb1..2db818e686 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -1285,6 +1285,24 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate

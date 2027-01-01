@@ -84,7 +84,7 @@ index 2913ba5f96..3c4cd10b6a 100644
          return SharedConfig.compactMode || desu.inugram.helpers.chat.CompactModeHelper.isEnabledFor(currentAccount, getDialogId());
      }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index e89e2faa58..f01092a80a 100644
+index e1aa7d6b11..e0ebdf2cc3 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -6944,6 +6944,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate

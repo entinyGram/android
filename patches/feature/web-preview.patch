@@ -72,10 +72,10 @@ index 28cefe0764..4a67754d4c 100644
          if (lastLinkPreviewResults == null) {
              lastLinkPreviewResults = new HashMap<>();
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index 3998e1a1ca..07935d0318 100644
+index ca921500ee..a70d5a65f1 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -16212,6 +16212,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -16211,6 +16211,7 @@ public class ChatActivityEnterView extends FrameLayout implements
              }
  
              doneButton.setOnLongClickListener(v -> {
@@ -83,7 +83,7 @@ index 3998e1a1ca..07935d0318 100644
                  if (messageObject.isMediaEmpty()) return false;
                  if (messageEditText == null || TextUtils.isEmpty(messageEditText.getTextToUse())) return false;
                  if (groupedMessages != null && (!groupedMessages.hasCaption || groupedMessages.isDocuments)) return false;
-@@ -16305,7 +16306,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -16304,7 +16305,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                  draftMessage = messageEditText != null && messageEditText.length() > 0 ? messageEditText.getText() : null;
                  draftSearchWebpage = messageWebPageSearch;
              }

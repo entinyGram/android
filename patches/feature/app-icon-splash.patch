@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 1d2c0e2c0a..4670845ce0 100644
+index d7f41c9616..4e1b00ebb7 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -7827,6 +7827,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -7826,6 +7826,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                  checkNavigationBarColor = (boolean) args[1];
              }
              checkSystemBarColors(args.length > 2 && (boolean) args[2], true, checkNavigationBarColor && !isNavigationBarColorFrozen && !actionBarLayout.isTransitionAnimationInProgress());

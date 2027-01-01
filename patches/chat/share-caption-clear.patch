@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 9425148781..6186e4fb07 100644
+index ad2f071521..e5d48fc19a 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -6696,11 +6696,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -6695,11 +6695,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                  });
                  mainFragmentsStack.get(mainFragmentsStack.size() - 1).showDialog(alert);
              } else {

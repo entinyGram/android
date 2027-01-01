@@ -13,10 +13,6 @@ object AiModelsHelper {
     internal class InsecureEndpointException(url: String) :
         IOException("plain HTTP is not allowed: ${AiComposeHelper.host(url)}")
 
-    @JvmStatic
-    fun fetchGeminiModels(apiKey: String, callback: (Result<List<String>>) -> Unit) =
-        geminiModels(apiKey, false, callback)
-
     private fun geminiModels(apiKey: String, voice: Boolean, callback: (Result<List<String>>) -> Unit) {
         AiProtocol.worker.execute {
             val result = runCatching {

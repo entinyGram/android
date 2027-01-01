@@ -18,7 +18,7 @@ index d49e98a979..dd182916f2 100644
                          chatAdapter.updateRowAtPosition(chatAdapter.messagesStartRow + index);
                      }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index c3c1ddd0a2..7d40080fd8 100644
+index cf780cf8a1..2499608a84 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 @@ -791,7 +791,7 @@ public class ChatActivityEnterView extends FrameLayout implements

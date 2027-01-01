@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
-index 3612abfd47..4f5840130f 100644
+index 0ee2bb26eb..cbf674af23 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/glass/GlassTabView.java
-@@ -63,6 +63,17 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -62,6 +62,17 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
      private BackupImageView backupImageView;
      private Theme.ResourcesProvider resourcesProvider;
      private final Paint paintCounterBackground = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -20,7 +20,7 @@ index 3612abfd47..4f5840130f 100644
      private final AnimatedTextView.AnimatedTextDrawable counter;
  
      private static final int ANIMATOR_ID_IS_SELECTED = 0;
-@@ -185,6 +196,8 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
+@@ -184,6 +195,8 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
              M3MainTabsHelper.drawIndicator(canvas, paintCounterBackground, viewWidth, colorSelected, selectedFactor);
          }
  
@@ -30,10 +30,10 @@ index 3612abfd47..4f5840130f 100644
          final boolean saveLayer = hasCounter > 0;
          if (saveLayer) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-index 4bff02c6c5..30087e1610 100644
+index e3078e92fb..805d50b088 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -387,6 +387,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -384,6 +384,9 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
  
                  final int position = indexToPosition(tabIndex);
  

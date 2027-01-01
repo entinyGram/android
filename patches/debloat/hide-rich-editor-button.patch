@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index 4d218d65fe..5a8452d925 100644
+index 11d42970d7..243112cc71 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -9337,7 +9337,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -9336,7 +9336,7 @@ public class ChatActivityEnterView extends FrameLayout implements
      }
      private void showRichButton(boolean show_) {
          final boolean dictating = dictation != null && dictation.isActive(); // [DICTATION] no expand button during voice-to-text

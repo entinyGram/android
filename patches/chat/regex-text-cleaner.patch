@@ -241,10 +241,10 @@ index 485801537b..467906d086 100644
              if (DialogObject.isEncryptedDialog(dialogId)) {
                  builder.setLocalOnly(true);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
-index cdf5c6b20e..71a7baf341 100644
+index e43932af19..df77de55f2 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
-@@ -417,7 +417,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -413,7 +413,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
      }
  
      protected boolean createLayout(int width) {
@@ -322,7 +322,7 @@ index a1ce1e66bb..e3c4b3c566 100644
          final StaticLayout layout = createTextLayout(text, paint, maxWidth);
          serviceText.set(layout, text, width, dp(7) + getTextTopOffset(), maxWidth, measure, isEmojiDrawnInParent());
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index 0fe7a5f828..c074644724 100644
+index 899c9464e5..75907d5cd6 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -8287,7 +8287,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
@@ -817,10 +817,10 @@ index 4b4c6593dc..c0ca762356 100644
  
      public void setUseAlphaForEmoji(boolean useAlphaForEmoji) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-index 715a3e6acd..4bff02c6c5 100644
+index c940d53ef1..e3078e92fb 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -760,7 +760,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -757,7 +757,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          final TextView textView = new TextView(getContext());
          textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
          ThemeBind.textColor(textView, Theme.key_dialogTextBlack, getResourceProvider());

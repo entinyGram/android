@@ -277,7 +277,7 @@ index eb8d6f924d..3a547ef1bc 100644
  import android.view.ViewConfiguration;
  import android.view.ViewGroup;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index b3fa39d96f..fd505d3dbc 100644
+index 89f7d53159..6127538eb1 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -77,7 +77,7 @@ import android.util.Property;
@@ -342,15 +342,14 @@ index c1b9067bbb..b0705a40e8 100644
  import android.view.ViewConfiguration;
  import android.view.accessibility.AccessibilityNodeInfo;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SlideIntChooseView.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SlideIntChooseView.java
-index 15d18f0d6f..8f4c579eed 100644
+index 15d18f0d6f..e572d6b217 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/SlideIntChooseView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/SlideIntChooseView.java
-@@ -17,7 +17,7 @@ import android.graphics.Rect;
+@@ -17,7 +17,6 @@ import android.graphics.Rect;
  import android.os.Build;
  import android.text.TextUtils;
  import android.view.Gravity;
 -import android.view.HapticFeedbackConstants;
-+import desu.inugram.helpers.vibration.HapticFeedbackConstants;
  import android.view.MotionEvent;
  import android.widget.FrameLayout;
  
@@ -415,15 +414,14 @@ index 5f2098d0b2..f60f5ecebc 100644
              final Vibrator vibrator = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
              if (vibrationEffect == null) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Charts/PieChartView.java b/TMessagesProj/src/main/java/org/telegram/ui/Charts/PieChartView.java
-index 718a5e02bd..d5fc576f04 100644
+index 718a5e02bd..531e12c5e8 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Charts/PieChartView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Charts/PieChartView.java
-@@ -9,7 +9,7 @@ import android.graphics.RectF;
+@@ -9,7 +9,6 @@ import android.graphics.RectF;
  import android.graphics.Typeface;
  import android.os.Build;
  import android.text.TextPaint;
 -import android.view.HapticFeedbackConstants;
-+import desu.inugram.helpers.vibration.HapticFeedbackConstants;
  
  import org.telegram.messenger.AndroidUtilities;
  import org.telegram.ui.Charts.data.ChartData;
@@ -584,15 +582,14 @@ index 66fbae8252..a98e27f3c6 100644
  import android.view.MotionEvent;
  import android.view.SoundEffectConstants;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiColorPickerWindow.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiColorPickerWindow.java
-index c6fa44ebd0..075005cd16 100644
+index c6fa44ebd0..838c84c4be 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiColorPickerWindow.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/EmojiColorPickerWindow.java
-@@ -9,7 +9,7 @@ import android.graphics.Paint;
+@@ -9,7 +9,6 @@ import android.graphics.Paint;
  import android.graphics.RectF;
  import android.graphics.drawable.Drawable;
  import android.util.Pair;
 -import android.view.HapticFeedbackConstants;
-+import desu.inugram.helpers.vibration.HapticFeedbackConstants;
  import android.view.KeyEvent;
  import android.view.MotionEvent;
  import android.view.View;
@@ -701,15 +698,14 @@ index c53861918f..395eec8ddb 100644
  import android.view.View;
  import android.view.accessibility.AccessibilityNodeInfo;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/NumberPicker.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/NumberPicker.java
-index 76103af66e..54e466d25b 100644
+index 76103af66e..eb025e43e5 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/NumberPicker.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/NumberPicker.java
-@@ -27,7 +27,7 @@ import android.text.TextUtils;
+@@ -27,7 +27,6 @@ import android.text.TextUtils;
  import android.util.SparseArray;
  import android.util.TypedValue;
  import android.view.Gravity;
 -import android.view.HapticFeedbackConstants;
-+import desu.inugram.helpers.vibration.HapticFeedbackConstants;
  import android.view.KeyEvent;
  import android.view.MotionEvent;
  import android.view.VelocityTracker;
@@ -1013,15 +1009,14 @@ index 2633cff25f..5ed9c56418 100644
  import android.view.MotionEvent;
  import android.view.View;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SlideChooseView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/SlideChooseView.java
-index ee09dfabb1..7a3846c8e4 100644
+index ee09dfabb1..0d8b40657a 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SlideChooseView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SlideChooseView.java
-@@ -8,7 +8,7 @@ import android.graphics.PorterDuff;
+@@ -8,7 +8,6 @@ import android.graphics.PorterDuff;
  import android.graphics.drawable.Drawable;
  import android.os.Bundle;
  import android.text.TextPaint;
 -import android.view.HapticFeedbackConstants;
-+import desu.inugram.helpers.vibration.HapticFeedbackConstants;
  import android.view.MotionEvent;
  import android.view.View;
  import android.view.accessibility.AccessibilityNodeInfo;
@@ -1190,7 +1185,7 @@ index 7d29052555..18551de22c 100644
              final Vibrator vibrator = (Vibrator) containerView.getContext().getSystemService(Context.VIBRATOR_SERVICE);
              if (vibrationEffect == null) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index c0562f9a9d..6c1aba15ed 100644
+index 833dac1a78..d2f3492885 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 @@ -65,7 +65,7 @@ import android.util.Property;
@@ -1294,10 +1289,10 @@ index a6a5e1baf5..4022697546 100644
  import android.view.MotionEvent;
  import android.view.View;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index c649a5bf5b..dd3e6b1f3b 100644
+index 103cdd8ea6..81a51a3b29 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -63,7 +63,7 @@ import android.util.Base64;
+@@ -62,7 +62,7 @@ import android.util.Base64;
  import android.util.SparseIntArray;
  import android.view.ActionMode;
  import android.view.Gravity;
@@ -1306,7 +1301,7 @@ index c649a5bf5b..dd3e6b1f3b 100644
  import android.view.KeyEvent;
  import android.view.Menu;
  import android.view.MotionEvent;
-@@ -266,6 +266,11 @@ import java.util.zip.ZipInputStream;
+@@ -265,6 +265,11 @@ import java.util.zip.ZipInputStream;
  import java.util.HashSet;
  
  public class LaunchActivity extends BasePermissionsActivity implements INavigationLayout.INavigationLayoutDelegate, NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate {
@@ -1878,15 +1873,14 @@ index bfe99806d9..5bae532921 100644
  import android.view.View;
  import android.view.ViewConfiguration;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/bots/BotCommandsMenuContainer.java b/TMessagesProj/src/main/java/org/telegram/ui/bots/BotCommandsMenuContainer.java
-index fc94eb8c15..9c9eda951d 100644
+index fc94eb8c15..8c240bb96e 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/bots/BotCommandsMenuContainer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/bots/BotCommandsMenuContainer.java
-@@ -11,7 +11,7 @@ import android.graphics.Paint;
+@@ -11,7 +11,6 @@ import android.graphics.Paint;
  import android.graphics.PorterDuff;
  import android.graphics.PorterDuffColorFilter;
  import android.graphics.drawable.Drawable;
 -import android.view.HapticFeedbackConstants;
-+import desu.inugram.helpers.vibration.HapticFeedbackConstants;
  import android.view.MotionEvent;
  import android.view.View;
  import android.view.animation.OvershootInterpolator;

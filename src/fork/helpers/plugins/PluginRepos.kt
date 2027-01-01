@@ -220,10 +220,6 @@ object PluginRepos {
         }
     }
 
-    fun downloadSource(account: Int, post: PluginRepoPost, callback: (String?) -> Unit) {
-        download(account, post) { callback(it?.toString(Charsets.UTF_8)) }
-    }
-
     fun download(account: Int, post: PluginRepoPost, callback: (ByteArray?) -> Unit) {
         PillTransfers.update(post, 0, account)
         Utilities.globalQueue.postRunnable {

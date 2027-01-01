@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index 3fd2865173..ed5351fb5d 100644
+index d6f365a25f..81357f6c29 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -962,7 +962,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -961,7 +961,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                              RecyclerView.ViewHolder archiveHolder = recyclerView.findViewHolderForLayoutPosition(0);
                              if (archiveHolder == null) {
                                  fixScrollYAfterArchiveOpened = false;
@@ -11,7 +11,7 @@ index 3fd2865173..ed5351fb5d 100644
                                  fixScrollYAfterArchiveOpened = false;
                              } else if (archiveHolder.itemView.getTop() >= recyclerView.getPaddingTop()) {
                                  fixScrollYAfterArchiveOpened = false;
-@@ -1678,10 +1678,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -1677,10 +1677,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          }
      }
  
@@ -23,7 +23,7 @@ index 3fd2865173..ed5351fb5d 100644
          public boolean updateDialogsOnNextDraw;
          private boolean firstLayout = true;
          private boolean ignoreLayout;
-@@ -1721,7 +1720,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -1720,7 +1719,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          }
  
          public void setViewsOffset(float viewOffset) {
@@ -32,7 +32,7 @@ index 3fd2865173..ed5351fb5d 100644
              int n = getChildCount();
              for (int i = 0; i < n; i++) {
                  getChildAt(i).setTranslationY(viewOffset);
-@@ -2038,7 +2037,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2037,7 +2036,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  }
                  if (holder != null) {
                      int top = holder.itemView.getTop();
@@ -41,7 +41,7 @@ index 3fd2865173..ed5351fb5d 100644
                          pos = Math.max(1, pos);
                      }
                      ignoreLayout = true;
-@@ -2137,6 +2136,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2136,6 +2135,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                      if (hasStories && !dialogStoriesCell.isExpanded()) {
                          fixScrollYAfterArchiveOpened = true;
                          offset += dp(DialogStoriesCell.HEIGHT_IN_DP);
@@ -50,7 +50,7 @@ index 3fd2865173..ed5351fb5d 100644
                      }
                      smoothScrollBy(0, offset, CubicBezierInterpolator.EASE_OUT);
                      if (action) {
-@@ -9095,11 +9096,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9094,11 +9095,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              public void onAnimationEnd(Animator animation) {
                  super.onAnimationEnd(animation);
                  actionBarColorAnimator = null;
@@ -69,7 +69,7 @@ index 3fd2865173..ed5351fb5d 100644
                  viewPages[0].setTranslationY(0);
                  for (int i = 0; i < viewPages.length; i++) {
                      if (viewPages[i] != null) {
-@@ -10265,8 +10270,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -10264,8 +10269,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                      super.onAnimationEnd(animation);
                      actionBarColorAnimator = null;
                      actionModeAdditionalHeight = 0;

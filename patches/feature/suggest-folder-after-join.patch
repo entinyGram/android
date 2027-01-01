@@ -171,10 +171,10 @@ index 4b1ab09dcc..2ce7a1a819 100644
                      });
                  });
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index dd3e6b1f3b..b7c10239d0 100644
+index 81a51a3b29..3ea19656cc 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -5385,6 +5385,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -5384,6 +5384,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                              ChatActivity fragment = new ChatActivity(args);
                                              NotificationCenter.getInstance(intentAccount).postNotificationName(NotificationCenter.closeChats);
                                              getActionBarLayout().presentFragment(fragment, false, true, true, false);

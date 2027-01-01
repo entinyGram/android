@@ -90,7 +90,7 @@ index 1f369482e3..5b0e83733b 100644
  
      private void showNoSoundHint() {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index ba84d59070..261f773697 100644
+index 86bb6e7a97..d9be76e2d7 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 @@ -240,6 +240,7 @@ import java.util.HashSet;
@@ -218,7 +218,7 @@ index ba84d59070..261f773697 100644
          audioVideoSendButton.setTranslationX(offset);
          if (botButton != null) {
              botButton.setTranslationX(offset);
-@@ -11013,6 +11043,29 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -11012,6 +11042,29 @@ public class ChatActivityEnterView extends FrameLayout implements
          updateRecordInterface(RECORD_STATE_CANCEL, true);
      }
  
@@ -248,7 +248,7 @@ index ba84d59070..261f773697 100644
      public void showContextProgress(boolean show) {
          if (progressDrawable == null) {
              return;
-@@ -13259,14 +13312,14 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -13258,14 +13311,14 @@ public class ChatActivityEnterView extends FrameLayout implements
              } else {
                  color = getThemedColor(Theme.key_chat_messagePanelSend);
              }
@@ -265,7 +265,7 @@ index ba84d59070..261f773697 100644
                  if (animated) {
                      if (runningAnimationType == 1 && caption == null || runningAnimationType == 3 && caption != null) {
                          return;
-@@ -21511,7 +21564,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -21510,7 +21563,7 @@ public class ChatActivityEnterView extends FrameLayout implements
      private void updateAttachLayoutParams() {
          updateAttachButtonTranslationX();
          if (attachLayout != null) {
@@ -274,7 +274,7 @@ index ba84d59070..261f773697 100644
              attachLayout.setAlpha(SystemClock.uptimeMillis() < clipHoldUntil ? 0f : attachLayoutAlpha * attachLayoutPaddingAlpha); // [CLIP-WITH-MIC] hold
              attachLayout.setVisibility(attachLayout.getAlpha() > 0 ? View.VISIBLE : View.GONE);
              if (attachButton != null && isStories) {
-@@ -21528,8 +21581,8 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -21527,8 +21580,8 @@ public class ChatActivityEnterView extends FrameLayout implements
      }
  
      private void updateAttachButtonTranslationX() {

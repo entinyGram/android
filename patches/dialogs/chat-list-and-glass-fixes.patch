@@ -46,10 +46,10 @@ index 0116170d4c..6387f5a762 100644
                      downsample
                  );
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index 6c1aba15ed..dffff0961b 100644
+index d2f3492885..d8881446bd 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -2569,6 +2569,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2568,6 +2568,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              if (dialog == null || !isDialogPinned(dialog) || DialogObject.isFolderDialogId(dialogId)) {
                  return false;
              }
@@ -59,7 +59,7 @@ index 6c1aba15ed..dffff0961b 100644
              int fromIndex = source.getAdapterPosition();
              int toIndex = target.getAdapterPosition();
              if (parentPage.listView.getItemAnimator() == null) {
-@@ -4562,6 +4565,17 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -4561,6 +4564,17 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                              dialogCell.avatarImage.getImageX(), dialogCell.avatarImage.getImageY(),
                              dialogCell.avatarImage.getImageX2(), dialogCell.avatarImage.getImageY2()
                      );
@@ -77,7 +77,7 @@ index 6c1aba15ed..dffff0961b 100644
                  }
                  onItemClick(view, position, viewPage.dialogsAdapter, x, y);
              });
-@@ -7342,6 +7356,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7341,6 +7355,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
      public void onResume() {
          super.onResume();
          listViewTick();
@@ -85,7 +85,7 @@ index 6c1aba15ed..dffff0961b 100644
          if (desu.inugram.helpers.security.ArchiveLockHelper.shouldGate(this, folderId)) {
              if (fragmentView != null) {
                  fragmentView.setAlpha(0f);
-@@ -14603,10 +14618,27 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14602,10 +14617,27 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          final float factor1 = 1f - animatorSearchVisible.getFloatValue();
          final float factor2 = 1f - getRightSlidingProgress();
          final float factor3 = 1f - animatorDoneButtonVisible.getFloatValue();

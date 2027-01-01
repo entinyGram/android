@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 84f86d698c..20baaa55e6 100644
+index 99333d3fda..a852979690 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -9689,6 +9689,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -9688,6 +9688,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
          reasonsToHideMainContent += (increment ? 1 : -1);
          if (withDecorView) {
              reasonsToHideDecorView += (increment ? 1 : -1);

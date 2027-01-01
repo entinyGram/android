@@ -64,7 +64,7 @@ index 3918f6a4a5..a10a9d08cf 100644
      public boolean inu_isWide() {
          return desu.inugram.helpers.chat.WidePostLayout.isWide(this);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index d77299280d..3868c4c9b6 100644
+index cf4dc7b52c..0262cdc924 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -5053,6 +5053,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate

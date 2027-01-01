@@ -640,7 +640,7 @@ from inugram's `FEATURES.md` at the last common commit 65b25bd0b. presence in ou
 
 every patch that ever existed on `main`, built from git history. `E` lived in the `entiny` group, `I` lived in an inugram group. patches with neither go by the first author.
 
-### patches: entinyGram (532)
+### patches: entinyGram (537)
 
 | id | patch | status | what | why / when |
 | --- | --- | --- | --- | --- |
@@ -735,7 +735,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E079 | gif-restriction-bypass | merged | bypass GIF-only chat restrictions by sending as video | squashed into `entiny/content-protection-bypass` (2026-12-05) |
 | E080 | redundant-lang-code-native-calls | active | remove redundant per-account loop around ConnectionsManager.setLangCode |  |
 | E081 | optimize-build | merged | remove unused Android Auto/referrer integration and ignore local CMake artifacts | squashed into a bigger patch (2026-10-03, 8ff75e826) |
-| E082 | ios-bottom-navigation-bar | active | add an iOS-style wide bottom navigation bar |  |
+| E082 | ios-bottom-navigation-bar | merged | add an iOS-style wide bottom navigation bar | superseded by `dialogs/main-tabs-separate-search` (2027-01-01) |
 | E083 | ios-chat-header | merged | iOS-style chat header + adaptive width | squashed into a bigger patch (2026-09-17, b7b5ac938) |
 | E084 | ios-chats-tab-first-folder | merged | return to the first folder when tapping the already-selected Chats tab | squashed into a bigger patch (2026-11-10, 6f29ed0db) |
 | E085 | material3-progress | unknown | add M3 Expressive wavy progress indicator | reason not found, 0% of its code is found today (2026-09-02, 7b55d54cf) |
@@ -969,8 +969,8 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E311 | settings-search-history | active | delete single entries from the settings search history with a long tap |  |
 | E312 | faster-downloads-byte-budget | removed | faster downloads also lift the byte budget and connections for non-premium accounts | dropped in 13.2.1 rebase (2026-11-08, f452a5c3f) |
 | E313 | send-videos-hd | active | send videos and photos in HD |  |
-| E314 | forward-pro-comment-order | active | forward pro comment position toggle | restored as an optional sheet control for FE115 |
-| E315 | forward-pro-comment-format | active | forward pro comment formatting menu | restored as an optional sheet control for FE115 |
+| E314 | forward-pro-comment-order | merged | forward pro comment position toggle | consolidated into `chat/forward-pro-comments` (2027-01-01) |
+| E315 | forward-pro-comment-format | merged | forward pro comment formatting menu | consolidated into `chat/forward-pro-comments` (2027-01-01) |
 | E316 | ghost-hide-seen-mentions | removed | ghost mode hide seen mentions | ghost mode extras cut (2026-11-10, 6f29ed0db) |
 | E317 | bottom-tabs-hide-on-scroll | active | add option to hide bottom tabs on scroll |  |
 | E318 | edit-history | merged | edit history hooks | squashed into `archive/save-deleted-messages` (2026-12-16) |
@@ -1267,6 +1267,11 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E615 | thanos-empty-view | active | keep the delete animation from crashing on a row with no size | |
 | E616 | push-registration-writes | active | avoid full account saves during push registration | |
 | E629 | lifecycle-memory-leaks | active | release closed activities, chats, dialogs, rich message blocks, preview players, camera threads and voip listeners held across teardown | |
+| E636 | forward-pro-comments | active | Add optional comment order and inline formatting to Forward Pro. | |
+| E637 | keep-position-on-reply | active | Keep the reading position after replying while unread messages remain. | |
+| E638 | app-name-telegram | active | Add launcher aliases to name the app Telegram with any icon. | |
+| E639 | markdown-inline-links | active | Send inline markdown links as text links. | |
+| E640 | ghost-share-order | active | Schedule shared messages and comments per destination in ghost mode. | |
 
 ### patches: inugram (572)
 
@@ -1277,7 +1282,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | I003 | clickable-behind-bottom-bar | replaced | make area to the left/right of the bottom bar tabs click-through | reworked in the fade view fix (2026-05-08, 234412129) |
 | I004 | dialogs-list-scrolling | active | fix some glitches with the pull-to-reveal-archive mode in dialogs list |  |
 | I005 | formatting-regular | active | fix for "Regular" option in formatting popup not properly handling cases when the selection does… |  |
-| I006 | keyboard-image-paste | active | fix for a bug causing images pasted from gboard to be sent directly, without PhotoViewer |  |
+| I006 | keyboard-image-paste | merged | fix for a bug causing images pasted from gboard to be sent directly, without PhotoViewer | superseded by `media/send-as-sticker` (2027-01-01) |
 | I007 | message-send-ime-jump | active | fix bubble jump when ime height changes while send animation is pending |  |
 | I008 | missing-replace-emoji | active | added some missing Emoji.replaceEmoji calls in various places |  |
 | I009 | paid-reaction-animation | active | disable paid reaction animation via LiteMode flag |  |

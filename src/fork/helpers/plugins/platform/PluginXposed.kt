@@ -664,6 +664,4 @@ object PluginXposed : SessionResource {
         "java.lang.Float",
         "java.lang.Double",
     )
-
-    internal fun isHooked(method: Member): Boolean = ensureReady() && Native.nativeIsHooked(method)
 }

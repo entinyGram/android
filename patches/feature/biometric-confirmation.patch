@@ -179,10 +179,10 @@ index 4698586b0d..9bd23b7f17 100644
                      }
                  );
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index bcb728bbf3..054e9e4fd6 100644
+index 6400d2f251..445f2177a3 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -9664,7 +9664,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9663,7 +9663,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  }
              }
  
@@ -191,7 +191,7 @@ index bcb728bbf3..054e9e4fd6 100644
                      if (selectedDialogs.isEmpty()) {
                          return;
                      }
-@@ -9688,7 +9688,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9687,7 +9687,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                          }, null);
                      }
                      hideActionMode(action == clear);
@@ -200,7 +200,7 @@ index bcb728bbf3..054e9e4fd6 100644
              return;
          } else if (action == block && alert) {
              TLGen_User user;
-@@ -9698,7 +9698,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9697,7 +9697,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              } else {
                  user = null;
              }
@@ -209,7 +209,7 @@ index bcb728bbf3..054e9e4fd6 100644
                  for (int a = 0, N = selectedDialogs.size(); a < N; a++) {
                      long did = selectedDialogs.get(a);
                      if (report) {
-@@ -9711,7 +9711,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9710,7 +9710,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                      getMessagesController().blockPeer(did);
                  }
                  hideActionMode(false);
@@ -218,7 +218,7 @@ index bcb728bbf3..054e9e4fd6 100644
              return;
          }
          int minPinnedNum = Integer.MAX_VALUE;
-@@ -9795,7 +9795,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9794,7 +9794,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                          builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
                          showDialog(builder.create());
                      } else {
@@ -227,7 +227,7 @@ index bcb728bbf3..054e9e4fd6 100644
                              hideActionMode(false);
                              if (action == clear && ChatObject.isChannel(chat) && (!chat.megagroup || ChatObject.isPublic(chat))) {
                                  getMessagesController().deleteDialog(selectedDialog, 2, param);
-@@ -9843,7 +9843,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9842,7 +9842,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                      }
                                  }
                              }

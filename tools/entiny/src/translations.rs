@@ -20,7 +20,7 @@ const SAME_SPELLING: &[(&str, &str)] = &[
         "es",
         "
         InuAiProviderTagChat InuAiRoleDefaultEditor InuAiRoles InuBetaPill
-        InuChats InuClownAvatarEmoji InuCommunityDisplayModeInvisible InuContactFieldBio
+        InuChats InuCommunityDisplayModeInvisible InuContactFieldBio
         InuGhostPresenceModeNormal InuLocalNameWas InuMarketTagChat InuMd3PlayerInstrumental
         InuMsgDetailMono InuNo InuParanoiaCount InuPillStackProxy
         InuPillStackRateBase InuPluginsDevChip InuRootChats InuSystemFolderBots InuTextSpoilerModeSimple
@@ -30,11 +30,11 @@ const SAME_SPELLING: &[(&str, &str)] = &[
         "it",
         "
         InuAiProviderTagChat InuAiRoleDefaultEditor InuBetaPill InuChatExportMediaProgress
-        InuChatExportSectionMedia InuClownAvatarEmoji InuClownAvatarEmojiClown InuContactFieldBio
+        InuChatExportSectionMedia InuContactFieldBio
         InuLayout InuLogs InuMarketTagMedia
         InuMarketTagPrivacy InuMsgDetailBitrate InuMsgDetailMono InuMsgDetailStereo
         InuMsgDetailVideoStandard InuNo InuPillStackProxy InuPillStackRateBase
-        InuPluginAssetsCount_one InuPluginGrantSqlite InuPluginsDevChip InuRootPrivacy
+        InuPluginGrantSqlite InuPluginsDevChip InuRootPrivacy
         InuRoundAudioSourceStandard InuUnifiedPushGateway InuVersionBetaSuffix",
     ),
     ("ja", "InuAiChatTitle"),
@@ -42,7 +42,7 @@ const SAME_SPELLING: &[(&str, &str)] = &[
     (
         "tr",
         "
-        InuAiTranscribeModel InuBetaPill InuClownAvatarEmoji
+        InuAiTranscribeModel InuBetaPill
         InuFontScriptLatin InuGhostPresenceModeNormal InuMsgDetailMono InuMsgDetailStereo
         InuMsgDetailVideoStandard InuPillStackProxy InuTranslateLlmModel InuVersionBetaSuffix",
     ),

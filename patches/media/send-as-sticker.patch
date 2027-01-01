@@ -73,7 +73,7 @@ index 5c3803074a..e1d1e04af8 100644
          }).start();
      }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index ccaf8199c3..5e28e8b475 100644
+index b9d83d5540..5e28e8b475 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 @@ -8382,11 +8382,12 @@ public class ChatActivityEnterView extends FrameLayout implements
@@ -94,12 +94,11 @@ index ccaf8199c3..5e28e8b475 100644
              if (delegate != null) {
                  delegate.onMessageSend(null, true, scheduleDate, scheduleRepeatPeriod, 0);
              }
-@@ -8415,15 +8416,17 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -8415,14 +8416,17 @@ public class ChatActivityEnterView extends FrameLayout implements
                              return false;
                          }
                      }
--                    boolean isGboardSticker = inputContentInfo.getDescription().getExtras() != null && inputContentInfo.getDescription().getExtras().getBoolean("com.google.android.inputmethod.content.IS_STICKER");
--                    if (inputContentInfo.getDescription().hasMimeType("image/gif") || isGboardSticker || (inputContentInfo.getDescription().hasMimeType("image/webp") && SendMessagesHelper.shouldSendWebPAsSticker(null, inputContentInfo.getContentUri()))) {
+-                    if (inputContentInfo.getDescription().hasMimeType("image/gif") || SendMessagesHelper.shouldSendWebPAsSticker(null, inputContentInfo.getContentUri())) {
 +                    ClipDescription description = inputContentInfo.getDescription();
 +                    Uri uri = inputContentInfo.getContentUri();
 +                    boolean isGboardSticker = desu.inugram.helpers.chat.StickerSendHelper.isKeyboardSticker(description);

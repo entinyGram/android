@@ -11,10 +11,10 @@ index b4312dda7f..f8dfc39120 100644
          GRAM(R.raw.gram, R.raw.gram_reverse),
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index 9483848548..2d9047239f 100644
+index 9fa77388cb..13c0de9146 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -14017,6 +14017,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14016,6 +14016,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
              presentFragment(new ChatActivity(args));
          });
@@ -24,7 +24,7 @@ index 9483848548..2d9047239f 100644
              ApplicationLoader.applicationLoaderInstance.addItemOptions(io);
          }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-index d358509ab4..c5ee959fd2 100644
+index 82238db96b..968378214d 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 @@ -106,6 +106,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
@@ -35,9 +35,9 @@ index d358509ab4..c5ee959fd2 100644
  
      private static int indexToPosition(int index) {
          return MainTabsHelper.indexToPosition(index);
-@@ -352,19 +353,21 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -351,19 +352,21 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+         tabsView.setMaxWidth(dp(tabsViewWidth));
          M3MainTabsHelper.applyTabsLayout(tabsView);
-         MainTabsHelper.applyIosTabsLayout(tabsView);
  
 -        tabs = new GlassTabView[INDEX_PROFILE + 1];
 +        tabs = new GlassTabView[inu_INDEX_FEED + 1];
@@ -59,7 +59,7 @@ index d358509ab4..c5ee959fd2 100644
          tabsView.addTabToIgnoreClick(tabs[INDEX_CONTACTS]);
          tabsView.addTabToIgnoreClick(tabs[INDEX_CALLS]);
          tabsView.addTabToIgnoreClick(tabs[INDEX_PROFILE]);
-@@ -497,7 +500,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -496,7 +499,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
  
      /** [NEWS-SETTINGS] A long press on News opens its settings, through the feed when it is open (it follows a change). */
      private boolean openNewsSettings(View anchor) {
@@ -68,7 +68,7 @@ index d358509ab4..c5ee959fd2 100644
          for (int a = 0, N = fragmentsArr.size(); a < N; a++) {
              final BaseFragment fragment = fragmentsArr.valueAt(a).fragment;
              if (fragment instanceof NewsActivity) {
-@@ -877,6 +880,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -876,6 +879,8 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              dialogsActivity = new DialogsActivity(args);
              dialogsActivity.setMainTabsActivityController(new MainTabsActivityControllerImpl());
              return dialogsActivity;

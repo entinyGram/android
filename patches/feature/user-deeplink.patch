@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 6185d486cc..ec2f21b457 100644
+index a0fd036a81..72a6cb7a1c 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -1743,6 +1743,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -1742,6 +1742,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
              }
          }
          boolean pushOpened = false;
@@ -10,7 +10,7 @@ index 6185d486cc..ec2f21b457 100644
          long push_user_id = 0;
          long push_chat_id = 0;
          long[] push_story_dids = null;
-@@ -2792,6 +2793,13 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -2791,6 +2792,13 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                                  }
                                              } catch (NumberFormatException ignore) {}
                                          }
@@ -24,7 +24,7 @@ index 6185d486cc..ec2f21b457 100644
                                      } else if (url.startsWith("tg:passport") || url.startsWith("tg://passport") || url.startsWith("tg:secureid")) {
                                          url = url.replace("tg:passport", "tg://telegram.org").replace("tg://passport", "tg://telegram.org").replace("tg:secureid", "tg://telegram.org");
                                          data = Uri.parse(url);
-@@ -3231,7 +3239,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -3230,7 +3238,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                  NotificationCenter.getInstance(intentAccount[0]).postNotificationName(NotificationCenter.closeChats);
                  openStories(push_story_dids, true);
              } else if (push_user_id != 0) {

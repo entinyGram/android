@@ -13,10 +13,10 @@ index 96707a4b57..245bf57531 100644
                  return false;
              }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index 0c5446deec..72ef03b7f2 100644
+index c046c071d9..618e3a1f7f 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -3946,7 +3946,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3945,7 +3945,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                      FiltersListBottomSheet sheet = new FiltersListBottomSheet(DialogsActivity.this, selectedDialogs);
                      sheet.setDelegate((filter, checked) -> {
                          ArrayList<Long> alwaysShow = FiltersListBottomSheet.getDialogsCount(DialogsActivity.this, filter, selectedDialogs, true, false);
@@ -27,7 +27,7 @@ index 0c5446deec..72ef03b7f2 100644
                              int currentCount;
                              if (filter != null) {
                                  currentCount = filter.alwaysShow.size();
-@@ -3964,6 +3966,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3963,6 +3965,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                  for (int a = 0; a < selectedDialogs.size(); a++) {
                                      filter.neverShow.add(selectedDialogs.get(a));
                                      filter.alwaysShow.remove(selectedDialogs.get(a));
@@ -35,7 +35,7 @@ index 0c5446deec..72ef03b7f2 100644
                                  }
                                  FilterCreateActivity.saveFilterToServer(filter, filter.flags, filter.name, filter.entities, filter.title_noanimate, filter.color, filter.alwaysShow, filter.neverShow, filter.pinnedDialogs, false, false, true, true, false, DialogsActivity.this, null);
                                  long did;
-@@ -3981,7 +3984,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3980,7 +3983,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                      for (int a = 0; a < alwaysShow.size(); a++) {
                                          filter.neverShow.remove(alwaysShow.get(a));
                                      }
@@ -51,7 +51,7 @@ index 0c5446deec..72ef03b7f2 100644
                                      FilterCreateActivity.saveFilterToServer(filter, filter.flags, filter.name, filter.entities, filter.title_noanimate, filter.color, filter.alwaysShow, filter.neverShow, filter.pinnedDialogs, false, false, true, true, false, DialogsActivity.this, null);
                                  }
                                  long did;
-@@ -4021,6 +4031,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -4020,6 +4030,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                              Long did = neverShow.get(a);
                              filter.alwaysShow.remove(did);
                              filter.pinnedDialogs.delete(did);
@@ -59,7 +59,7 @@ index 0c5446deec..72ef03b7f2 100644
                          }
                          if (filter.isChatlist()) {
                              filter.neverShow.clear();
-@@ -10361,7 +10372,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -10360,7 +10371,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              }
          }
          if (addToFolderItem != null) {

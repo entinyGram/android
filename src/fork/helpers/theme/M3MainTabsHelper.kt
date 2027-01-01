@@ -28,7 +28,6 @@ import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable
 import org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl
 import org.telegram.ui.Components.glass.GlassTabView
 import org.telegram.ui.MainTabsLayout
-import kotlin.math.max
 
 object M3MainTabsHelper {
     const val BAR_HEIGHT: Int = 60
@@ -143,20 +142,6 @@ object M3MainTabsHelper {
             0f,
         )
         applyTabRipple(tab, colorSelected)
-    }
-
-    @JvmStatic
-    fun fillEqualWidths(layout: MainTabsLayout, widths: FloatArray, maxTotalWidth: Int, visibleChildCount: Int) {
-        val count = max(1, visibleChildCount)
-        val equalWidth = maxTotalWidth / count
-        var remainder = maxTotalWidth - equalWidth * visibleChildCount
-        for (a in 0 until layout.childCount) {
-            if (!layout.isViewVisible(layout.getChildAt(a))) {
-                widths[a] = 0f
-                continue
-            }
-            widths[a] = (equalWidth + if (remainder-- > 0) 1 else 0).toFloat()
-        }
     }
 
     @JvmStatic

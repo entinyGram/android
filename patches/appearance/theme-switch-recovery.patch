@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index d8a98e620c..9425148781 100644
+index 08f8c70f8f..ad2f071521 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -307,8 +307,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -306,8 +306,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
      private boolean wasMutedByAdminRaisedHand;
  
  
@@ -13,7 +13,7 @@ index d8a98e620c..9425148781 100644
      public ActionBarLayout actionBarLayout;
      private ActionBarLayout layersActionBarLayout;
      public ActionBarLayout rightActionBarLayout;
-@@ -7425,6 +7425,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -7424,6 +7424,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
              onResumeStaticCallback.run();
              onResumeStaticCallback = null;
          }
@@ -21,7 +21,7 @@ index d8a98e620c..9425148781 100644
          if (Theme.selectedAutoNightType == Theme.AUTO_NIGHT_TYPE_SYSTEM) {
              Theme.checkAutoNightThemeConditions();
          }
-@@ -7874,6 +7875,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -7873,6 +7874,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                      }
                      themeSwitchImageView.setImageBitmap(bitmap);
                      themeSwitchImageView.setVisibility(View.VISIBLE);

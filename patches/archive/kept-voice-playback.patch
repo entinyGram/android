@@ -13,7 +13,7 @@ index f4829a3c55..3918f6a4a5 100644
  
      public boolean canStreamVideo() {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index 3be2ac4d63..a6da337a3c 100644
+index 3951805469..c0fc786edb 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -15640,6 +15640,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate

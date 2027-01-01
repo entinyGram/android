@@ -29,9 +29,6 @@ object TlTables {
 
     fun getConstructorIds(name: String): Set<Int>? = table.idsByName[name]
 
-    /** empty when no known layer declares it */
-    fun getConstructorNames(id: Int): Set<String> = table.namesById[id].orEmpty()
-
     val methodNames: Set<String> get() = table.methodNames
     val updateNames: Set<String> get() = table.updateNames
     val allNames: Set<String> get() = table.idsByName.keys

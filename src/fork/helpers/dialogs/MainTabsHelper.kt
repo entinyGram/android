@@ -36,7 +36,6 @@ import org.telegram.ui.LaunchActivity
 import org.telegram.ui.MainTabsActivity
 import org.telegram.ui.MainTabsLayout
 import java.util.WeakHashMap
-import kotlin.math.roundToInt
 // #if PLUGINS
 import desu.inugram.ui.settings.PluginsActivity
 // #endif
@@ -136,29 +135,6 @@ object MainTabsHelper {
         val type = MainTabsMenuConfig.Item.forIndex(index) ?: return true
         return enabledOrder().contains(type)
     }
-
-    @JvmStatic
-    fun canShowAddCallsTab(newsFeedAllowed: Boolean): Boolean =
-        !isHidden && !isEnabled(MainTabsMenuConfig.Item.CALLS.index) && !newsFeedAllowed
-
-    @JvmStatic
-    fun setCallsTabVisible(visible: Boolean): Boolean {
-        val index = MainTabsMenuConfig.Item.CALLS.index
-        if (visible == isEnabled(index)) return false
-        setEnabled(index, visible)
-        return true
-    }
-
-    @JvmStatic
-    fun hideTopSearchSpace(searchVisibleFactor: Float): Boolean =
-        InuConfig.BOTTOM_TABS_HIDE_TOP_SEARCH.value && searchVisibleFactor <= 0.01f
-
-    @JvmStatic
-    fun hideTopSearchField(): Boolean = InuConfig.BOTTOM_TABS_HIDE_TOP_SEARCH.value
-
-    @JvmStatic
-    fun hideTopSearchItem(hasMainTabs: Boolean): Boolean =
-        hasMainTabs && hasSearchTab() && InuConfig.BOTTOM_TABS_HIDE_TOP_SEARCH.value
 
     @JvmStatic
     fun startPosition(): Int {
@@ -262,13 +238,6 @@ object MainTabsHelper {
     fun applyWidth(layout: MainTabsLayout) {
         layout.inu_widthMode = if (hasCustomWidth) InuConfig.BOTTOM_TABS_WIDTH.value else 0
         if (hasCustomWidth) layout.setMaxWidth(0)
-    }
-
-    @JvmStatic
-    fun applyCustomWidth(widthMode: Int, width: Int): Int = when (widthMode) {
-        1 -> (width * 0.78f).roundToInt()
-        2 -> (width * 0.90f).roundToInt()
-        else -> width
     }
 
     @JvmStatic

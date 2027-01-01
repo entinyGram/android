@@ -1,5 +1,5 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index 717042884e..da107c7214 100644
+index 717042884e..525b9847b4 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -3612,7 +3612,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
@@ -25,20 +25,10 @@ index 717042884e..da107c7214 100644
                          playSoundEffect(SoundEffectConstants.CLICK);
                          didClickedImage();
                      } else if (buttonState == 0) {
-@@ -26161,4 +26166,22 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -26161,4 +26166,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
              blurredPhotoImage.setImageBitmap((Bitmap) null);
          }
      }
-+
-+    private void inu_stopGifAnimation() {
-+        buttonState = 2;
-+        currentMessageObject.gifState = 1;
-+        photoImage.setAllowStartAnimation(false);
-+        photoImage.stopAnimation();
-+        radialProgress.setIcon(getIconForCurrentState(), false, true);
-+        invalidate();
-+        playSoundEffect(SoundEffectConstants.CLICK);
-+    }
 +
 +    private boolean inu_canOpenGifViewer() {
 +        if (currentMessageObject == null || !currentMessageObject.isGif() || !(currentMessageObject.mediaExists() || currentMessageObject.attachPathExists)) {

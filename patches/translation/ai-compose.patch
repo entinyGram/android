@@ -39,10 +39,10 @@ index 8cf07a2260..a3e7bdbcb1 100644
          if (lastRequest != null && (
              lastRequest.proofread == req.proofread &&
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index bd625dcac7..25d5d0ccf4 100644
+index 5bfaf3708f..960874614f 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -9169,6 +9169,22 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -9168,6 +9168,22 @@ public class ChatActivityEnterView extends FrameLayout implements
          MessagesController.getGlobalMainSettings().edit().putInt("aihintshown", 3).apply();
          MessagesController.getInstance(currentAccount).getTonesController().load();
          final long dialogId = parentFragment != null ? parentFragment.getDialogId() : dialog_id;
@@ -65,7 +65,7 @@ index bd625dcac7..25d5d0ccf4 100644
          if (richDraftActive) {
              if (richDraftMessage == null) return;
              new AIEditorAlert(getContext(), resourcesProvider)
-@@ -9251,7 +9267,9 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -9250,7 +9266,9 @@ public class ChatActivityEnterView extends FrameLayout implements
  
          if (shownAiButton == show) return;
          if (show) {
@@ -76,7 +76,7 @@ index bd625dcac7..25d5d0ccf4 100644
          }
          shownAiButton = show;
          aiButton.setVisibility(View.VISIBLE);
-@@ -9276,6 +9294,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -9275,6 +9293,7 @@ public class ChatActivityEnterView extends FrameLayout implements
              }
  
              if (

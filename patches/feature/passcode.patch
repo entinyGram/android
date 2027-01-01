@@ -54,7 +54,7 @@ index ed3f0fdf96..aaa59d26c5 100644
          }
          Activity parentActivity = AndroidUtilities.findActivity(getContext());
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index c8309b344a..b194eec2ba 100644
+index 2c960dcde8..d86b7e40e8 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 @@ -160,6 +160,7 @@ import org.telegram.ui.ActionBar.ThemeDescription;
@@ -65,7 +65,7 @@ index c8309b344a..b194eec2ba 100644
  import org.telegram.ui.Cells.ActiveGiftAuctionsHintCell;
  import org.telegram.ui.Cells.AnimatedStatusView;
  import org.telegram.ui.Cells.ArchiveHintInnerCell;
-@@ -3873,6 +3874,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3872,6 +3873,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              imageView.getImageReceiver().setCurrentAccount(currentAccount);
              Drawable thumb = user != null && user.photo != null && user.photo.strippedBitmap != null ? user.photo.strippedBitmap : avatarDrawable;
              imageView.setImage(ImageLocation.getForUserOrChat(currentAccount, user, ImageLocation.TYPE_SMALL), "50_50", ImageLocation.getForUserOrChat(user, ImageLocation.TYPE_STRIPPED), "50_50", thumb, user);
@@ -81,7 +81,7 @@ index c8309b344a..b194eec2ba 100644
          }
  
          actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
-@@ -14521,7 +14531,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14520,7 +14530,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
  
          accountNumbers.clear();
          for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
@@ -91,10 +91,10 @@ index c8309b344a..b194eec2ba 100644
              }
          }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 980bb69be9..0dc6ab6425 100644
+index 6e1b54b287..5c7505f0df 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -1402,7 +1402,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -1401,7 +1401,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
      private void switchToAvailableAccountOrLogout() {
          int account = -1;
          for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
@@ -103,7 +103,7 @@ index 980bb69be9..0dc6ab6425 100644
                  account = a;
                  break;
              }
-@@ -1421,6 +1421,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -1420,6 +1420,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                  rightActionBarLayout.rebuildLogout();
              }
              presentFragment(new IntroActivity().setOnLogout());

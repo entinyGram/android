@@ -155,19 +155,18 @@ index d633c74665..8a9e70a922 100644
          return true;
      }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index 0c75e44e19..f15bfc594c 100644
+index 0c75e44e19..346e6f42bb 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -279,6 +279,8 @@ import java.util.HashSet;
+@@ -279,6 +279,7 @@ import java.util.HashSet;
  import java.util.List;
  import java.util.concurrent.ConcurrentHashMap;
  
-+import desu.inugram.InuHooks;
 +import desu.inugram.helpers.dialogs.MainTabsHelper;
  import me.vkryl.android.animator.BoolAnimator;
  import me.vkryl.android.animator.FactorAnimator;
  import me.vkryl.android.util.ClickHelper;
-@@ -2771,7 +2773,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2771,7 +2772,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              allowBots = arguments.getBoolean("allowBots", true);
              closeFragment = arguments.getBoolean("closeFragment", true);
              allowGlobalSearch = arguments.getBoolean("allowGlobalSearch", true);
@@ -176,7 +175,7 @@ index 0c75e44e19..f15bfc594c 100644
  
              byte[] requestPeerTypeBytes = arguments.getByteArray("requestPeerType");
              if (requestPeerTypeBytes != null) {
-@@ -2883,8 +2885,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2883,8 +2884,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          }
  
          BirthdayController.getInstance(currentAccount).check();
@@ -187,7 +186,7 @@ index 0c75e44e19..f15bfc594c 100644
  
          return true;
      }
-@@ -3124,6 +3126,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3124,6 +3125,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          wasDrawn = false;
          pacmanAnimation = null;
          filterTabsView = null;
@@ -199,7 +198,7 @@ index 0c75e44e19..f15bfc594c 100644
          selectedDialogs.clear();
  
          maximumVelocity = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
-@@ -13720,8 +13727,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -13720,8 +13726,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              }
          }
  
@@ -210,7 +209,7 @@ index 0c75e44e19..f15bfc594c 100644
      }
  
      @Override
-@@ -14112,8 +14121,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14112,8 +14120,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
  
          if (BitwiseUtils.hasFlag(flags, GlassEngine.FLAG_INVALIDATED_POSITIONS)) {
              final int additionalList = dp(48);

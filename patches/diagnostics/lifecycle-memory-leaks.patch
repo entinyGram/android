@@ -543,7 +543,7 @@ index a8d3f775eb..b889c80234 100644
              }
          });
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index 3868c4c9b6..89b21ca505 100644
+index 0262cdc924..debd52bfc6 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -2323,6 +2323,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
@@ -913,10 +913,10 @@ index 46c346ce6a..bcca95f6ac 100644
              parent.invalidate();
          } else {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index 905af7384d..6a2a4ae7b6 100644
+index 7d147c16f4..72c591e8a9 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -3156,6 +3156,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3155,6 +3155,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          if (undoView[0] != null) {
              undoView[0].hide(true, 0);
          }

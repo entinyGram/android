@@ -188,10 +188,10 @@ index 961b315599..2d1514b327 100644
                  }
                  ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index b1371d7591..edd4c05bfd 100644
+index 5dd1151018..67eed38182 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -3857,7 +3857,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3856,7 +3856,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                      i--;
                                  }
                              }
@@ -201,7 +201,7 @@ index b1371d7591..edd4c05bfd 100644
                              if (hasShare) {
                                  for (int i = 0; i < filter.alwaysShow.size(); ++i) {
                                      long did = filter.alwaysShow.get(i);
-@@ -9209,7 +9210,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9208,7 +9209,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              }
              int maxPinnedCount;
              if (containsFilter && filter != null) {
@@ -210,7 +210,7 @@ index b1371d7591..edd4c05bfd 100644
              } else if (folderId != 0 || filter != null) {
                  if (getUserConfig().isPremium()) {
                      maxPinnedCount = getMessagesController().maxFolderPinnedDialogsCountPremium;
-@@ -9950,7 +9951,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -9949,7 +9950,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              }
              int maxPinnedCount;
              if (containsFilter && filter != null) {

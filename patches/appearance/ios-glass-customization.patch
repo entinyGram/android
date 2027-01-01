@@ -26,10 +26,10 @@ index d764bfdda0..2b56f091e9 100644
              .setStrokeColorTop(0x11000000, 0x06FFFFFF)
              .setStrokeColorBottom(0x20000000, 0x11FFFFFF)
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-index 30087e1610..79b7ded049 100644
+index 805d50b088..d2e85c3ddd 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -421,7 +421,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -418,7 +418,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          iBlur3FactoryGlass.setSourceRootView(viewPositionWatcher, contentView);
          iBlur3FactoryGlass.setLiquidGlassEffectAllowed(true);
  

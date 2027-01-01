@@ -71,10 +71,10 @@ index 834a040c28..c14876318c 100644
              return;
          }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-index 59f82c33f1..bd625dcac7 100644
+index 4b025dc914..5bfaf3708f 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -8850,6 +8850,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -8849,6 +8849,7 @@ public class ChatActivityEnterView extends FrameLayout implements
          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
              messageEditText.setLocalePreferredLineHeightForMinimumUsed(false);
          }
@@ -82,7 +82,7 @@ index 59f82c33f1..bd625dcac7 100644
          messageEditText.setDelegate(() -> {
              messageEditText.invalidateEffects();
              if (delegate != null) {
-@@ -12545,6 +12546,9 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -12544,6 +12545,9 @@ public class ChatActivityEnterView extends FrameLayout implements
                  sendRichDraft(notify, scheduleDate, scheduleRepeatPeriod, payStars);
                  return;
              }
@@ -92,7 +92,7 @@ index 59f82c33f1..bd625dcac7 100644
              CharSequence message = messageEditText == null ? "" : messageEditText.getTextToUse();
              if (parentFragment != null) {
                  TLGen_Chat chat = parentFragment.getCurrentChat();
-@@ -12815,6 +12819,9 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -12814,6 +12818,9 @@ public class ChatActivityEnterView extends FrameLayout implements
          if (editingMessageObject == null) {
              return;
          }
@@ -211,10 +211,10 @@ index bda83c8f52..885fa6b52a 100644
 +    }
  }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 79c6b13bbd..e20434d0aa 100644
+index dc8bf940c8..c002be8c7b 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -1840,7 +1840,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -1839,7 +1839,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                              if ((text.startsWith("http://") || text.startsWith("https://")) && !TextUtils.isEmpty(subject)) {
                                  text = subject + "\n" + text;
                              }

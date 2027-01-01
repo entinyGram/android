@@ -86,7 +86,7 @@ index 47f00c17a9..359ca63baf 100644
  
          containsStories = false;//storiesList != null && storiesList.getCount() > 0;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index a6da337a3c..fa28458883 100644
+index c0fc786edb..1064eb8c65 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -7501,7 +7501,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
@@ -1083,10 +1083,10 @@ index 9f76326243..5176aa3c90 100644
  
              addView(button, LayoutHelper.createFrame(size, size + 8, gravity));
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-index 5b2821efda..92ad27a82e 100644
+index b6c81b8727..6dd132a9ac 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/MainTabsActivity.java
-@@ -469,6 +469,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -466,6 +466,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              return;
          }
  
@@ -1094,7 +1094,7 @@ index 5b2821efda..92ad27a82e 100644
          tabs[INDEX_CHATS].setCounter(MainTabsHelper.chatsBadge(currentAccount), false, animated);
      }
  
-@@ -495,6 +496,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -492,6 +493,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
      /** [NEWS-SETTINGS] A long press on News opens its settings, through the feed when it is open (it follows a change). */
      private boolean openNewsSettings(View anchor) {
          if (getContext() == null || getParentActivity() == null || indexToPosition(inu_INDEX_FEED) < 0) return false;
@@ -1102,7 +1102,7 @@ index 5b2821efda..92ad27a82e 100644
          for (int a = 0, N = fragmentsArr.size(); a < N; a++) {
              final BaseFragment fragment = fragmentsArr.valueAt(a).fragment;
              if (fragment instanceof NewsActivity) {
-@@ -883,7 +885,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -880,7 +882,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
              dialogsActivity.setMainTabsActivityController(new MainTabsActivityControllerImpl());
              return dialogsActivity;
          } else if (index == inu_INDEX_FEED) {
@@ -1111,7 +1111,7 @@ index 5b2821efda..92ad27a82e 100644
          } else if (index == inu_INDEX_PLUGINS) {
              return MainTabsHelper.createPluginsTab();
          } else if (index == INDEX_PROFILE) {
-@@ -897,6 +899,20 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
+@@ -894,6 +896,20 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
          return null;
      }
  

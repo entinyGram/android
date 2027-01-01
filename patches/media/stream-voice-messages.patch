@@ -46,7 +46,7 @@ index 603a02ebef..f4829a3c55 100644
          if (hasVideoQualities()) return true;
          TLRPC.Document document = getDocument();
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index c4d6639edc..3be2ac4d63 100644
+index 99c4a7c7d3..3951805469 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -15671,7 +15671,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate

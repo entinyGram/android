@@ -1,5 +1,5 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
-index 69bdb1ca30..1fdb4531f3 100644
+index f3c68be8f3..00aec1f856 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/ChatMessageCell.java
 @@ -10087,6 +10087,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate

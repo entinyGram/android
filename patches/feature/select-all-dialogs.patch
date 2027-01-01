@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index 07950561ef..e512c0f140 100644
+index a5a099205c..56f76ce703 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -720,6 +720,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -719,6 +719,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
      private final static int add_to_folder = 109;
      private final static int remove_from_folder = 110;
      private final static int community_ungroup = 111;
@@ -10,7 +10,7 @@ index 07950561ef..e512c0f140 100644
  
      private final static int ARCHIVE_ITEM_STATE_PINNED = 0;
      private final static int ARCHIVE_ITEM_STATE_SHOWED = 1;
-@@ -4037,6 +4038,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -4036,6 +4037,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                          undoView.showWithAction(did, UndoView.ACTION_REMOVED_FROM_FOLDER, neverShow.size(), filter, null, null);
                      }
                      hideActionMode(false);
@@ -26,7 +26,7 @@ index 07950561ef..e512c0f140 100644
                  } else if (id == pin || id == read || id == delete || id == clear || id == mute || id == archive || id == block || id == archive2 || id == pin2) {
                      performSelectedDialogsAction(selectedDialogs, id, true, false);
                  }
-@@ -6827,6 +6837,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -6826,6 +6836,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          readItem = otherItem.addSubItem(read, R.drawable.msg_markread, LocaleController.getString(R.string.MarkAsRead));
          clearItem = otherItem.addSubItem(clear, R.drawable.msg_clear, LocaleController.getString(R.string.ClearHistory));
          blockItem = otherItem.addSubItem(block, R.drawable.msg_block, LocaleController.getString(R.string.BlockUser));

@@ -1260,10 +1260,10 @@ index a10b25aa28..7e16de636d 100644
                  showItemsAnimated(currentItemsCount);
                  if (searchRunnable == null && !searchAdapterHelper.isSearchInProgress() && getItemCount() == 0) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 97a08690fe..68c951e368 100644
+index 1952733394..805df11664 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -554,6 +554,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -553,6 +553,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
              if (getLastFragment() != null && getLastFragment().getLastStoryViewer() != null) {
                  getLastFragment().getLastStoryViewer().updatePlayingMode();
              }

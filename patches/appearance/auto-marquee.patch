@@ -11,7 +11,7 @@ index c9496674fe..1a96b25c36 100644
          if (titleColorToSet != 0) {
              titleTextView[i].setTextColor(titleColorToSet);
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
-index 83e9ed7446..6b27a41a8f 100644
+index 597665bb73..37f9b055ee 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/SimpleTextView.java
 @@ -83,6 +83,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
@@ -22,7 +22,7 @@ index 83e9ed7446..6b27a41a8f 100644
      private float scrollingOffset;
      private long lastUpdateTime;
      private int currentScrollDelay;
-@@ -258,7 +259,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -254,7 +255,7 @@ public class SimpleTextView extends View implements Drawable.Callback {
      }
  
      public void setEllipsizeByGradient(boolean value, Boolean forceLeft) {
@@ -31,7 +31,7 @@ index 83e9ed7446..6b27a41a8f 100644
              return;
          }
          ellipsizeByGradient = value;
-@@ -384,6 +385,10 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -380,6 +381,10 @@ public class SimpleTextView extends View implements Drawable.Callback {
                  }
              }
              textDoesNotFit = textWidth + rightDrawableWidth > (width - paddingRight);
@@ -42,7 +42,7 @@ index 83e9ed7446..6b27a41a8f 100644
              inu_rtlTruncated = ellipsizeByGradient && !scrollNonFitText && textDoesNotFit && layout.getParagraphDirection(0) == Layout.DIR_RIGHT_TO_LEFT && (gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.LEFT;
              if (inu_rtlTruncated) {
                  offsetX -= textWidth + rightDrawableWidth - (width - paddingRight);
-@@ -1109,7 +1114,11 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1103,7 +1108,11 @@ public class SimpleTextView extends View implements Drawable.Callback {
                  } else {
                      fadePaint.setAlpha(255);
                  }
@@ -55,7 +55,7 @@ index 83e9ed7446..6b27a41a8f 100644
                  canvas.save();
                  canvas.translate(getMaxTextWidth() - paddingRight - dp(6), 0);
                  canvas.drawRect(0, 0, 0 + dp(6), getMeasuredHeight(), fadePaintBack);
-@@ -1267,12 +1276,16 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1251,12 +1260,16 @@ public class SimpleTextView extends View implements Drawable.Callback {
      }
  
      private void updateScrollAnimation() {
@@ -74,7 +74,7 @@ index 83e9ed7446..6b27a41a8f 100644
              dt = 17;
          }
          if (currentScrollDelay > 0) {
-@@ -1289,14 +1302,13 @@ public class SimpleTextView extends View implements Drawable.Callback {
+@@ -1273,14 +1286,13 @@ public class SimpleTextView extends View implements Drawable.Callback {
                  pixelsPerSecond = PIXELS_PER_SECOND;
              }
              scrollingOffset += dt / 1000.0f * dp(pixelsPerSecond);

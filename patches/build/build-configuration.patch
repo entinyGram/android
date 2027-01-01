@@ -257,10 +257,10 @@ index a077bf0676..bc5e451303 100644
  
          <service
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-index 7086a62367..d8a98e620c 100644
+index c1474d9e00..08f8c70f8f 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/LaunchActivity.java
-@@ -97,9 +97,6 @@ import androidx.core.view.ViewCompat;
+@@ -96,9 +96,6 @@ import androidx.core.view.ViewCompat;
  
  import com.google.android.gms.common.api.Status;
  import com.google.common.primitives.Longs;
@@ -270,7 +270,7 @@ index 7086a62367..d8a98e620c 100644
  
  import org.telegram.PhoneFormat.PhoneFormat;
  import org.telegram.messenger.AccountInstance;
-@@ -2098,15 +2095,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -2097,15 +2094,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
  
                      final LinkManager linkManager = new LinkManager(this, intentAccount[0], progress, openedTelegram);
                      if (linkManager.handle(data)) {
@@ -286,7 +286,7 @@ index 7086a62367..d8a98e620c 100644
                          return true;
                      }
  
-@@ -3044,15 +3032,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
+@@ -3043,15 +3031,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                  }
                              }
                          }

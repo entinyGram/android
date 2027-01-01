@@ -9,9 +9,9 @@ use std::{collections::HashSet, path::Path};
 const SHARED_TERMS: &str = "
     InuAppIconAurora InuAppIconAvatar InuAppIconBlush InuAppIconLunar
     InuAppIconMono InuAppIconNothing InuAppIconRadar InuChatExportMb
-    InuDeletedMessageIdFormat InuDialogsFab InuLiquidGlass
+    InuContactChangeLine InuDeletedMessageIdFormat InuDialogsFab InuLiquidGlass
     InuMapProviderGoogle InuMessageDesignForwardSender InuMsgDetailFps
-    InuPillStack InuPillStackDcPingValue InuPillStackProxyPing InuPillStackRam
+    InuPillStack InuPillStackDcPingValue InuPillStackProxyPing InuPillStackRam InuPillStackRatePreview
     InuProfileId InuProfileIdModeBotApi InuProfileIdModeTelegram
     InuTranslateProviderGoogle InuTranslateProviderTelegram InuVersion";
 
@@ -27,6 +27,12 @@ const SAME_SPELLING: &[(&str, &str)] = &[
         InuTypingSpoofChats InuVersionBetaSuffix",
     ),
     (
+        "fil",
+        "
+        InuBetaPill InuMessageDesignStickerSender InuMsgDetailMono InuPillStackProxy
+        InuVersionBetaSuffix",
+    ),
+    (
         "it",
         "
         InuAiProviderTagChat InuAiRoleDefaultEditor InuBetaPill InuChatExportMediaProgress
@@ -40,6 +46,19 @@ const SAME_SPELLING: &[(&str, &str)] = &[
     ("ja", "InuAiChatTitle"),
     ("ru", "InuPluginsDevChip"),
     (
+        "sw",
+        "
+        InuBetaPill InuCallInfoVideo InuMessageDesignStickerSender InuMsgDetailVideoStandard
+        InuVersionBetaSuffix",
+    ),
+    (
+        "tk",
+        "
+        InuAiTranscribeModel InuBetaPill InuChatExportSectionFormat
+        InuMessageDesignStickerSender InuMsgDetailMono InuMsgDetailStereo InuTranslateLlmModel
+        InuVersionBetaSuffix",
+    ),
+    (
         "tr",
         "
         InuAiTranscribeModel InuBetaPill InuClownAvatarEmoji
@@ -47,6 +66,18 @@ const SAME_SPELLING: &[(&str, &str)] = &[
         InuMsgDetailVideoStandard InuPillStackProxy InuTranslateLlmModel InuVersionBetaSuffix",
     ),
     ("uk", "InuAiChatTitle InuPluginsDevChip"),
+    (
+        "uz",
+        "
+        InuAiProviderTagChat InuAiTranscribeModel InuBetaPill InuChatExportSectionFormat
+        InuCallInfoVideo InuMsgDetailChat InuMsgDetailMono InuMsgDetailStereo
+        InuMsgDetailVideoStandard InuTranslateLlmModel InuVersionBetaSuffix",
+    ),
+    (
+        "vi",
+        "
+        InuCallInfoVideo InuMessageDesignStickerSender InuMsgDetailVideoStandard",
+    ),
     ("zh-rCN", "InuAiChatTitle"),
 ];
 

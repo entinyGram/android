@@ -18,7 +18,7 @@ target: $ARGUMENTS
 4. **read** system overview, top consumers, histogram, thread overview, leak suspects.
 5. **no suspect?** keep going. abnormal instance counts and retained cohorts matter more than the verdict.
 6. **pick suspects by lifecycle.** activities, fragments, views and adapters should not accumulate. caches and controllers may legitimately hold data.
-7. **trace to GC roots** with `docs/scripts/leaks/heapprobe/` (see `references/heapprobe.md`). exclude weak, soft and phantom refs. record the first strong owner that should have been cleared.
+7. **trace to GC roots** with `skills/leaks/scripts/heapprobe/` (see `references/heapprobe.md`). exclude weak, soft and phantom refs. record the first strong owner that should have been cleared.
 8. **map anonymous classes** to source (see below).
 9. **check add/remove symmetry:** observers, listeners, callbacks, delegates, runnables, animators, adapters, static maps, ThreadLocals, native-backed drawables and bitmaps.
 10. **name the root cause only when source lifecycle explains the heap path.** if unproven, say which dump or test would decide it.
@@ -53,7 +53,7 @@ cargo entiny leaks-report dump.ec.hprof --mat "$HOME/Downloads/mat/mat" --xmx 6g
 | parse hangs: near-zero CPU, ~40 MB RSS, no output | a stray MAT process holds the equinox config lock. find it (`ps aux \| rg MemoryAnalyzer` or `tasklist \| rg -i memoryanalyzer`), kill it (`kill -9` or `taskkill //F //IM MemoryAnalyzerc.exe`), retry. `heap-probe` does this |
 | `SnapshotException: Heap dump record ... not a supported record type` at a tiny offset (exit 13) | vendor or android dumps can carry a nonstandard leading record. check the header with a hex dump. if standard records follow, rerun with `-DhprofStrictnessWarning=true` (the extractor already passes it) |
 | `hprof-conv` prints `ERROR: read N of M bytes` | the dump was truncated. nothing to salvage. ask for a fresh full capture |
-| HTML Leak Suspects or Details page crashes (AIOOBE in `MultiplePath2GCRootsQuery`) | skip the renderer. use `docs/scripts/leaks/heapprobe/` queries directly |
+| HTML Leak Suspects or Details page crashes (AIOOBE in `MultiplePath2GCRootsQuery`) | skip the renderer. use `skills/leaks/scripts/heapprobe/` queries directly |
 
 ## deep queries: heapprobe
 

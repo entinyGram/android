@@ -16,6 +16,9 @@ context bloat is the main risk: stock telegram android has 50k-line files. searc
 | no generic grep in worktree | never `rg` words like padding, margin, title, avatar, button, draw. search only exact symbols, `R.string.*` / `R.drawable.*` keys, or `inu_` / `InuConfig.` hooks |
 | scope every rg | `rg -n "symbol" worktree/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java` |
 | 2-stall stop | two snippets read and still no cause: stop reading. use one adb check, one `Log.d`, or ask one question |
+| history before verdict | a line looks wrong: run `git log -p -L<from>,<to>:<path>` in `worktree/`. it shows whether stock, inugram or we changed it, and which patch owns it |
+| one owner per state | stock already has a control or a value: drive it. a second fork control over the same value drifts out of sync, and an overlay on a stock screen steals its touches |
+| best origin wins | inugram or stock does it better than ours: take theirs and drop ours. ported code from another fork is reimplemented and credited, never copied in as is |
 | no sub-agents for exploration | a sub-agent burns tokens and returns summaries. look up the anchor |
 
 Keep the current object and account on a hook. Check the cached gate before starting fork work, and check slow callbacks against the owning slot. During review, include the off path.
@@ -65,11 +68,12 @@ Keep the current object and account on a hook. Check the cached gate before star
 | documents (.tgs, .mkv) | `SendMessagesHelper.prepareSendingDocumentInternal` |
 | upload chunks, retries | `FileUploadOperation.java`: `startUploadRequest` |
 | read receipts | `MessagesController.markDialogAsRead`, `completeReadTask` |
+| TL requests | classes are generated since 13.5.0: `TLMethod_messages_saveDraft` style, not `TL_messages_saveDraft` |
 | typing status | `MessagesController.sendTyping` |
 | online ping | `TL_account.updateStatus` in `MessagesController` / `ConnectionsManager` |
 | delete (outgoing / incoming) | `MessagesController.deleteMessages` / `MessagesStorage.markMessagesAsDeletedInternal`, `processDeletedMessages` |
 | edits | `MessagesStorage.putMessages` (`load_type == -2`), `TL_updateEditMessage` |
-| drafts | `MediaDataController.saveDraft` (`TL_messages_saveDraft`) |
+| drafts | `MediaDataController.saveDraft` (`TLMethod_messages_saveDraft`) |
 
 ### chat list and folders
 
@@ -77,7 +81,7 @@ Keep the current object and account on a hook. Check the cached gate before star
 | --- | --- |
 | row layout and drawing | `DialogCell.java`: `buildLayout`, `onMeasure`, `onDraw`, `drawVerified`, `mentionString` |
 | folder tabs | `FilterTabsView.java`, `MessagesController.getDialogFilters()` |
-| sorting, pins | `MessagesController.sortDialogs`, `TL_messages_toggleDialogPin` |
+| sorting, pins | `MessagesController.sortDialogs`, `TLMethod_messages_toggleDialogPin` |
 | header title, stories bar | `DialogsActivity.java` (`actionBar.setTitle`), `DialogStoriesCell.java` |
 
 ### profiles, stories, viewers
@@ -90,7 +94,19 @@ Keep the current object and account on a hook. Check the cached gate before star
 | display names | `UserObject.getUserName`, `getFirstName` (all names pass here) |
 | photo/video viewer menu | `src/fork/helpers/media/PhotoViewerHelper.kt` |
 | screenshot block (`FLAG_SECURE`) | `FlagSecureReason.updateWindowSecure`, `PhotoViewer.openPhoto`, `SecretMediaViewer.openMedia`, `StoryViewer.allowScreenshots` |
-| stories visibility, stealth read | `StoriesController.hasStories()`, `markStoryAsRead` (`TL_stories_readStories`) |
+| stories visibility, stealth read | `StoriesController.hasStories()`, `markStoryAsRead` (`TLMethod_stories_readStories`) |
+
+### round video recorder
+
+| need | go to |
+| --- | --- |
+| recorder view, buttons, touches, flip | `ui/Components/InstantCameraView2.java`: `handleZoomTouch`, `switchCamera`, `sessionListener`, `updateButtons` |
+| stock zoom dial on the circle | `ui/Components/VideoMessageZoomDial.java` |
+| camera requests: zoom, exposure, torch, switch | `utils/recorder/round/RoundVideoCameraController.java`: `createRepeatingRequestBuilder`, `switchCameraIfNeeded` |
+| recording states and listener | `utils/recorder/round/RoundVideoSession.java` |
+| fork controls | `src/fork/helpers/chat/RoundCameraControls.kt`, `RoundRecorderHelper.kt` |
+
+a second finger does not cancel single-finger handlers by itself: send them `ACTION_CANCEL` when a pinch starts, or the finger left behind jumps the value.
 
 ### links
 
@@ -154,23 +170,12 @@ stock files are large. use `rg` on them, never read top to bottom.
 
 all paths are under `worktree/TMessagesProj/src/main/java/org/telegram/`.
 
+bubble and screen files above are found by name inside that folder.
+
 ## shared hooks (`patches/hooks/`)
 
-| hook | entry points |
-| --- | --- |
-| `admin-logs` | |
-| `app-loader` | |
-| `chat-activity` | `ChatHelper.finalizeMessageMenu`, `ChatHelper.processMenuOption` |
-| `icon-replacement` | |
-| `internal-web-app` | |
-| `loginactivity` | |
-| `messagescontroller` | |
-| `notifications-controller` | |
-| `photo-viewer-menu` | `PhotoViewerHelper.*` |
-| `popup-swipeback` | |
-| `profile-menu` | `ProfileHelper.*` |
-| `universal-recycler` | |
+look here before adding a second hook at the same spot: `admin-logs`, `app-loader`, `chat-activity` (`ChatHelper.finalizeMessageMenu`, `processMenuOption`), `code-highlight-spans`, `fragment-lifecycle`, `icon-replacement`, `launch-activity`, `loginactivity`, `messagescontroller`, `notifications-controller`, `photo-viewer-menu` (`PhotoViewerHelper`), `popup-swipeback`, `profile-menu` (`ProfileHelper`), `send-preview`.
 
 ## central lifecycle (`src/fork/InuHooks.kt`)
 
-`init`, `onResume`, `onUpdate`, `onDeepLink`, `onAuthSuccess`, `onMessagesControllerCreated`, `onNewMessage`, `syncDoubleTapDelay`, `syncAnimationSpeed`, `syncChatInputRowHeight`, `getCurrentAppIconLicense`.
+`preInit`, `init`, `onAppBoot`, `onResume`, `onFragmentResume`, `onFragmentPause`, `onUpdate`, `handleIntent`, `onAuthSuccess`, `onMessagesControllerCreated`, `syncDoubleTapDelay`, `syncAnimationSpeed`, `syncChatInputRowHeight`, `getCurrentAppIconLicense`.

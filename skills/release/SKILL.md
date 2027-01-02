@@ -1,11 +1,21 @@
 ---
 name: release
-description: How entinyGram builds, versions and announces a release or beta: the release commands in tools/entiny, the INU_TRACK_STATE and INU_DAY_STATE counters, post layout, updater contract. Use when changing the release pipeline, a post, the version labels, or when asked why a build got a number.
+description: "How entinyGram builds, versions and announces a release or beta: the release commands in tools/entiny, the INU_TRACK_STATE and INU_DAY_STATE counters, post layout, updater contract. Use when changing the release pipeline, a post, the version labels, or when asked why a build got a number."
 ---
 
 # release
 
-the [APK workflow](../../../.github/workflows/apk.yml) builds one external-engine host APK per selected architecture. it verifies each APK, then signs it in a separate job. the Engine repository publishes the corresponding signed engine packs separately. see [the host build guide](../../README.md#release-ci) for checkout and preparation details. a build runs only when the user asks.
+the [APK workflow](../../.github/workflows/apk.yml) builds one external-engine host APK per selected architecture. it verifies each APK, then signs it in a separate job. the Engine repository publishes the corresponding signed engine packs separately. see [the host build guide](../../docs/README.md#release-ci) for checkout and preparation details. a build runs only when the user asks.
+
+## dispatch
+
+only on the user's request, each time. a pre-release goes to the CI channel only:
+
+```bash
+gh workflow run apk.yml --repo entinyGram/android --ref main -f mode=release -f prerelease=true -f build_arm7=false
+```
+
+CI takes engine `main` and the app takes the newest signed packs, never pin a commit. before saying how a change reaches a build, read `apk.yml`.
 
 ## scripts
 

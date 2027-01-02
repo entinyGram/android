@@ -76,7 +76,7 @@ new code follows the current structure and stays clean. details in the `architec
 - a new row takes the next free id (`FE`, `FI`, `E`, `I`). ids are never renumbered or reused and rows are never deleted: a gone item changes status with the reason and date. a path move keeps the id and provenance.
 - register patches with `cargo entiny patch <area>/<name>.patch`. never create them in `bugfix`, `feature`, `debloat`, `hooks`, `misc`, those are inugram's.
 - a patch message is one plain imperative English sentence with a capital and a period. preserve upstream messages and authorship.
-- prove a mechanical move in both profiles (with and without plugins) before committing, see `patches`.
+- prove a mechanical move with `verify-reorg` before committing, see `patches`. the pluginless leg already fails on `main` and does not block.
 - version codes come from the UTC date and `INU_DAY_STATE` (`YYYYMMDD:N`, counter 0-9), release numbers from `INU_TRACK_STATE`. check with `gh variable list --repo entinyGram/android`, see `release`.
 
 ## commits
@@ -85,6 +85,7 @@ subject `[area] short lowercase sentence`, body one terse `- ` fragment per chan
 
 ```
 [chat] performance pass
+
 - cache forwards label and blank compact-forward layout per width/textsize
 - reuse scratch list in m3 own-sections draw
 ```
@@ -95,7 +96,7 @@ every issue and pull request in `entinyGram/android` carries a type label. add i
 
 ## skills
 
-read the one that fits from `docs/skills/<name>/SKILL.md`.
+read the one that fits from `skills/<name>/SKILL.md`.
 
 | skill | use it when |
 | --- | --- |

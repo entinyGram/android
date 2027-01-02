@@ -17,7 +17,7 @@ release notes are hand-written. never generate them from commits or with a model
 
 ## bullets
 
-write directly under `## uk` and `## en` as clean full sentences (no `### new`/`### fixed`/`### removed` clutter unless explicitly needed). keep bullets tight with no blank lines between them, use ASCII `- ` markers, and avoid `**bold**` inside bullets. aim for ~9–14 grouped bullets per language so UK + EN fit cleanly into one Telegram post.
+write clean full sentences under `## uk` and `## en`, in `### new`, `### fixed` or `### removed`. keep bullets tight with no blank lines between them, use ASCII `- ` markers, and avoid `**bold**` inside bullets. aim for ~9–14 grouped bullets per language so UK + EN fit cleanly into one Telegram post.
 
 | rule | detail |
 | --- | --- |

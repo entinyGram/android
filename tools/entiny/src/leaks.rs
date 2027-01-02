@@ -25,7 +25,7 @@ const REPORTS: [(&str, &[&str], &str); 2] = [
     ),
 ];
 const PAGE_LINES: usize = 120;
-const PROBE: &str = "docs/scripts/leaks/heapprobe";
+const PROBE: &str = "skills/leaks/scripts/heapprobe";
 const JAR: &str = "heapprobe_1.0.0.jar";
 const BUNDLE_LINE: &str = "heapprobe,1.0.0,plugins/heapprobe_1.0.0.jar,4,true";
 

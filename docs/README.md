@@ -20,7 +20,7 @@ The Engine is not tied to an Android commit: use its current `main`, as the [APK
 | --- | --- |
 | `src/fork/`, `src/fork-app/`, `src/res/` | edit fork code and resources here. Setup links them into the stock tree. |
 | `worktree/` | the only editable stock patch stack, on branch `inugram`. Stock hooks, patch registration, rebase and export use this checkout. |
-| `patches/`, `patches.toml` | tracked exports of the stack, not editable copies. See the [patch workflow](skills/patches/SKILL.md). |
+| `patches/`, `patches.toml` | tracked exports of the stack, not editable copies. See the [patch workflow](../skills/patches/SKILL.md). |
 | `out/b/` | disposable local build staging area. Generated bridge code and Gradle outputs in this copy do not belong in source control. |
 | `engine/` | a separate [Engine repository](https://github.com/entinyGram/engine) checkout for bridge tooling, runtime providers and SDKs. It is not a second Android worktree. |
 
@@ -41,7 +41,7 @@ The wrapper checks the bridge, syncs local sources into `out/b/`, and prepares t
 
 ### release CI
 
-The [APK workflow](../.github/workflows/apk.yml) checks out the Engine files from its current `main`, runs `cargo entiny setup --ci`, then runs `cargo entiny prepare-host --apply --fetch` in its disposable runner. It builds and verifies one host APK per selected ABI: ARM64 by default, with an optional ARMv7 build. CI uses the full Android commit as `hostBuild` and signs the APK in a separate job. Engine packs are built and published separately by the Engine repository. See [release workflow and versioning](skills/release/SKILL.md) and the [engine bridge guide](https://github.com/entinyGram/engine/blob/main/bridge/README.md).
+The [APK workflow](../.github/workflows/apk.yml) checks out the Engine files from its current `main`, runs `cargo entiny setup --ci`, then runs `cargo entiny prepare-host --apply --fetch` in its disposable runner. It builds and verifies one host APK per selected ABI: ARM64 by default, with an optional ARMv7 build. CI uses the full Android commit as `hostBuild` and signs the APK in a separate job. Engine packs are built and published separately by the Engine repository. See [release workflow and versioning](../skills/release/SKILL.md) and the [engine bridge guide](https://github.com/entinyGram/engine/blob/main/bridge/README.md).
 
 ## plugin development
 
@@ -63,8 +63,8 @@ bun run --cwd engine/inugram typecheck
 | guide | contents |
 | --- | --- |
 | [features and patches](../FEATURES.md) | feature and patch catalog, including removed entries |
-| [craft](skills/craft/SKILL.md) and [settings](skills/settings/SKILL.md) | small fixes, hooks and settings conventions |
-| [patches](skills/patches/SKILL.md), [merge](skills/merge/SKILL.md) and [rebase](skills/rebase/SKILL.md) | stack editing, export and upstream updates |
-| [translation](skills/translation/SKILL.md) | resource and locale checks |
-| [release](skills/release/SKILL.md) and [changelog](skills/changelog/SKILL.md) | build labels, notes and publication |
-| [gotchas](skills/gotcha/SKILL.md) and [leaks](skills/leaks/SKILL.md) | troubleshooting and heap analysis |
+| [craft](../skills/craft/SKILL.md) and [settings](../skills/settings/SKILL.md) | small fixes, hooks and settings conventions |
+| [patches](../skills/patches/SKILL.md), [merge](../skills/merge/SKILL.md) and [rebase](../skills/rebase/SKILL.md) | stack editing, export and upstream updates |
+| [translation](../skills/translation/SKILL.md) | resource and locale checks |
+| [release](../skills/release/SKILL.md) and [changelog](../skills/changelog/SKILL.md) | build labels, notes and publication |
+| [gotchas](../skills/gotcha/SKILL.md) and [leaks](../skills/leaks/SKILL.md) | troubleshooting and heap analysis |

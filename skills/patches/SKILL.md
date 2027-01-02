@@ -13,7 +13,7 @@ Host builds use the single plugin-capable source: local staging in `out/b/` or `
 
 ## ownership and messages
 
-New entinyGram changes go in `<area>/<short-name>.patch`. Existing group paths remain readable. Keep the original author name, email, date, message and license notices when moving or importing a patch. Keep the same `FEATURES.md` ID. Upstream patches stay separate, with local follow-ups in their own layers.
+New entinyGram changes go in `<area>/<short-name>.patch`. A follow-up to our own patch is not a new patch. Existing group paths remain readable. Keep the original author name, email, date, message and license notices when moving or importing a patch. Keep the same `FEATURES.md` ID. Upstream patches stay separate, with local follow-ups in their own layers.
 
 Areas: `chat`, `media`, `appearance`, `dialogs`, `profile`, `accounts`, `notifications`, `settings`, `network`, `storage`, `premium`, `privacy`, `archive`, `calls`, `build`, `translation`, `feed`, `plugins`, `diagnostics`.
 
@@ -35,7 +35,7 @@ Run git commands from `worktree/` or with `git -C worktree`.
 1. Check `git status --short` and `git diff`. Never `git add -A`, `git add .` or `git clean`.
 2. Stage your paths only (`git add <path>...`, `git add -p` for shared files) and commit with `git commit -m "<sentence>"`.
 3. From the project root run `cargo entiny patch <area>/<name>.patch`. By default this names `HEAD`.
-4. For a fix to an existing patch, stage the paths, run `git commit --fixup=<sha>`, then `git rebase --autosquash --autostash <base>`. The base is `upstream` in `patches.toml`. To rename a patch or take it over, run `cargo entiny patch <area>/<name>.patch <sha>`.
+4. When an existing patch already owns the code, fold the change into it instead of adding a patch. stage the paths, run `git commit --fixup=<sha>`, then `git rebase --autosquash --autostash <base>`. The base is `upstream` in `patches.toml`. To rename a patch or take it over, run `cargo entiny patch <area>/<name>.patch <sha>`.
 5. To remove a patch, use `git rebase --autostash --onto <sha>^ <sha> inugram`. Resolve conflicts in dependent patches with the rebase skill. Remove associated settings and helpers when retiring a feature.
 6. Run `cargo entiny export`, `cargo entiny lint-patches`, and `cargo entiny export --check`.
 
@@ -43,7 +43,7 @@ Run git commands from `worktree/` or with `git -C worktree`.
 
 A pull request ships `patches/<area>/<name>.patch` and a `patches.toml` entry, but the stack in `worktree/` does not have it yet. Apply it with `git -C worktree apply`, stage only its files, commit with the contributor's `--author`, the entry's `--date` and message, then `cargo entiny patch` and `export`. See the `triage` skill.
 
-## F2 path moves
+## moving patches between areas
 
 After explicit approval for each mutation, move one area block at a time. Resolve each SHA by its exact `Entiny-Patch` trailer on the current `inugram` tip. Renaming a patch rewrites the following SHAs. Keep the basename and manifest order.
 
@@ -56,6 +56,6 @@ git add -- patches/<old-path> patches/<area>/<name>.patch patches.toml
 cargo entiny verify-reorg HEAD $(git write-tree)
 ```
 
-The verifier must show identical trees with and without plugins and matching IDs and author metadata. Run `export --check`, `checker`, `check-translations` and `lint-patches`. Review the staged diff before requesting commit approval.
+The verifier must show identical trees and matching IDs and author metadata. Its pluginless leg already fails on `main` and CI no longer builds that profile, so that failure alone does not block. Run `export --check`, `checker`, `check-translations` and `lint-patches`. Review the staged diff before requesting commit approval.
 
 The checkout is shared. `--autostash` puts other people's uncommitted edits aside and back, so check `git status` after every rebase and never commit hunks you did not write.

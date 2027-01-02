@@ -33,6 +33,13 @@ toggle(InuConfig.HIDE_STORIES, R.string.InuHideStories, R.string.InuHideStoriesI
 4. default off: with the toggle off, no fork logic may change ui or network.
 5. read it from java as `InuConfig.HIDE_STORIES.getValue()`, never `.value`.
 
+## how a row looks
+
+- copy the nearest existing row. an entry that needs a description is title plus gray subtitle, like `mkTwoLineCheckItem`, not a value squeezed on the right.
+- a preview renders the real cell or view, never a hand-drawn imitation with a text summary.
+- no empty sections, no two toggles for one behaviour, no filler such as "restart the app" unless it is needed.
+- one screen first, then the rest after the user has seen it.
+
 ## move a setting
 
 - the page slug stays. a moved setting keeps its entry slug.

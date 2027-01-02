@@ -1,6 +1,6 @@
 # HeapProbe — programmatic MAT queries
 
-`../../scripts/leaks/heapprobe/` is a small Eclipse MAT plugin (an OSGi `IApplication`) that answers
+`../scripts/heapprobe/` is a small Eclipse MAT plugin (an OSGi `IApplication`) that answers
 the questions the HTML reports can't, and doesn't crash on corrupt strings the way the
 "Leak Suspects / Details" renderer sometimes does. Reach for it once the reports have
 pointed you at a suspect cohort and you need to prove the retention.

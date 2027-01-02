@@ -1,6 +1,6 @@
 ---
 name: gotcha
-description: Known traps in entinyGram, each with how it bites and what to do instead. Read before adding anything that starts a download, before touching the stock file loader classes, before diagnosing disk usage or a tester report, and before building on this windows machine. Add a new entry whenever the same mistake costs time twice.
+description: Known traps in entinyGram, each with how it bites and what to do instead. Read before adding anything that starts a download, before touching the stock file loader classes, before diagnosing disk usage or a tester report, and before building or scripting on Windows. Add a new entry whenever the same mistake costs time twice.
 ---
 
 # gotcha
@@ -117,7 +117,7 @@ a settings export posted in a chat may belong to someone else. do not reason fro
 
 **how it bites.** Bare Gradle can produce a legacy APK with a bundled runtime instead of the downloadable-engine host, which the host verifier rejects. Local bridge preparation writes generated code into its target; the CLI's `--apply` and `--fetch` are restricted to GitHub Actions. In PowerShell, an unqualified `bash` may resolve to WSL rather than Git for Windows.
 
-**instead.** Use the [local host build workflow](../../README.md#local-preview) only when a build is requested. `cargo entiny build-apk` uses Git Bash, prepares the host bridge in `out/b/`, and checks the resulting APK. `cargo entiny gradle` is a separate task runner against `worktree/`; on Windows it invokes the Gradle wrapper JAR with Java. It does not stage or prepare an external-engine host.
+**instead.** Use the [local host build workflow](../../docs/README.md#local-preview) only when a build is requested. `cargo entiny build-apk` uses Git Bash, prepares the host bridge in `out/b/`, and checks the resulting APK. `cargo entiny gradle` is a separate task runner against `worktree/`; on Windows it invokes the Gradle wrapper JAR with Java. It does not stage or prepare an external-engine host.
 
 Release version codes use `YYYYMMDD * 100 + counter * 10`. An older counter can make a local APK look like a downgrade. Use [release versioning](../release/SKILL.md#versions) when comparing builds.
 
@@ -134,3 +134,27 @@ Release version codes use `YYYYMMDD * 100 + counter * 10`. An older counter can 
 - removing a patch from the stack rebases everything after it. finish that rebase before exporting.
 - `cargo entiny export` rewrites many unrelated patch files with context offsets. that is noise, not a mistake.
 - in `FEATURES.md` set the feature and patch rows to `removed` with a short reason and the date, written so it can be shown publicly.
+
+## 8. shell text on Windows
+
+**trap.** a commit message piped from PowerShell 5.1, or translated strings passed as arguments to `sed`, `perl` or `python -c`.
+
+**how it bites.** PowerShell puts a BOM in front of the subject, so it no longer starts with `[area]`. Git Bash passes arguments in the ANSI codepage and non-ASCII text lands as mojibake. Git Bash also rewrites `/sdcard/...` paths given to `adb`.
+
+**instead.** commit from Git Bash with a heredoc. edit non-ASCII text through a UTF-8 script file and read it back. set `MSYS_NO_PATHCONV=1` for device paths.
+
+## 9. "method hooking is unavailable"
+
+**trap.** plugin xposed hooks fail, so the device is blamed.
+
+**how it bites.** a setup that died halfway leaves the `lsplant` submodule without `patches-native/lsplant-*.patch`. the build still succeeds.
+
+**instead.** check for `lsplant_c.cc` under `worktree/TMessagesProj_App/jni/lsplant/lsplant/src/main/jni`. if it is missing, run setup again. x86 emulators cannot hook at all.
+
+## 10. stock ships the feature we built
+
+**trap.** a new Telegram base adds its own version of a fork control and the rebase applies cleanly.
+
+**how it bites.** two controls on one screen with different values, and the fork one covers stock buttons.
+
+**instead.** after a rebase, search the new stock for each fork UI feature, not only for fixed bugs. keep one owner: usually stock, with the fork's extra routed into it.

@@ -24,7 +24,7 @@ favicon.ico
 /src/native/vendor/
 # private extera overlay
 /extera-plugins/
-/docs/skills/extera/
+/skills/extera/
 /engine/
 /tools/*
 !/tools/entiny/

@@ -9,6 +9,8 @@ guide for auditing and updating entinygram's `strings_inu.xml` locale files.
 
 write new strings in english and ukrainian. add every new key to every checked locale. `cargo entiny check-translations` reports missing keys as problems. plural suffixes can differ when the locale has the same key stem. keep existing translations.
 
+edit non-ASCII strings with the editor or a UTF-8 script file, never through shell arguments (gotcha 8).
+
 ## audit a locale
 
 ```sh

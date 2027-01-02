@@ -144,14 +144,21 @@ object WordDiff {
         if (n == 0) return listOf(TokenOp(DiffKind.INSERT, 0, 0, m))
         if (m == 0) return listOf(TokenOp(DiffKind.DELETE, 0, 0, n))
 
+        var d0 = 0
+        while (d0 < n && d0 < m && eq(d0, d0)) d0++
+        if (d0 >= n && d0 >= m) return listOf(TokenOp(DiffKind.EQUAL, 0, 0, n))
+
         val max = n + m
         val v = IntArray(2 * max + 1)
-        val trace = ArrayList<IntArray>(max + 1)
+        v[max] = d0
 
-        var found = false
-        var d = 0
+        val stride = maxOf(64, Math.sqrt(max.toDouble()).toInt())
+        val checkpoints = ArrayList<IntArray>(max / stride + 1)
+        checkpoints.add(intArrayOf(d0))
+
+        var foundD = -1
+        var d = 1
         while (d <= max) {
-            trace.add(v.copyOf())
             var k = -d
             while (k <= d) {
                 var x = if (k == -d || (k != d && v[k - 1 + max] < v[k + 1 + max])) {
@@ -165,40 +172,100 @@ object WordDiff {
                 }
                 v[k + max] = x
                 if (x >= n && y >= m) {
-                    found = true
+                    foundD = d
                     break
                 }
                 k += 2
             }
-            if (found) break
+            if (foundD >= 0) break
+            if (d % stride == 0) {
+                val snap = IntArray(d + 1)
+                var j = 0
+                var dk = -d
+                while (dk <= d) {
+                    snap[j++] = v[dk + max]
+                    dk += 2
+                }
+                checkpoints.add(snap)
+            }
             d++
         }
-        if (!found) return emptyList()
+        if (foundD < 0) return emptyList()
 
         val raw = ArrayList<TokenOp>()
         var x = n
         var y = m
-        for (step in trace.size - 1 downTo 1) {
-            val vPrev = trace[step]
-            val k = x - y
-            val prevK = if (k == -step || (k != step && vPrev[k - 1 + max] < vPrev[k + 1 + max])) k + 1 else k - 1
-            val prevX = vPrev[prevK + max]
-            val prevY = prevX - prevK
-            while (x > prevX && y > prevY) {
-                raw.add(TokenOp(DiffKind.EQUAL, x - 1, y - 1, 1))
-                x--; y--
+        var e = foundD
+        val coneSlices = arrayOfNulls<IntArray>(stride)
+        val coneMins = IntArray(stride)
+
+        while (e > 0) {
+            val blockIdx = (e - 1) / stride
+            val c = blockIdx * stride
+            val kEnd = x - y
+
+            coneSlices[0] = checkpoints[blockIdx]
+            coneMins[0] = -c
+
+            var prevSlice = coneSlices[0]!!
+            var prevMin = coneMins[0]
+            for (s in c + 1 until e) {
+                val r = e - s
+                val curMin = maxOf(-s, kEnd - r)
+                val curMax = minOf(s, kEnd + r)
+                val slot = s - c
+                val len = ((curMax - curMin) ushr 1) + 1
+                val curSlice = coneSlices[slot]?.takeIf { it.size >= len }
+                    ?: IntArray(len).also { coneSlices[slot] = it }
+                var idx = 0
+                var k = curMin
+                while (k <= curMax) {
+                    var sx = if (k == -s || (k != s && prevSlice[(k - 1 - prevMin) ushr 1] < prevSlice[(k + 1 - prevMin) ushr 1])) {
+                        prevSlice[(k + 1 - prevMin) ushr 1]
+                    } else {
+                        prevSlice[(k - 1 - prevMin) ushr 1] + 1
+                    }
+                    var sy = sx - k
+                    while (sx < n && sy < m && eq(sx, sy)) {
+                        sx++; sy++
+                    }
+                    curSlice[idx++] = sx
+                    k += 2
+                }
+                coneMins[slot] = curMin
+                prevSlice = curSlice
+                prevMin = curMin
             }
-            if (x == prevX) {
-                raw.add(TokenOp(DiffKind.INSERT, x, y - 1, 1))
-                y--
-            } else {
-                raw.add(TokenOp(DiffKind.DELETE, x - 1, y, 1))
-                x--
+
+            for (step in e downTo c + 1) {
+                val vPrev = coneSlices[step - 1 - c]!!
+                val vMin = coneMins[step - 1 - c]
+                val k = x - y
+                val prevK = if (k == -step || (k != step && vPrev[(k - 1 - vMin) ushr 1] < vPrev[(k + 1 - vMin) ushr 1])) {
+                    k + 1
+                } else {
+                    k - 1
+                }
+                val prevX = vPrev[(prevK - vMin) ushr 1]
+                val prevY = prevX - prevK
+                val diag = minOf(x - prevX, y - prevY)
+                if (diag > 0) {
+                    x -= diag
+                    y -= diag
+                    raw.add(TokenOp(DiffKind.EQUAL, x, y, diag))
+                }
+                if (x == prevX) {
+                    raw.add(TokenOp(DiffKind.INSERT, x, y - 1, 1))
+                    y--
+                } else {
+                    raw.add(TokenOp(DiffKind.DELETE, x - 1, y, 1))
+                    x--
+                }
             }
+            e = c
         }
-        while (x > 0 && y > 0) {
-            raw.add(TokenOp(DiffKind.EQUAL, x - 1, y - 1, 1))
-            x--; y--
+        if (x > 0 && y > 0) {
+            raw.add(TokenOp(DiffKind.EQUAL, 0, 0, x))
         }
         raw.reverse()
         return coalesceTokenOps(raw)

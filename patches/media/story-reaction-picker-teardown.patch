@@ -1,0 +1,56 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/PaintView.java b/TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/PaintView.java
+index c2d47af574..d48491a9a4 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/PaintView.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Stories/recorder/PaintView.java
+@@ -1844,21 +1844,23 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
+         } else {
+             reactionForEntity = null;
+         }
++        // entiny: the field is cleared on detach while these animations can still tick
++        final ReactionsContainerLayout picker = reactionLayout;
+         if (show) {
+             invalidateReactionPosition = true;
+             parent.invalidate();
+             ValueAnimator valueAnimator = ValueAnimator.ofFloat(reactionShowProgress, show ? 1f : 0f);
+-            reactionLayout.setTransitionProgress(reactionShowProgress);
++            picker.setTransitionProgress(reactionShowProgress);
+             valueAnimator.addUpdateListener(animation -> {
+                 reactionShowProgress = (float) animation.getAnimatedValue();
+-                reactionLayout.setTransitionProgress(reactionShowProgress);
++                picker.setTransitionProgress(reactionShowProgress);
+             });
+             valueAnimator.addListener(new AnimatorListenerAdapter() {
+                 @Override
+                 public void onAnimationEnd(Animator animation) {
+                     if (!show) {
+-                        reactionLayout.setVisibility(View.GONE);
+-                        reactionLayout.reset();
++                        picker.setVisibility(View.GONE);
++                        picker.reset();
+                     }
+                 }
+             });
+@@ -1873,9 +1875,9 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
+                 @Override
+                 public void onAnimationEnd(Animator animation) {
+                     reactionShowProgress = 0;
+-                    reactionLayout.setAlpha(1f);
+-                    reactionLayout.setVisibility(View.GONE);
+-                    reactionLayout.reset();
++                    picker.setAlpha(1f);
++                    picker.setVisibility(View.GONE);
++                    picker.reset();
+                 }
+             }).start();
+         }
+@@ -5704,7 +5706,9 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
+         }
+         captionsHost.pauseVideo(false);
+         if (reactionLayout != null) {
+-            AndroidUtilities.removeFromParent(reactionLayout);
++            // entiny: removing a sibling while the window detaches leaves a null child behind
++            final View picker = reactionLayout;
++            AndroidUtilities.runOnUIThread(() -> AndroidUtilities.removeFromParent(picker));
+             reactionLayout = null;
+         }
+         super.onDetachedFromWindow();

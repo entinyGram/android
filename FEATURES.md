@@ -1857,6 +1857,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | I578 | ui-emoji-and-spoiler-leaks | active | fix emoji, avatar span and spoiler thread leaks |  |
 | I579 | jni-native-leaks | active | fix native JNI resource, bitmap lock and reference leaks |  |
 | I580 | webm-encoder-leaks | active | fix WebM encoder native resource leaks |  |
+| I581 | story-reaction-picker-teardown | active | fix a crash when the story editor closes with its reaction picker created |  |
 
 ## docs
 

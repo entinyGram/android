@@ -4141,3 +4141,8 @@ message = "Release closed activities, chats, dialogs, rich message blocks, previ
 author = "Graveyard9988 Graveyard9988@users.noreply.github.com"
 date = "2026-12-29T23:34:47+03:30"
 message = "Defer remote pictures, automatic downloads and background channel sync in Ultra Lite mode."
+
+[patches."media/story-reaction-picker-teardown.patch"]
+author = "Oleksii Kulinich entaytion@gmail.com"
+date = "2027-01-02T10:36:00+02:00"
+message = "Fix a crash when the story editor is closed while its reaction picker exists."

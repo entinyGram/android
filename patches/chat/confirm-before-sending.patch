@@ -112,7 +112,7 @@ index 4ce0dc091b..2ab2e98d32 100644
          @Override
          public boolean can() {
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
-index eb8656b813..d21ed0eb04 100644
+index eb7603e5b8..9fa30211d1 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 @@ -516,8 +516,20 @@ public final class InstantCameraView2 extends InstantCameraViewBase {

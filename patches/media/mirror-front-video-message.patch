@@ -1,8 +1,8 @@
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-index 4b4a8ee0ac..ed77579d06 100644
+index 3c95a445c9..ae234d6cf1 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 +++ b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
-@@ -1012,6 +1012,7 @@ final class RoundVideoCameraController {
+@@ -1014,6 +1014,7 @@ final class RoundVideoCameraController {
          glProcessor.setKeyframeListener(AndroidUtilities.dp(56),
                  (presentationTimeUs, bitmap) -> callback.onKeyframe(keyframeOffsetUs + presentationTimeUs, bitmap));
          glProcessor.setPreviewReveal(timelineOffsetUs == 0);
@@ -10,7 +10,7 @@ index 4b4a8ee0ac..ed77579d06 100644
          recordingSurface = glProcessor.start();
          if (dualActiveMode) {
              CameraSelection secondarySelection = selectionForFacing(
-@@ -1155,6 +1156,7 @@ final class RoundVideoCameraController {
+@@ -1157,6 +1158,7 @@ final class RoundVideoCameraController {
          activeInputSecondary = !activeInputSecondary;
          long switchStartedNs = cameraSwitchStartedNs;
          RoundVideoSession.CameraFacing switchedFacing = facing;
@@ -18,7 +18,7 @@ index 4b4a8ee0ac..ed77579d06 100644
          glProcessor.setSecondaryInputActive(activeInputSecondary, () -> previewView.post(() -> {
              if (!active || activeFacing != switchedFacing) return;
              diagnostics.log("camera switch first preview frame: path=DUAL_ACTIVE"
-@@ -1692,7 +1694,10 @@ final class RoundVideoCameraController {
+@@ -1694,7 +1696,10 @@ final class RoundVideoCameraController {
                      try {
                          activeFacing = selectedFacing;
                          repeatingBuilder = createRepeatingRequestBuilder(true);

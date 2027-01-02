@@ -203,7 +203,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE095 | prices in messages | active | tap a highlighted price to see the conversion next to it, or open the message menu to see all prices. |
 | FE096 | no forward limit | active | "forward all messages" in the chat menu sends the whole chat or topic in batches of 100, oldest first, to any chats you pick. chats and shared media get "select all" in the selection menu for everything already loaded. idea and credit: [@zwylair](https://t.me/zwylair) and his NoForwardLimit plugin |
 | FE243 | shared media range | active | optionally select loaded items between two selections in shared media |  |
-| FE097 | round videos | active | send from the gallery, pinch zoom, optional zoom arc with lens presets under the circle, output up to 640p with 60 fps and video bitrate up to 2 Mbps or an auto mode that keeps a full minute under the round size limit |
+| FE097 | round videos | active | send from the gallery, pinch zoom, optional exposure control by swiping the circle, output up to 640p with 60 fps and video bitrate up to 2 Mbps or an auto mode that keeps a full minute under the round size limit |
 | FE281 | round portrait effects | active | independent background blur and studio light settings for round videos |
 | FE098 | send as sticker | active | long-press send on photos to send 512 px stickers |
 | FE280 | split conversations | active | open two chats side by side or stacked and resize the panes |
@@ -530,7 +530,7 @@ from inugram's `FEATURES.md` at the last common commit 65b25bd0b. presence in ou
 | FI134 | "delete for both/all" default checkbox state | inherited | "delete for both/all" default checkbox state |
 | FI135 | edit text messages that are still sending | inherited | 🐶 edit text messages that are still sending: the queued request is rewritten in place (keeps order), or the edit is applied right after the send lands |
 | FI136 | hide "send as" picker | inherited | hide "send as" picker (long-tap stickers button to reveal) |
-| FI137 | round recorder: | inherited | round recorder:<br>· zoom slider below the video feed<br>· keep zoom on pinch release<br>· gentler exponential zoom curve (like in normal camera apps)<br>· toggle to disable dual-camera mode<br>· 640p output and up to 4 Mbps bitrate in recorder settings |
+| FI137 | round recorder: | inherited | round recorder:<br>· zoom slider below the video feed (replaced by the stock zoom dial, 2027-01-02)<br>· keep zoom on pinch release<br>· gentler exponential zoom curve (like in normal camera apps)<br>· toggle to disable dual-camera mode<br>· 640p output and up to 4 Mbps bitrate in recorder settings |
 | FI138 | stock experimental voice/round recorder settings visible… | upstream | available through the stock debug menu in release builds since Telegram 13.4.6 (2026-12-08) |
 
 ### photo viewer

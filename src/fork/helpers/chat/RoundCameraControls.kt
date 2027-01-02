@@ -1,58 +1,54 @@
 package desu.inugram.helpers.chat
 
 import android.view.Gravity
-import android.view.View
+import android.view.MotionEvent
 import android.widget.FrameLayout
 import desu.inugram.InuConfig
 import org.telegram.messenger.AndroidUtilities
-import org.telegram.ui.ActionBar.Theme
+import org.telegram.ui.Components.InstantCameraView2
 import org.telegram.ui.Components.LayoutHelper
-import org.telegram.utils.recorder.round.RoundVideoSession
+import org.telegram.ui.Components.VideoMessageZoomDial
 import kotlin.math.abs
 import kotlin.math.pow
 
 class RoundCameraControls(
-    private val host: FrameLayout,
-    circle: View,
-    resourcesProvider: Theme.ResourcesProvider?,
-    private val sessionSource: RoundRecorderHelper.RoundSessionProvider,
+    private val host: InstantCameraView2,
+    preview: FrameLayout,
 ) {
-    private var lens: RoundVideoSession.CameraCapabilities? = null
     private var pinchAnchor = 0f
     private var pinchEngaged = false
+    private var dual = false
 
-    private val arc: RoundZoomArc? = if (InuConfig.ROUND_RECORDER_ZOOM_SLIDER.value) {
-        RoundZoomArc(host.context, circle, resourcesProvider).also { view ->
-            view.sink = { ratio -> sessionSource.get()?.setZoomRatio(ratio) }
-            host.addView(view, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL))
+    private val exposure: RoundExposureArc? = if (InuConfig.ROUND_RECORDER_EXPOSURE.value) {
+        RoundExposureArc(preview.context) { host.inu_setExposure(it) }.also {
+            preview.addView(it, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL))
         }
     } else null
 
-    fun onCapabilities(capabilities: RoundVideoSession.CameraCapabilities?) {
-        val old = lens
-        lens = capabilities
-        if (!controllable()) return
-        val moved = old == null || capabilities == null
-            || old.activeFacing != capabilities.activeFacing
-            || old.minimumZoomRatio != capabilities.minimumZoomRatio
-            || old.maximumZoomRatio != capabilities.maximumZoomRatio
-        if (moved || arc?.isAttachedToLens == false) settle()
+    fun onRecording(recording: Boolean) {
+        if (!recording) reset() else if (!dual) exposure?.peek()
     }
 
-    fun onState(info: RoundVideoSession.StateInfo, previous: RoundVideoSession.State?) {
-        val recording = info.state == RoundVideoSession.State.RECORDING
-        if (recording && previous != RoundVideoSession.State.RECORDING) {
-            settle()
-        } else if (!recording && previous == RoundVideoSession.State.RECORDING) {
-            hide()
-        }
+    fun onSwitchStarted() = reset()
+
+    fun onSwitchCompleted() {
+        if (!dual) exposure?.peek()
     }
 
-    fun onSwitchStarted() = hide()
+    fun setShape(radii: FloatArray?) {
+        exposure?.setShape(radii)
+    }
 
-    fun onSwitchCompleted() = settle()
+    fun exposureTouch(event: MotionEvent, dial: VideoMessageZoomDial): Boolean =
+        exposure?.handleTouch(event, dial) == true
+
+    fun setDual(on: Boolean) {
+        dual = on
+        if (on) exposure?.hide() else exposure?.peek()
+    }
 
     fun pinchStart(distance: Float) {
+        exposure?.cancelTouch()
         pinchAnchor = distance
         pinchEngaged = false
     }
@@ -67,13 +63,7 @@ class RoundCameraControls(
         }
         val factor = (distance / pinchAnchor).pow(PINCH_GAIN)
         pinchAnchor = distance
-        val view = arc
-        if (view != null && view.isAttachedToLens) {
-            view.scaleBy(factor)
-        } else {
-            val session = sessionSource.get() ?: return
-            session.setZoomRatio(session.zoomRatio * factor)
-        }
+        host.inu_zoomBy(factor)
     }
 
     fun pinchEnd() {
@@ -81,36 +71,11 @@ class RoundCameraControls(
         pinchEngaged = false
     }
 
-    fun release() {
-        lens = null
-        hide()
-    }
+    fun release() = reset()
 
-    private fun hide() {
-        arc?.show(false)
-        arc?.release()
-    }
-
-    private fun controllable(): Boolean {
-        val session = sessionSource.get() ?: return false
-        return lens?.activeFacing != null && session.stateInfo.canControlCamera()
-    }
-
-    private fun settle() {
-        val view = arc ?: return
-        val session = sessionSource.get()
-        val caps = lens
-        if (session == null || caps == null || !controllable()) {
-            view.show(false)
-            return
-        }
-        view.attach(
-            caps.minimumZoomRatio,
-            caps.maximumZoomRatio,
-            caps.activeFacing == RoundVideoSession.CameraFacing.FRONT,
-            session.zoomRatio,
-        )
-        view.show(true)
+    private fun reset() {
+        exposure?.reset()
+        host.inu_resetZoom()
     }
 
     private companion object {

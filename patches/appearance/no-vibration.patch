@@ -672,7 +672,7 @@ index 63347b507a..a9b5c25fee 100644
  import android.view.View;
  import android.view.ViewConfiguration;
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
-index d21ed0eb04..7feef453f1 100644
+index 9fa30211d1..1329fa4376 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 @@ -35,7 +35,7 @@ import android.os.Looper;

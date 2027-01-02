@@ -72,9 +72,4 @@ object RoundRecorderHelper {
         4 -> if (android.os.Build.VERSION.SDK_INT >= 24) android.media.MediaRecorder.AudioSource.UNPROCESSED else android.media.MediaRecorder.AudioSource.MIC
         else -> defaultSource
     }
-
-    fun interface RoundSessionProvider {
-        fun get(): RoundVideoSession?
-    }
-
 }

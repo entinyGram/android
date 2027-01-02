@@ -10,6 +10,7 @@ import desu.inugram.ui.settings.schemas.SystemNetworkSchemas
 object Schemas {
     // entiny: pre-schema deeplink slugs (tg://entinySettings/<slug>) that must keep resolving
     val LEGACY_ENTRY_SLUGS: Map<String, List<String>> = mapOf(
+        "round-recorder-exposure" to listOf("round-recorder-zoom-slider"),
         "always-show-downloads" to listOf("hide-downloads-button"),
         "allow-screenshots" to listOf("disable-flag-secure"),
         "blocked-messages-hide-replies" to listOf("blocked-messages-replies"),

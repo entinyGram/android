@@ -32,7 +32,8 @@ object PluginStore {
             unloaded = readPersisted()
             return null
         }
-        val loaded = ArrayList<Plugin>()
+        val loaded = ArrayList<Plugin>(installs.size)
+        val loadedIds = HashSet<String>(installs.size)
         for (install in installs) {
             val file = File(dir, install.file)
             val source = try {
@@ -54,9 +55,10 @@ object PluginStore {
                     origin = install.origin
                 }
             )
+            loadedIds.add(install.id)
         }
         // fixing it later must not land it on a fresh id and empty store
-        unloaded = installs.filter { install -> loaded.none { it.id == install.id } }
+        unloaded = installs.filter { it.id !in loadedIds }
         return loaded
     }
 
@@ -64,6 +66,8 @@ object PluginStore {
         plugins.mapTo(HashSet()) { it.id }.apply { unloaded.mapTo(this) { it.id } }
 
     fun persist(plugins: List<Plugin>) {
+        val current = InuConfig.PLUGINS_STATE.value
+        if (plugins.isEmpty() && unloaded.isEmpty() && current.isBlank()) return
         val arr = JSONArray()
         for (p in plugins) {
             arr.put(record(p.id, p.enabled, p.manifest.id, p.dev, p.grants, p.origin))
@@ -71,7 +75,9 @@ object PluginStore {
         for (install in unloaded) {
             arr.put(record(install.id, install.enabled, install.pluginId, install.dev, install.grants, install.origin))
         }
-        InuConfig.PLUGINS_STATE.value = arr.toString()
+        val serialized = arr.toString()
+        if (serialized == current) return
+        InuConfig.PLUGINS_STATE.value = serialized
     }
 
     private fun record(

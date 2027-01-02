@@ -108,6 +108,7 @@ object PluginManager {
     private var booted = false
     private var lateLoaded = false
     private var loaded = false
+    private var loading = false
     private var hosting = false
 
     /** read first by every stock hook, so a disabled engine costs one volatile read */
@@ -150,12 +151,29 @@ object PluginManager {
     /** the plugins page needs this with the engine disabled too */
     fun ensureLoaded() {
         if (loaded || !isSupported) return
-        loaded = true
-        val stored = PluginStore.load()
-        plugins.addAll(stored.orEmpty())
-        PluginStore.persist(plugins)
-        republishOrder()
-        if (stored != null) sweepOrphans(PluginStore.installIds(plugins))
+        if (loading) return
+        loading = true
+        try {
+            val stored = PluginStore.load() ?: return
+            if (plugins.isEmpty()) {
+                plugins.addAll(stored)
+            } else {
+                val existing = plugins.associateBy { it.id }
+                val storedIds = stored.mapTo(HashSet(stored.size)) { it.id }
+                val extra = plugins.filter { it.id !in storedIds }
+                plugins.clear()
+                for (p in stored) plugins.add(existing[p.id] ?: p)
+                plugins.addAll(extra)
+            }
+            PluginStore.persist(plugins)
+            republishOrder()
+            sweepOrphans(PluginStore.installIds(plugins))
+            loaded = true
+        } catch (e: Exception) {
+            PluginLog.HOST.e("store", "could not load plugins", e)
+        } finally {
+            loading = false
+        }
     }
 
     /** runs before any plugin can start, so no engine is creating a store meanwhile */

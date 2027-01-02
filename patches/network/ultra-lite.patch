@@ -103,10 +103,10 @@ index e7787c125c..68c9bdde47 100644
          int networkType = ApplicationLoader.getAutodownloadNetworkType();
          if (networkType == StatsController.TYPE_WIFI) {
 diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
-index 422864ce40..b5bf73e440 100644
+index ea0bddc438..7a1400509b 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
-@@ -3095,6 +3095,7 @@ public class ImageLoader {
+@@ -3104,6 +3104,7 @@ public class ImageLoader {
          final int currentAccount = imageReceiver.getCurrentAccount();
          final boolean currentKeyQuality = type == ImageReceiver.TYPE_IMAGE && imageReceiver.isCurrentKeyQuality();
  
@@ -114,7 +114,7 @@ index 422864ce40..b5bf73e440 100644
          final Runnable loadOperationRunnable = () -> {
              if (type == ImageReceiver.TYPE_IMAGE) {
                  removeFromWaitingForThumb(finalTag, imageReceiver);
-@@ -3354,8 +3355,6 @@ public class ImageLoader {
+@@ -3363,8 +3364,6 @@ public class ImageLoader {
                      if (cacheType == 2) {
                          img.encryptionKeyPath = new File(FileLoader.getInternalCacheDir(), url + ".enc.key");
                      }
@@ -123,7 +123,7 @@ index 422864ce40..b5bf73e440 100644
                      boolean local = onlyCache || cacheFileExists || cacheFile.exists();
                      if ((!local || img.size > 0) && thumb == 0 && cacheType != 2 && parentObject instanceof MessageObject) {
                          File archived = desu.inugram.helpers.archive.ArchiveFiles.archivedImage(currentAccount, (MessageObject) parentObject, imageLocation, cacheFile);
-@@ -3365,6 +3364,11 @@ public class ImageLoader {
+@@ -3374,6 +3373,11 @@ public class ImageLoader {
                              img.inu_archived = true;
                          }
                      }

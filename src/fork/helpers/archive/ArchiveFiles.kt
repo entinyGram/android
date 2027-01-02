@@ -943,7 +943,7 @@ object ArchiveFiles {
         private fun reserve(): Boolean {
             if (!isCurrent()) return false
             val row = ArchiveDatabase.use { row(it, key) } ?: return false
-            if (row.state != PENDING || row.source != null) return false
+            if (!isCurrent() || row.state != PENDING || row.source != null) return false
             if (!admit(target.size)) {
                 drop(row)
                 return false
@@ -999,8 +999,8 @@ object ArchiveFiles {
                 try {
                     reserved.remove(key)
                     if (!isCurrent()) return@post
-                    val file = loaded?.takeIf { isUsable(it, message) } ?: locate(account, message)
-                    if (file != null && isCurrent() && take(file)) store(key, isMovable(file))
+                    val file = loaded?.takeIf { isUsable(it, message) } ?: locate(account, message) ?: return@post
+                    if (isCurrent() && take(file) && isCurrent()) store(key, isMovable(file))
                 } finally {
                     AndroidUtilities.runOnUIThread { end() }
                 }
@@ -1011,7 +1011,7 @@ object ArchiveFiles {
         private fun take(file: File): Boolean = ArchiveDatabase.use { db ->
             if (!isCurrent()) return@use false
             val row = row(db, key)
-            if (row == null || row.state != PENDING) return@use false
+            if (!isCurrent() || row == null || row.state != PENDING || row.source != null) return@use false
             guard(file)
             db.exec("UPDATE entiny_files SET source = ?, size = ? WHERE key = ?", file.absolutePath, file.length(), key)
             places.put(key, Place(row.path, file.absolutePath))

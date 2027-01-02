@@ -659,10 +659,7 @@ object PluginUi : SessionResource {
     private fun presentModal(fragment: BaseFragment?, dialog: AlertDialog, onDismiss: () -> Unit) {
         if (fragment?.showDialog(dialog) { onDismiss() } == null) {
             val token = DialogDismissHelper.begin(dialog)
-            dialog.setOnDismissListener { d ->
-                DialogDismissHelper.finish(d, token)
-                onDismiss()
-            }
+            dialog.setOnDismissListener(DialogDismissHelper.wrap(token) { onDismiss() })
             try {
                 dialog.show()
             } catch (e: Exception) {
